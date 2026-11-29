@@ -1,0 +1,518 @@
+{
+ "timestamp": "2026-11-29T23:53:30.129297+00:00",
+ "stocks": [
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA Corp.",
+   "quote": {
+    "symbol": "NVDA",
+    "price": 150.49,
+    "change_pct": 0.7970529135967834,
+    "day_high": 151.98,
+    "day_low": 145.39,
+    "day_open": 151.895
+   },
+   "news": [
+    {
+     "headline": "What Amazon Is Really Buying in Its Decart Deal",
+     "summary": "Decart is best known for AI video, but Amazon wanted its chip software. Here is why that could matter for Trainium.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=77c7ab3b61dd97a5e334c02f410a538602fb62ad142f06efc362e746c3b23cb5",
+     "datetime": 1795989002
+    },
+    {
+     "headline": "Elon Musk Just Delivered a 5-Word Verdict on Jensen Huang's Return. Tesla and SpaceX Investors Should Pay Attention.",
+     "summary": "Tesla's robotaxi ambitions and SpaceX's AI business both depend on Nvidia chips arriving on schedule. That's why Musk has a personal stake in Huang's comeback.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2c75d0abfc6801c4fc839526dd5d703f09fdaf7a04628d5687b2fc59c314f1ac",
+     "datetime": 1795988102
+    },
+    {
+     "headline": "3 Reasons to Buy and Hold Alphabet Stock Right Now",
+     "summary": "The share price is down, but many of the tech giant's business segments are going strong.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=46bc9523aa8770e8a7fee3757246d6b0b4c6367e0454735a6465bfccd6a564c0",
+     "datetime": 1795987202
+    },
+    {
+     "headline": "3 US Software Stocks Built for Rising Compliance Demand",
+     "summary": "Regulators are suddenly asking hard questions about Nvidia, export controls and who really keeps corporate risk in check, and that spotlight does not stop at one semiconductor giant. Heightened scrutiny can mean higher costs and headline swings for some businesses; it can also create fresh work for firms built around legal, audit and compliance services. This article examines three stocks connected to that story and explains why their governance role may matter to your portfolio thinking. The...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=7d56d590d9e0252fff49772437b707799f97906076c363fecd9ba56be1185489",
+     "datetime": 1795986581
+    },
+    {
+     "headline": "Bitcoin vs Nvidia: $1,000 Invested 3 Years Ago, Which Is Worth More Now?",
+     "summary": "Both assets rewarded patient investors over three years, yet a brutal November hit each one hard. A boardroom shake-up, a massive exchange hack, and a wide performance gap leave one $1,000 bet looking far smarter than the other.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a85668d2bbb5f19a11f04bc6011d913aaa3705c234e9c2b0eec5ebb04cae36cd",
+     "datetime": 1795986431
+    },
+    {
+     "headline": "The Fed Is All but Guaranteed to Hike Rates in December. Here's the Good News for Investors.",
+     "summary": "The knee-jerk inference is that it means trouble for the market. Just look beyond the most circulated superficial assumption.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=581fbc02b2a0dd0b6e69ef91f4f878533098810a8c8da3832aefc7b82803461a",
+     "datetime": 1795986302
+    },
+    {
+     "headline": "Starbucks (SBUX) Reported Earnings on Oct. 29. Here's What a $10,000 Investment Could Be Worth by the End of 2027.",
+     "summary": "Starbucks' stock has been quite volatile, making future price estimates tricky.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1a6278cc2134bed848303188484a4856cb85d9244f5c9f5382fccc6ef63b23a0",
+     "datetime": 1795985400
+    },
+    {
+     "headline": "Sandisk Just Did Its 8-for-1 Stock Split. Now Is the Time to Buy.",
+     "summary": "The memory giant is trading at a compelling valuation.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1bc010474449bad8e3a74f048d8247935e8aee3e314ab7d69994648453ddc874",
+     "datetime": 1795984742
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-23",
+   "next_earnings": {
+    "date": "2027-02-23",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-12-31",
+    "actual": 2.68,
+    "estimate": 2.53,
+    "beat": true
+   },
+   "week_change_pct": 19.883693141081817,
+   "analysis": "placeholder",
+   "outlook": "gain"
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices",
+   "quote": {
+    "symbol": "AMD",
+    "price": 424.54,
+    "change_pct": 4.558776445090277,
+    "day_high": 426.88,
+    "day_low": 398.5901,
+    "day_open": 420.27
+   },
+   "news": [
+    {
+     "headline": "Microsoft CEO Satya Nadella Says Jensen Huang Is a Unique Talent, but Founders Are ‘Not Gods’",
+     "summary": "Satya Nadella has a blunt test for any legendary founder, and NVIDIA just took it while Jensen Huang was away. Microsoft also happens to be spreading its chip spending beyond NVIDIA, which makes his praise worth a closer look.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=bf995cb5f6dd1429f8d690d339f2aaac33d83eb46a49a60a6419a945e1304421",
+     "datetime": 1795971456
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-01",
+   "next_earnings": {
+    "date": "2027-02-01",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.09,
+    "estimate": 1.97,
+    "beat": true
+   },
+   "week_change_pct": 0.03534484789934591,
+   "analysis": "placeholder",
+   "outlook": "gain"
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "Alphabet Inc.",
+   "quote": {
+    "symbol": "GOOGL",
+    "price": 274.96,
+    "change_pct": 0.6810692054192445,
+    "day_high": 279.58,
+    "day_low": 270.03,
+    "day_open": 279.135
+   },
+   "news": [
+    {
+     "headline": "What Amazon Is Really Buying in Its Decart Deal",
+     "summary": "Decart is best known for AI video, but Amazon wanted its chip software. Here is why that could matter for Trainium.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=77c7ab3b61dd97a5e334c02f410a538602fb62ad142f06efc362e746c3b23cb5",
+     "datetime": 1795989002
+    },
+    {
+     "headline": "3 Reasons to Buy and Hold Alphabet Stock Right Now",
+     "summary": "The share price is down, but many of the tech giant's business segments are going strong.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=46bc9523aa8770e8a7fee3757246d6b0b4c6367e0454735a6465bfccd6a564c0",
+     "datetime": 1795987202
+    },
+    {
+     "headline": "Apple, Microsoft, and Google share their best Cyber Monday deals",
+     "summary": "The three technology giants very rarely offer sales in their own stores.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=807ad3f34e1d415a9d067253476af045f3b460c4a3c44b8c11b8d7f681a10736",
+     "datetime": 1795979820
+    },
+    {
+     "headline": "Alphabet Just Shared Bad News For Broadcom Investors. Here’s Why I’m Not Selling.",
+     "summary": "Alphabet is reportedly cutting orders of its Broadcom chips, but it's not as bad as it looks.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d7dde3595cdd405e9125045f5e3bdb15c3f9e8d494faf5d983054bc0d14a2c6a",
+     "datetime": 1795976402
+    },
+    {
+     "headline": "Microsoft (MSFT) Drawn Into US Air Force Cloud One Breach Questions",
+     "summary": "Microsoft (NasdaqGS:MSFT) is part of the US Air Force's Cloud One platform that hackers recently breached, alongside Amazon, Oracle, and Alphabet infrastructure. The intrusion targeted Cloud One, which hosts sensitive Air Force workloads, raising concerns over security practices across its commercial cloud providers. The US Air Force is assessing the scope of the Cloud One breach to determine which systems and data were accessed. The Cloud One cyber breach involving Microsoft infrastructure...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=c04733d62025fe8c1277cee39450fe88d52c6a5dc14bd9677188d1be1e7a8858",
+     "datetime": 1795975583
+    },
+    {
+     "headline": "Broadcom Is the Real Winner as TPUs Beat Nvidia on Performance per Dollar",
+     "summary": "Key TakeawaysTPUs from Alphabet’s Google and Amazon’s Trainium chips delivered 1. 2x to 2.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=47a12b1f8fc402cad8ad5397f8b857956b35eed6b60367730ed85c65efc9ebd6",
+     "datetime": 1795974631
+    },
+    {
+     "headline": "Steve Eisman: A Slowdown Could Return Hyperscalers “to Positive Cash Flow by the End of 2027.” Good News for Meta",
+     "summary": "Key TakeawaysSteve Eisman expects AI data center construction to slow 10% to 30%, which he says could return the hyperscalers to positive cash flow by the end of 2027. Meta could gain the most, since capex growth has outrun its fast-growing revenue and pushed quarterly free cash flow negative.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=509f959aac28cebcd9c512a37e022d8d7c03d9b19d4dd21a26fae1a3d8cc9cc3",
+     "datetime": 1795972110
+    },
+    {
+     "headline": "Elon Musk says Google interested in renting more computing capacity from SpaceX",
+     "summary": "SpaceX already has a multiyear cloud services agreement with Google, signed before its blockbuster IPO.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=62837c756929df872f9aee383b1616c42695c4cb900ae256fde7a4128555884b",
+     "datetime": 1795972102
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-02",
+   "next_earnings": {
+    "date": "2027-02-02",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.67,
+    "estimate": 3.11,
+    "beat": false
+   },
+   "week_change_pct": 3.6450676618040476,
+   "analysis": "placeholder",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "META",
+   "name": "Meta Platforms",
+   "quote": {
+    "symbol": "META",
+    "price": 628.96,
+    "change_pct": 3.126793356178991,
+    "day_high": 636.62,
+    "day_low": 620.8,
+    "day_open": 628.39
+   },
+   "news": [
+    {
+     "headline": "WhatsApp and Verizon team up to fix a costly travel headache",
+     "summary": "One of the biggest U.S. carriers just partnered with WhatsApp on a feature that could cut into its own roaming revenue.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b74be183d52e71b8b461cc40c0842c72aacc055854476223aababed52a6913c3",
+     "datetime": 1795977180
+    },
+    {
+     "headline": "Nebius Is Growing on “Zero Cost Customer Cash.” CoreWeave’s Bonds Yield Nearly 18%",
+     "summary": "Key TakeawaysCoreWeave’s bonds yielded nearly 18% on Nov. 25, while customers pay upfront for much of Nebius’s GPU build.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b12e92a79870597fe402fde996088ed6c71b091f38050e443606d0093c2778ba",
+     "datetime": 1795974789
+    },
+    {
+     "headline": "Big Short’s Steve Eisman Slams CoreWeave: “I Would Not Trust One Word This Management Says”",
+     "summary": "Key TakeawaysSteve Eisman says the yield on CoreWeave’s bonds climbed from 9% at issue to 15%, and that he doesn’t trust its management. CoreWeave’s 2031 bonds recently yielded about 18%, while its banks are discussing a $4.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=f5ab87315be3904ee4b49259262658417db56410131104a6945b308c33e2f1f4",
+     "datetime": 1795974648
+    },
+    {
+     "headline": "Goldman Sees Memory Taking Nearly 40% of Hyperscaler Capex in 2028. That’s Good News for Micron",
+     "summary": "Key TakeawaysGoldman Sachs estimates memory will take roughly 40% of hyperscaler capex in 2028, down from about 44% in 2027, as DRAM prices fall. Goldman still has that capex growing, so hyperscalers like Meta Platforms would buy far more memory at lower prices, which is good news for Micron.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=78064cfa874401eef2f767c586fd4745ce571a43ff5bf8ed35c059addaf38bab",
+     "datetime": 1795974459
+    },
+    {
+     "headline": "Steve Eisman: A Slowdown Could Return Hyperscalers “to Positive Cash Flow by the End of 2027.” Good News for Meta",
+     "summary": "Key TakeawaysSteve Eisman expects AI data center construction to slow 10% to 30%, which he says could return the hyperscalers to positive cash flow by the end of 2027. Meta could gain the most, since capex growth has outrun its fast-growing revenue and pushed quarterly free cash flow negative.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=509f959aac28cebcd9c512a37e022d8d7c03d9b19d4dd21a26fae1a3d8cc9cc3",
+     "datetime": 1795972110
+    },
+    {
+     "headline": "A Billionaire Tech Investor Just Made a Big Bet on These 5 AI Stocks",
+     "summary": "Lone Pine's Stephen Mandel was aggressively buying shares in Amazon, Meta, TSMC, Alphabet, and Intel in Q3.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=aae6a2de8bc15905d3b8fac6c5670dc15d1199f5317933d7b73f691fa440f353",
+     "datetime": 1795969982
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 7.4,
+    "estimate": 6.87,
+    "beat": true
+   },
+   "week_change_pct": 12.146066614364168,
+   "analysis": "placeholder",
+   "outlook": "gain"
+  },
+  {
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "quote": {
+    "symbol": "AAPL",
+    "price": 358.54,
+    "change_pct": 0.8324427695596031,
+    "day_high": 359.5,
+    "day_low": 355.64,
+    "day_open": 358.21
+   },
+   "news": [
+    {
+     "headline": "Apple, Microsoft, and Google share their best Cyber Monday deals",
+     "summary": "The three technology giants very rarely offer sales in their own stores.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=807ad3f34e1d415a9d067253476af045f3b460c4a3c44b8c11b8d7f681a10736",
+     "datetime": 1795979820
+    },
+    {
+     "headline": "What Is Billionaire Richard Chilton Buying? His 5 Biggest Stock Holdings",
+     "summary": "Richard Chilton, the billionaire founder and CEO of Chilton Investment Company, has built his reputation over more than three decades on disciplined, fundamental value investing. Since launching his firm in 1992 with just $5 million, the former Merrill Lynch and Allen & Company veteran has grown his reported U.S. equity portfolio to roughly $3.88 billion […]",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2629316c2636fb05ee21ceb70267b3e93b48c9a611e6516e7239cd2309fa4da9",
+     "datetime": 1795970271
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-27",
+   "next_earnings": {
+    "date": "2027-01-27",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.1,
+    "estimate": 2.03,
+    "beat": true
+   },
+   "week_change_pct": 4.664876226062593,
+   "analysis": "placeholder",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "MSFT",
+   "name": "Microsoft Corp.",
+   "quote": {
+    "symbol": "MSFT",
+    "price": 492.85,
+    "change_pct": 0.5960035107056142,
+    "day_high": 500.465,
+    "day_low": 488.83,
+    "day_open": 499.755
+   },
+   "news": [
+    {
+     "headline": "Apple, Microsoft, and Google share their best Cyber Monday deals",
+     "summary": "The three technology giants very rarely offer sales in their own stores.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=807ad3f34e1d415a9d067253476af045f3b460c4a3c44b8c11b8d7f681a10736",
+     "datetime": 1795979820
+    },
+    {
+     "headline": "Which strategies performed best and worst in Q3 2026?",
+     "summary": "Investing.com - Hedge funds expanded their technology allocations in the third quarter, yet remain deeply underweight the sector relative to the S&P 500 as top managers split sharply over artificial intelligence and megacap tech names, according to an analysis of Q3 13F filings by Pictet Trading & Sales.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2aa7de3fe0a12a8a9688c597148932e761fdd4a468acb0b608ff5eb56e1da871",
+     "datetime": 1795979501
+    },
+    {
+     "headline": "Billionaire Steve Cohen’s Point72 Grew Its Microsoft Stake From 31,522 Shares to 2.06 Million",
+     "summary": "Point72 piled into Microsoft last quarter, yet the move barely registers inside its enormous portfolio. What does a multi-manager giant know about sizing a big AI bet, and what can everyday retirement investors borrow from it?",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=dd0d8093c151a8ea16995fc842151242cf1b18a859417d747ac1eb372b983d38",
+     "datetime": 1795977072
+    },
+    {
+     "headline": "Microsoft (MSFT) Drawn Into US Air Force Cloud One Breach Questions",
+     "summary": "Microsoft (NasdaqGS:MSFT) is part of the US Air Force's Cloud One platform that hackers recently breached, alongside Amazon, Oracle, and Alphabet infrastructure. The intrusion targeted Cloud One, which hosts sensitive Air Force workloads, raising concerns over security practices across its commercial cloud providers. The US Air Force is assessing the scope of the Cloud One breach to determine which systems and data were accessed. The Cloud One cyber breach involving Microsoft infrastructure...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=c04733d62025fe8c1277cee39450fe88d52c6a5dc14bd9677188d1be1e7a8858",
+     "datetime": 1795975583
+    },
+    {
+     "headline": "Nebius Is Growing on “Zero Cost Customer Cash.” CoreWeave’s Bonds Yield Nearly 18%",
+     "summary": "Key TakeawaysCoreWeave’s bonds yielded nearly 18% on Nov. 25, while customers pay upfront for much of Nebius’s GPU build.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b12e92a79870597fe402fde996088ed6c71b091f38050e443606d0093c2778ba",
+     "datetime": 1795974789
+    },
+    {
+     "headline": "Steve Eisman: A Slowdown Could Return Hyperscalers “to Positive Cash Flow by the End of 2027.” Good News for Meta",
+     "summary": "Key TakeawaysSteve Eisman expects AI data center construction to slow 10% to 30%, which he says could return the hyperscalers to positive cash flow by the end of 2027. Meta could gain the most, since capex growth has outrun its fast-growing revenue and pushed quarterly free cash flow negative.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=509f959aac28cebcd9c512a37e022d8d7c03d9b19d4dd21a26fae1a3d8cc9cc3",
+     "datetime": 1795972110
+    },
+    {
+     "headline": "Jim Cramer Says the ‘Great Bifurcation’ He’s Been Waiting for Is Finally Here",
+     "summary": "One choppy Tuesday session split the AI trade into two camps, and the dividing line has little to do with who is growing fastest. Cramer says it comes down to who writes the checks, and the answer could reshape your 2027 portfolio.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=8a5cbac75d4f255feccf317f28c025e1cfa3d8f29c57de6bffad04f50e1e44a0",
+     "datetime": 1795972057
+    },
+    {
+     "headline": "Microsoft CEO Satya Nadella Says Jensen Huang Is a Unique Talent, but Founders Are ‘Not Gods’",
+     "summary": "Satya Nadella has a blunt test for any legendary founder, and NVIDIA just took it while Jensen Huang was away. Microsoft also happens to be spreading its chip spending beyond NVIDIA, which makes his praise worth a closer look.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=bf995cb5f6dd1429f8d690d339f2aaac33d83eb46a49a60a6419a945e1304421",
+     "datetime": 1795971456
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 4.89,
+    "estimate": 4.82,
+    "beat": true
+   },
+   "week_change_pct": 1.7192272764798238,
+   "analysis": "placeholder",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "VUAA",
+   "name": "S&P 500 (přes SPY)",
+   "quote": {
+    "symbol": "SPY",
+    "price": 728.32,
+    "change_pct": 1.6213199386075072,
+    "day_high": 729.15,
+    "day_low": 719.61,
+    "day_open": 725.86
+   },
+   "news": [
+    {
+     "headline": "Palantir Went From Defense Contractor to AI Powerhouse. Here’s What Early Investors Made",
+     "summary": "Palantir's revenue nearly doubled and its AI platform won over corporate America, yet some buyers from a year ago are trailing the market. Find out what five years of patience paid, and why the next five may look nothing like them.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=e7f8ed50b5ee701eccbb92e40ce92ef4350dd3e0ef8e65bc90079a683d6b20b0",
+     "datetime": 1795977172
+    },
+    {
+     "headline": "Jordi Visser Expects a “V Bottom” for Stocks, Not a Long Slump",
+     "summary": "Stocks bounced hard after a brutal month, but one analyst says the real question is whether the rebound is a clean snapback or a trap. Inflation and a hawkish Fed could decide which shape the recovery takes.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a292f2b912c4f6c940e6fdf8557e0c51a9a6a15be5ebc48e5a309f24f381e587",
+     "datetime": 1795972660
+    },
+    {
+     "headline": "IonQ Revenue Surges 336%. Has The Quantum Computing Revolution Arrived?",
+     "summary": "IonQ posted a blockbuster quarter and a billion-dollar backlog, yet its stock keeps sliding while the cash burn accelerates. Behind the headline numbers, one figure may decide whether demand can ever turn into real profit.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=900594e04d1fdac79dba8f416d08cfb461604a6543df9e93fd675f619e2d8fef",
+     "datetime": 1795971936
+    },
+    {
+     "headline": "S&P500: Is The Bottom In? That's The Wrong Question (Technical Analysis)",
+     "summary": "The bull case for the S&P 500: 6,800â7,000 is an attractive buying area, with seasonality supporting a higher market by April 2027.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=69e5dc95d9afd0bd75a95434418536080e2c4d1af06cb4388679cf58177f7a35",
+     "datetime": 1795968000
+    }
+   ],
+   "note": "VUAA je evropský ETF na S&P 500 (LSE/Xetra), Finnhub free tier ale evropské burzy nepodporuje. Cena a novinky jsou proto z amerického ETF SPY, který sleduje stejný index 1:1.",
+   "earnings_date": null,
+   "next_earnings": null,
+   "last_earnings": null,
+   "week_change_pct": 5.582696684594325,
+   "analysis": "placeholder",
+   "outlook": "gain"
+  }
+ ],
+ "macro_news": [
+  {
+   "headline": "Iran's supreme leader orders intelligence ministry overhaul - Reuters",
+   "summary": "Iran's supreme leader orders intelligence ministry overhaul  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNem0tdVpsLUNBOTdVUXdSV181V05pSkgxNVl5eGp6M3luUnAwRlc4SXMxWkNSV0NrYWJqQmZsOHg2Ui1GYVBRVGJUY0JfcHVtaDV0eGhGSFN5VHN0M2VBZktyeHJ0Mk1kMkJHSDZQVWlDNmdVMF9WNkFCS0JkeHhZTWJuQUxCaHA2NExpbi1ldnZkM0dPNW5WZ3d2U2RGZ3BOa25XSTM5RVBiWEZEdGQwT253?oc=5",
+   "datetime": 1795989374
+  },
+  {
+   "headline": "Why Friday's market rally, which even lifted Nvidia, looks like a turning point",
+   "summary": "A couple of things happened that should make you think twice about the doom and gloom that brought us to this place.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/11/29/jim-cramer-why-fridays-market-rally-which-even-lifted-nvidia-looks-like-a-turning-point.html",
+   "datetime": 1795988276
+  },
+  {
+   "headline": "Yemen's Houthis say they attacked Saudi Arabia's Jeddah port - Reuters",
+   "summary": "Yemen's Houthis say they attacked Saudi Arabia's Jeddah port  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTlZHa0o4YTdXZkgwYlJwQ2lmQ3ZvQ3FGOHZxcVZ5T281WGl5YUI1RE83NExhSmxEOVM2UEpjakoxWDhhMkdFY205VjNycnZuSGVKTlhJcjFsTXpvblVWRnJVVmF0ankyQXFQY0NiNU13aVU1cks5WFZNS2x4clpxZ1VzRmVuWVhUSElHT1JqZV94MjMwcGpwaF9QamRXRWtKRE41T19yQnVRZzVsR292NUZTbFl0NjNsMzItS0N0QWlVQUoxc3dJeFJRSQ?oc=5",
+   "datetime": 1795983233
+  },
+  {
+   "headline": "OPEC+ fails to make progress on key 2027 decisions as rifts emerge - Reuters",
+   "summary": "OPEC+ fails to make progress on key 2027 decisions as rifts emerge  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNLVd0djVRVUhUenVMUUhzbUtiV1JDbEozenJyMTNwUHRuMFdQdi16bGVrT0Y4SFN2UmFIcG1YSC0tYWRTVWdKLThRUUY3dGFHano0XzlLeUNmelIxS0pGR0xHdVpKVXIwTVNPdTByQ3M5MjFGMDV2VngySXJzM3ZoTG1tOWFaeDdyRTJJcUtHMUxHNFNvcVhqa2hxZHZtaUNsZWRRcFRlbTlMVVgtUEQ5Sm9xRHpCYl92Ync?oc=5",
+   "datetime": 1795979632
+  },
+  {
+   "headline": "Yemen war can end 'tomorrow' if Houthis come to the table, Saudi-led coalition official says - Reuters",
+   "summary": "Yemen war can end 'tomorrow' if Houthis come to the table, Saudi-led coalition official says  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPV21PbzhmclNPajRGeHd3Rk9BekIwOHMzREY2RERTT3V5d0JOZmdsM0NXVzM5YWljUXJvaHFLbG5Eck1hc1RjUUtrVGpWb3Fqei1RTmJ3RlgtR21zZFhaZUJhR01oRVBSVUNCXzZwQkd6MFhnWTRkbXdqNUlWS3ppVjdLQmZTZHFRcF90bDBNaXlHMU5SeTZnUkU4M25aT3RKWE9Wc3RrdlE1anVNUU9fMEFaaElnRWR5NFRLYWJNcG9QeFNRWUR1dDNMMA?oc=5",
+   "datetime": 1795978829
+  },
+  {
+   "headline": "Jordan's Court of Cassation upholds death sentences for perpetrators of deadly church attack - Reuters",
+   "summary": "Jordan's Court of Cassation upholds death sentences for perpetrators of deadly church attack  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPMlR4dWVndlhrR3o0OVZzQ0VsVlhZZjB0RXQydC16Ym1fMTU5bnZBUVByQ1dsVzA2WVN4dHB2NkpFaHIzb3pydEM3NU9nZmR3Ql9wMWRhVDdFUGE5cTRBU3NpakZHa0R2dDFFdE9yNF9fM1psaGppWGloMm9rSnRhalZqazlzTUR4dVhLLVFvcjU1ams1ZjhzWDI0MUwwa05seDE5djVBcWg3SzVyZ3U1emZjTG1jelBkQmxaZnhRbHN3SzI0VU44?oc=5",
+   "datetime": 1795973961
+  },
+  {
+   "headline": "Israel's Eisenkot plays down unity government option after meeting Netanyahu - Reuters",
+   "summary": "Israel's Eisenkot plays down unity government option after meeting Netanyahu  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZFNib0xiSGVaSTFjcV9tSlJueUc2YW1paTU2b1l3UmcwSW9XaERxWHRXX3JqWHA5Y1Uzb2hvZERJdVJVQm9XRk13azI0MkxlWHIwNFVWY1BnNVZBVk9LMTRSeXU0RnlUUlh2eWFkZWNOX2tJYkQ5bTgzMzdWOGpGbm1tMWUwdlczUmMyVDVweXVvdEtucThKSlktS3o0SUhGeUR1bldXNVRWWGE3ajN6NkVJdWhRc2wzeHQxQTMwMk1MRFFIQWNB?oc=5",
+   "datetime": 1795973219
+  }
+ ],
+ "macro": [],
+ "macro_analysis": "",
+ "tips": [],
+ "glossary": {
+  "term": "x",
+  "explanation": "y"
+ },
+ "weekly_recap": null
+}
