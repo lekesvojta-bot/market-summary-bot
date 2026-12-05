@@ -1,0 +1,651 @@
+{
+ "timestamp": "2026-12-05T00:46:50.186699+00:00",
+ "stocks": [
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA Corp.",
+   "quote": {
+    "symbol": "NVDA",
+    "price": 138.81,
+    "change_pct": -7.810320781032072,
+    "day_high": 141.18,
+    "day_low": 136.51,
+    "day_open": 140.05
+   },
+   "news": [
+    {
+     "headline": "Prediction: Nvidia Will Be a $5 Trillion Company Again. Here's When I Think It'll Happen.",
+     "summary": "Getting back to $5 trillion might be easier than you think.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=ca84a1a2faf77c11538665946d82f9ce254f19b55c336d24084a91f93dbd0e89",
+     "datetime": 1796427302
+    },
+    {
+     "headline": "Trump tells Congress to go easy on Jensen Huang after blistering testimony: 'I personally don’t want to lose Babe Ruth'",
+     "summary": "“The most powerful weapon in the world today is a chip, and we have the master.\"",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=61deaa1cf745f9d83f1772cc2602d2a31f3a627fdaa897adb5a94ef253dc38b7",
+     "datetime": 1796427000
+    },
+    {
+     "headline": "Nvidia delays 10-Q report after revealing a breakdown in internal safeguards. What else don't investors know?",
+     "summary": "Nvidia's situation gets even worse.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=25d32d6a7e5fd5349b284bf71ab3afc5bfe8554154973ae49a012fb4923b1ea0",
+     "datetime": 1796426959
+    },
+    {
+     "headline": "Only 1 of These 2 eVTOL Stocks Is Likely to Set Investors Up for Life. Here's My Pick.",
+     "summary": "Joby Aviation and Archer Aviation are both pushing electric air taxis forward. Here's how Toyota, FAA progress, and defense plans set them apart.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=cc5a9a1f0aca3514992e9985422c28b19efdbc37e38823abc02e01aed9bde62f",
+     "datetime": 1796426702
+    },
+    {
+     "headline": "Jensen Huang and Good Governance",
+     "summary": "Readers weigh in on Nvidia’s CEO, the case for investing in gold, and Micron, Sandisk, and peak profitability.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=468c525b8395ef792eabc662d8b66edc1e97841f562bec85d975a625746c1933",
+     "datetime": 1796426520
+    },
+    {
+     "headline": "Nvidia misses an SEC deadline for a quarterly report as it investigates Jensen Huang's affairs",
+     "summary": "Nvidia said Friday it missed a deadline for filing a quarterly report after identifying weaknesses in its internal controls over financial reporting. The disclosure comes amid its investigation into CEO Jensen Huang’s relationship with Alice Huang, a businesswoman reportedly linked to Chinese intelligence, and whether its artificial intelligence chips have been illegally diverted to China.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2da6961fac69c2926abeb5fad2dfe4655a4f91121a53ea524dac0dab37bfdffc",
+     "datetime": 1796426390
+    },
+    {
+     "headline": "Jim Cramer sends strong signal on 3 popular AI stocks",
+     "summary": "The CNBC host is challenging comparisons with one of Wall Street’s most notorious market bubbles.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=e8ceb8bcc04e36226a598e65a7421e0b80d1ec76e0d071a464b07fa84b70450e",
+     "datetime": 1796425620
+    },
+    {
+     "headline": "Why Bitcoin Keeps Falling",
+     "summary": "Bitcoin fell below $50,000 for the first time since 2024 as fears that AI could crack crypto's encryption kept building.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=3cbe291a6e39de6911ce2dc2fdf1636433661929713017b607affa21bda3f82a",
+     "datetime": 1796425502
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-23",
+   "next_earnings": {
+    "date": "2027-02-23",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-12-31",
+    "actual": 2.68,
+    "estimate": 2.53,
+    "beat": true
+   },
+   "week_change_pct": -7.0261219022103205,
+   "analysis": "placeholder",
+   "outlook": "loss"
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices",
+   "quote": {
+    "symbol": "AMD",
+    "price": 451.14,
+    "change_pct": -8.011336989988381,
+    "day_high": 466,
+    "day_low": 441.35,
+    "day_open": 465.19
+   },
+   "news": [
+    {
+     "headline": "Nvidia Stock (NVDA) Dives over 7% Despite Praise from Goldman Sachs",
+     "summary": "Nvidia (NVDA) stock was down 7.6% on Friday, despite praise from a top Wall Street analyst. Goldman Sachs analyst James Schneider reiterated his support for Nvidia in a note to clients today. That included a restated Buy rating and $220 price target for the company’s shares. This price target represents a possible 46.11% upside for NVDA stock. Investors will also note that NVDA stock has decreased 19.27% year-to-date and has fallen 17.89% over the past 12 months. In his note to clients, Schneide",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=33576907d4838ddaf8218c6c647ad317f4a3a7b4ecf59f4d6c20a2ea12fd7e68",
+     "datetime": 1796424729
+    },
+    {
+     "headline": "OpenAI Is Reportedly 20% Behind Its Revenue Target. Here's the Stock With the Most to Lose.",
+     "summary": "One customer accounts for roughly 45% of this company's contracted backlog.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=246689310c2b4cd94b41ca416d693bf2755c473021bb1e9ded672283f0a4975a",
+     "datetime": 1796422666
+    },
+    {
+     "headline": "OpenAI's miss exposes the AI trade's concentration problem",
+     "summary": "Stocks are selling off on a report that OpenAI's annualized revenue stalled at $50 billion, nearly 20% below its own target. Deirdre Bosa explains why a noisy, unaudited run-rate number can still rattle the entire market: Microsoft, Oracle, Amazon, and the neoclouds are spending hundreds of billions as \"AI landlords,\" and roughly a third of the hyperscaler backlog is rented by one private tenant, OpenAI.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=e03e8dd4b271370f50575c2d1f9bd387b167d5f50dbbba5efdfc5b889999ad25",
+     "datetime": 1796422308
+    },
+    {
+     "headline": "Why Arm Holdings Stock Was Falling Today",
+     "summary": "A short-seller report said SoftBank was inflating Arm's revenue. Here's what it means for investors.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d1884151ef3c6c335654900fabf6ee5519acadde717ce5d530a8e81de5681334",
+     "datetime": 1796419867
+    },
+    {
+     "headline": "This Is the Year's Top Stock -- and It's Not Even Close",
+     "summary": "Just 15 S&P 500 stocks have doubled this year. One is up 734%.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=7eb5cf2db13fb880b4d08db8efccf24cde6e84650320ffca18f6b02210fd2f68",
+     "datetime": 1796419037
+    },
+    {
+     "headline": "AI Stocks Crash on OpenAI ARR, Core Scientific CEO Interview, Nebius Vineland Data Center Lawsuit",
+     "summary": "Today, we open with a stock market update as AI stocks crater on news that OpenAI’s $50B ARR for November is 20% lower than its target for Q4. Plus, Core…",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=dd02a9fdc6e8c1e4053c3a238c4f87585929a205d8cd07c44e45bcf538ab090a",
+     "datetime": 1796417992
+    },
+    {
+     "headline": "AMD Stock Is Down Around 30% From Its All-Time High. Is It Time to Buy This Beaten-Down AI Giant?",
+     "summary": "AMD is expensive compared to its peers.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=484b4bbb6c8bd539d0d7d55672387addbc915d48343666b5bff45de55a4b499d",
+     "datetime": 1796417582
+    },
+    {
+     "headline": "Autocallable ETFs: 15% Yields, But What's the Catch?",
+     "summary": "Autocallable ETFs gain traction as investors chase high yields. What you need to know.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=5107e3d08b58069b014d4841f8fd4825e16bc490efc8708175de12d5512371dc",
+     "datetime": 1796414160
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-01",
+   "next_earnings": {
+    "date": "2027-02-01",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.09,
+    "estimate": 1.97,
+    "beat": true
+   },
+   "week_change_pct": 11.110016501243756,
+   "analysis": "p",
+   "outlook": "loss"
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "Alphabet Inc.",
+   "quote": {
+    "symbol": "GOOGL",
+    "price": 285.39,
+    "change_pct": -2.166535257618866,
+    "day_high": 294.42,
+    "day_low": 283.3405,
+    "day_open": 289.53
+   },
+   "news": [
+    {
+     "headline": "Warren Buffett: How He Did It",
+     "summary": "What was his secret sauce? Deep research, a focus on blue-chip companies, and the ability to make quick decisions.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=3925e63f93f05aadc86f2a68fbaea8ea9da6ced8710027728e98c215b743417c",
+     "datetime": 1796424840
+    },
+    {
+     "headline": "We Found a Use for AI: SEC Filings",
+     "summary": "Companies appear to be using artificial intelligence to write reports filed with the SEC.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d97ccc29aeabafa013988720213ab0656979d34ede52513392189c02a7963203",
+     "datetime": 1796424600
+    },
+    {
+     "headline": "Fortanix Provides Organizations with a Clear Path to Post-Quantum Cryptography Migration Following NSA's Call for Immediate Action",
+     "summary": "SANTA CLARA, Calif., December 04, 2026--Fortanix® Inc., a global leader in data and AI security and pioneer of Confidential Computing, today highlights its established platform for helping organizations transition to quantum-resistant cryptography. For years, Fortanix has supported the full PQC migration journey through a unified platform that enables organizations to discover vulnerable cryptographic assets, map dependencies across their environments, and execute migration strategies using the",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=14de9ed2dd30f379b92f62f1bab4abdb25fd3158bc11c28f1349702b8027bef8",
+     "datetime": 1796424120
+    },
+    {
+     "headline": "Post-AI Encryption: What the Federal Warning Means for Your Organization, and What to Do First",
+     "summary": "on what we know, what we don't, and two things worth doing about itST. LOUIS, MO / ACCESS Newswire / December 4, 2026 / Yesterday the NSA, CISA and the Office of the National Cyber Director put out a statement saying AI companies have disclosed discoveries that affect the security of some of the cryptography in use right now.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=32073df38e89fd167b1ca683781151a702c17d6d7c534422878f01da63fd5c1c",
+     "datetime": 1796423700
+    },
+    {
+     "headline": "OpenAI's miss exposes the AI trade's concentration problem",
+     "summary": "Stocks are selling off on a report that OpenAI's annualized revenue stalled at $50 billion, nearly 20% below its own target. Deirdre Bosa explains why a noisy, unaudited run-rate number can still rattle the entire market: Microsoft, Oracle, Amazon, and the neoclouds are spending hundreds of billions as \"AI landlords,\" and roughly a third of the hyperscaler backlog is rented by one private tenant, OpenAI.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=e03e8dd4b271370f50575c2d1f9bd387b167d5f50dbbba5efdfc5b889999ad25",
+     "datetime": 1796422308
+    },
+    {
+     "headline": "Hugging Face CEO: AI's power concentration is 'quite scary'",
+     "summary": "Clément Delangue, Hugging Face Founder and CEO, joins Yahoo Finance's Deirdre Bosa to discuss how concentrated talent and compute are giving a handful of labs, Anthropic (ANT) in particular, unprecedented power, and that open source is the best way to counterbalance it.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=91544b0e3cce58a27eb9b8572fa6a63cfcdb3f091d7443989269ea85f50d987c",
+     "datetime": 1796421438
+    },
+    {
+     "headline": "Anthropic Overtakes Tesla, Hitting $1.7 Trillion Market Cap: But Still Trails SpaceX",
+     "summary": "Anthropic is now the seventh-largest U.S.-listed company by market cap, above Tesla but below AI and rocket launch company SpaceX.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=ee1c614953385e062ae7d611abd48e9de28eae738d14e1ac1587f6496a2d8c10",
+     "datetime": 1796421432
+    },
+    {
+     "headline": "Alphabet's SpaceX Stake Is Down About $6 Billion Since Sept. 30. Here's What It's Worth Now.",
+     "summary": "Alphabet's portfolio has taken a hit since Q3 figures were released.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=3060fb3597c6e5dc054ea9b902e530a93ae50d74d3361a142f1a7f1159f84dac",
+     "datetime": 1796421121
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-02",
+   "next_earnings": {
+    "date": "2027-02-02",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.67,
+    "estimate": 3.11,
+    "beat": false
+   },
+   "week_change_pct": 4.5001830831197225,
+   "analysis": "p",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "META",
+   "name": "Meta Platforms",
+   "quote": {
+    "symbol": "META",
+    "price": 625.7,
+    "change_pct": -0.2884416184602549,
+    "day_high": 651.285,
+    "day_low": 622.45,
+    "day_open": 631.17
+   },
+   "news": [
+    {
+     "headline": "We Found a Use for AI: SEC Filings",
+     "summary": "Companies appear to be using artificial intelligence to write reports filed with the SEC.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d97ccc29aeabafa013988720213ab0656979d34ede52513392189c02a7963203",
+     "datetime": 1796424600
+    },
+    {
+     "headline": "If AI Slows, Trump’s Top Economist Says US Growth “Would Be Slightly Negative.” Nvidia Carries That Weight",
+     "summary": "Key TakeawaysNational Economic Council director Kevin Hassett said Friday that US GDP growth “would be slightly negative” if AI slows, the same day the November jobs report showed a loss of 6,000 jobs. Much of that AI spending comes from Microsoft, Amazon and Meta and goes to Nvidia, so Nvidia’s sales now concern the White House as well as investors.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=e1c7b9be292c576a59df24f35f04cefd2d2d482f24398c1252d4cd31e1a9ff65",
+     "datetime": 1796421230
+    },
+    {
+     "headline": "Buffett Created a Succession Blueprint. Huang Created a Mess.",
+     "summary": "The Berkshire succession plan was logical, linear and defensible. It’s a different story at Nvidia.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=05708b9fab58db14c291eda679326c8376d1735afe190ad3f3ef526994e18c33",
+     "datetime": 1796418120
+    },
+    {
+     "headline": "Google Is Getting Closer to Bringing Ads to Gemini",
+     "summary": "Google is hiring for a senior artificial-intelligence executive who will lead the development of advertising on its Gemini AI app, a listing shows.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=96d95a5ebb752e0c639c43b633a2db60c0c3768213ad9b9c78b66166cf56106c",
+     "datetime": 1796416680
+    },
+    {
+     "headline": "Apple's Biggest Cash Cow Faces Bold New Threat From Meta",
+     "summary": "A former Apple executive is helping reshape Meta's ambitions.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=6e70783877ecce41b89b02e81175e794f9bcc943ce07d549bdc72a19e5b4b9e3",
+     "datetime": 1796415379
+    },
+    {
+     "headline": "Could Meta Take On the iPhone? Its CTO Says He’d Consider a Phone-Like Device",
+     "summary": "Meta's CTO just admitted he'd consider building a phone, and the company already has a failed Facebook handset in its past. What would it take to challenge Apple, and what could it cost shareholders?",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=00983a0210516b0dde0604424292d239b8a0832ba88e46e0a090f4c2a7383f23",
+     "datetime": 1796412126
+    },
+    {
+     "headline": "Is Meta Platforms (META) Reasonable After Its Multibillion AI Push?",
+     "summary": "Meta Platforms has delivered a powerful multi year share price run. With the stock recently around US$627.51 and fresh AI and regulatory headlines in the mix, the key question is how well that price lines up with the cash the business can produce. Over the past 3 years the share price has gained 94.0%. That places significant emphasis on whether Meta's underlying cash generation can continue to support that kind of move. New multi billion dollar commitments and negotiations around AI chip...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=46f21e43ebe45514dff689d4bc617e4e1fe665a81c2473dc92844b9cdbfbda5d",
+     "datetime": 1796411736
+    },
+    {
+     "headline": "Meta Stocks Rise 2.11% as Barclays Backs $880 Target on AI Revenue",
+     "summary": "Barclays sees Meta's newer AI businesses topping $116 billion, or 24% of revenue, by 2030, even as AI chip names tumble.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1634618d783ba0ac48a4a70b147098f201400f075859e409d1ad5448856c398a",
+     "datetime": 1796411365
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 7.4,
+    "estimate": 6.87,
+    "beat": true
+   },
+   "week_change_pct": 2.5922707373460887,
+   "analysis": "p",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "quote": {
+    "symbol": "AAPL",
+    "price": 345.87,
+    "change_pct": -0.2825428859737691,
+    "day_high": 350.9199,
+    "day_low": 344.27,
+    "day_open": 349.76
+   },
+   "news": [
+    {
+     "headline": "Warren Buffett: How He Did It",
+     "summary": "What was his secret sauce? Deep research, a focus on blue-chip companies, and the ability to make quick decisions.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=3925e63f93f05aadc86f2a68fbaea8ea9da6ced8710027728e98c215b743417c",
+     "datetime": 1796424840
+    },
+    {
+     "headline": "Post-AI Encryption: What the Federal Warning Means for Your Organization, and What to Do First",
+     "summary": "on what we know, what we don't, and two things worth doing about itST. LOUIS, MO / ACCESS Newswire / December 4, 2026 / Yesterday the NSA, CISA and the Office of the National Cyber Director put out a statement saying AI companies have disclosed discoveries that affect the security of some of the cryptography in use right now.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=32073df38e89fd167b1ca683781151a702c17d6d7c534422878f01da63fd5c1c",
+     "datetime": 1796423700
+    },
+    {
+     "headline": "Trump Says TSMC Has “Close to 100% of the Market.” Its $265 Billion U.S. Investment Has a Price",
+     "summary": "Key TakeawaysPresident Trump praised TSMC’s $265 billion U. S.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=96167643eb66897ba3eaf2599f4908dbff211f01e5696468ddc72fdad8afffc7",
+     "datetime": 1796421558
+    },
+    {
+     "headline": "Anthropic Overtakes Tesla, Hitting $1.7 Trillion Market Cap: But Still Trails SpaceX",
+     "summary": "Anthropic is now the seventh-largest U.S.-listed company by market cap, above Tesla but below AI and rocket launch company SpaceX.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=ee1c614953385e062ae7d611abd48e9de28eae738d14e1ac1587f6496a2d8c10",
+     "datetime": 1796421432
+    },
+    {
+     "headline": "5 Best Fidelity ETFs to Buy Now",
+     "summary": "Fidelity is well-known for its actively managed mutual funds. The asset manager has also built a robust ETF lineup in recent years.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=9872ccf84612518261667a2288bdb55bef1518064b75efc43e846dc479ceff88",
+     "datetime": 1796420829
+    },
+    {
+     "headline": "Warren Buffett's Greatest Lesson to Investors Powered His Biggest-Ever Win -- and Still Rings True Today",
+     "summary": "Following the Oracle of Omaha’s passing at 96, the capital-efficiency rule behind Berkshire Hathaway’s huge Apple bet still rings true in today's AI-driven market.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=fbb27ca243311025e916cbb94d7abe7d1e88da3dfd79fcb49b179150a587ec2b",
+     "datetime": 1796416201
+    },
+    {
+     "headline": "If You'd Invested $1,000 in VOO 10 Years Ago, You'd Be Holding a Different Fund Today. Here's What Changed.",
+     "summary": "The 10-year result looks simple, but the fund behind it changed a great deal.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2eb09b323926c335def6be881925a116cc665d2148a822c56884799157e1dc91",
+     "datetime": 1796415782
+    },
+    {
+     "headline": "Apple's Biggest Cash Cow Faces Bold New Threat From Meta",
+     "summary": "A former Apple executive is helping reshape Meta's ambitions.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=6e70783877ecce41b89b02e81175e794f9bcc943ce07d549bdc72a19e5b4b9e3",
+     "datetime": 1796415379
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-27",
+   "next_earnings": {
+    "date": "2027-01-27",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.1,
+    "estimate": 2.03,
+    "beat": true
+   },
+   "week_change_pct": -2.7307497609539286,
+   "analysis": "p",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "MSFT",
+   "name": "Microsoft Corp.",
+   "quote": {
+    "symbol": "MSFT",
+    "price": 450,
+    "change_pct": -3.662948770096982,
+    "day_high": 459.16,
+    "day_low": 446.13,
+    "day_open": 457.95
+   },
+   "news": [
+    {
+     "headline": "Post-AI Encryption: What the Federal Warning Means for Your Organization, and What to Do First",
+     "summary": "on what we know, what we don't, and two things worth doing about itST. LOUIS, MO / ACCESS Newswire / December 4, 2026 / Yesterday the NSA, CISA and the Office of the National Cyber Director put out a statement saying AI companies have disclosed discoveries that affect the security of some of the cryptography in use right now.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=32073df38e89fd167b1ca683781151a702c17d6d7c534422878f01da63fd5c1c",
+     "datetime": 1796423700
+    },
+    {
+     "headline": "OpenAI Is Reportedly 20% Behind Its Revenue Target. Here's the Stock With the Most to Lose.",
+     "summary": "One customer accounts for roughly 45% of this company's contracted backlog.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=246689310c2b4cd94b41ca416d693bf2755c473021bb1e9ded672283f0a4975a",
+     "datetime": 1796422666
+    },
+    {
+     "headline": "OpenAI's miss exposes the AI trade's concentration problem",
+     "summary": "Stocks are selling off on a report that OpenAI's annualized revenue stalled at $50 billion, nearly 20% below its own target. Deirdre Bosa explains why a noisy, unaudited run-rate number can still rattle the entire market: Microsoft, Oracle, Amazon, and the neoclouds are spending hundreds of billions as \"AI landlords,\" and roughly a third of the hyperscaler backlog is rented by one private tenant, OpenAI.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=e03e8dd4b271370f50575c2d1f9bd387b167d5f50dbbba5efdfc5b889999ad25",
+     "datetime": 1796422308
+    },
+    {
+     "headline": "If AI Slows, Trump’s Top Economist Says US Growth “Would Be Slightly Negative.” Nvidia Carries That Weight",
+     "summary": "Key TakeawaysNational Economic Council director Kevin Hassett said Friday that US GDP growth “would be slightly negative” if AI slows, the same day the November jobs report showed a loss of 6,000 jobs. Much of that AI spending comes from Microsoft, Amazon and Meta and goes to Nvidia, so Nvidia’s sales now concern the White House as well as investors.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=e1c7b9be292c576a59df24f35f04cefd2d2d482f24398c1252d4cd31e1a9ff65",
+     "datetime": 1796421230
+    },
+    {
+     "headline": "5 Best Fidelity ETFs to Buy Now",
+     "summary": "Fidelity is well-known for its actively managed mutual funds. The asset manager has also built a robust ETF lineup in recent years.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=9872ccf84612518261667a2288bdb55bef1518064b75efc43e846dc479ceff88",
+     "datetime": 1796420829
+    },
+    {
+     "headline": "US Equity Markets End Lower Amid AI-Related Concerns",
+     "summary": "US equity indexes ended lower Friday amid concerns surrounding AI leaders Nvidia (NVDA) and Microsof",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=82555da690bed5e370e70bc46ec3e53f891473a2037ce8a85b96c33314edcd2a",
+     "datetime": 1796420618
+    },
+    {
+     "headline": "How OpenAI reminded Wall Street about AI's concentration problem",
+     "summary": "The Wall Street Journal recently reported that OpenAI's (OPAI.PVT) annualized revenue came in flat, at $50 billion through November. Deirdre Bosa takes a closer look at the story.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=3e17923b33d9774ea54a0ceff7eee7724548cd9322b769522ddde41221fb6887",
+     "datetime": 1796420519
+    },
+    {
+     "headline": "Microsoft’s (MSFT) Cloud Momentum Appears Priced In for 2027",
+     "summary": "Microsoft’s (MSFT) strong cloud momentum appears adequately priced heading into 2027. Shares of the software and cloud services giant have recovered from their early-2026 lows, which were driven by fears of artificial intelligence (AI) disruption. Microsoft’s strong cloud growth and Azure performance have now persuaded investors that the company will navigate the AI transition well, even if legacy Windows sales continue to come under pressure. However, Microsoft has still underperformed the Nasd",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=02e14137653d71f8c3b0294af4d43b9fb0a11186c0181756ef3bf56237305a8f",
+     "datetime": 1796418960
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 4.89,
+    "estimate": 4.82,
+    "beat": true
+   },
+   "week_change_pct": -8.150143898107894,
+   "analysis": "p",
+   "outlook": "loss"
+  },
+  {
+   "symbol": "VUAA",
+   "name": "S&P 500 (přes SPY)",
+   "quote": {
+    "symbol": "SPY",
+    "price": 728.08,
+    "change_pct": -1.501664006060758,
+    "day_high": 736.2,
+    "day_low": 725.665,
+    "day_open": 734.11
+   },
+   "news": [
+    {
+     "headline": "Buying SPY At Once Won 38 Of 47 Dips",
+     "summary": "If you're holding $1 million in cash, you're probably asking whether to buy stocks now or wait. SPY, a fund that tracks the S&P 500, sits about 5% under the record it set in early October, so prices are lower than they were but nobody knows whether the dip is over. History does show how best to put the money in: buying all at once usually ended the year richer, and spreading it out mostly bought a calmer ride.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=22ab7148ad6a5f396626208233840cf58de2759026d90f596a58d790f31bd8c3",
+     "datetime": 1796427371
+    },
+    {
+     "headline": "S&P 500, Nasdaq End Lower Amid Nvidia Weakness, While Quantum Security Risks Weigh On Bitcoin —  NVDA, TSLA, IBM, ANT In Focus",
+     "summary": "Bitcoin prices hit a two-year low as an appeal from U.S. officials and tech firms to upgrade cyber defenses rattled the sector.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=cf3153a64c2245f177d96aea2b918b6be95aed7f2b61a01d7ca654d62aeb87c4",
+     "datetime": 1796425088
+    },
+    {
+     "headline": "Jim Cramer Says Investors Should Take “Tons of Risk” Until Their Late 20s",
+     "summary": "Jim Cramer wants twentysomethings to gamble bigger than feels comfortable, yet he also warns retirees that playing it safe can leave them broke. His age-by-age playbook explains why both pieces of advice hold together, and where the real danger sits.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=c1c52aebf5ef0821f8c2e2c55856788187fd104690ea353dbb92a4ecf3a5d032",
+     "datetime": 1796422752
+    },
+    {
+     "headline": "At 63, He Moves $800,000 From His 401(k) Into a Sports-Team Fund. Teams Have Beaten the S&P 500 for 20 Years. After Manager Fees, a Plain S&P 500 Fund Leaves Him $181,000 Richer in 10 Years",
+     "summary": "Sports franchises have crushed the market for two decades, and a 63-year-old wants his 401(k) in on it. Before he moves a dollar, the manager's cut, a lockup, and a Medicare surprise are waiting.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=36d1a475eb8f994a9dab7dce3fe829f92188799d7b50be78dc692ef9f081d292",
+     "datetime": 1796414576
+    },
+    {
+     "headline": "Autocallable ETFs: 15% Yields, But What's the Catch?",
+     "summary": "Autocallable ETFs gain traction as investors chase high yields. What you need to know.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=5107e3d08b58069b014d4841f8fd4825e16bc490efc8708175de12d5512371dc",
+     "datetime": 1796414160
+    },
+    {
+     "headline": "7 Best Stocks to Gift Your Grandchildren",
+     "summary": "The best stocks to give your grandchildren have certain qualities in common. Here, we let you know what those are.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=19c38e62dc174f24ef31c9e11c7d7503e8c13bca1b0f46751104d2ab4f28a05c",
+     "datetime": 1796411739
+    },
+    {
+     "headline": "Caterpillar Turned $1,000 Into $7,725 in 10 Years. Now It’s Cashing In on the AI Boom",
+     "summary": "A century-old maker of bulldozers now supplies the turbines powering AI data centers, yet its stock has gone nowhere for a year. One timing quirk explains why a spectacular decade hides a brutal stretch, and why the next drop may not be the last.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=261a0c91d0618f0e34b877c45cda495ce7f7a233bc720652723c4a3f7fc0830d",
+     "datetime": 1796410030
+    }
+   ],
+   "note": "VUAA je evropský ETF na S&P 500 (LSE/Xetra), Finnhub free tier ale evropské burzy nepodporuje. Cena a novinky jsou proto z amerického ETF SPY, který sleduje stejný index 1:1.",
+   "earnings_date": null,
+   "next_earnings": null,
+   "last_earnings": null,
+   "week_change_pct": 1.5878331240407415,
+   "analysis": "p",
+   "outlook": "neutral"
+  }
+ ],
+ "macro_news": [
+  {
+   "headline": "F-16 goes down near Iran, pilot rescued by drone boat, WSJ reports - Reuters",
+   "summary": "F-16 goes down near Iran, pilot rescued by drone boat, WSJ reports  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaEpFRVBXWlZuTWFoTjF0NDVJamMxcmR5NUZIMENuelJaMU83dURHQjlkbGdZbUxpRFVtVnpKZzdTU2FLLUdJWE1rTjdneEprWXpLdzVNa0cwN1dXS0RuZFFUUjQzNGw5VHN2alJhclZjRmo1VWU3N3VUQXNJamJqemlFUS16LVd1cnY3M3VjSkVQSDYzYWp2S0VoclVVcnRZSXpTNU9LYUZKR0ZvZE15NGYzUzVFQ3BFd0E?oc=5",
+   "datetime": 1796425920
+  },
+  {
+   "headline": "Militants take hostages at Barrick mining project in Pakistan - Reuters",
+   "summary": "Militants take hostages at Barrick mining project in Pakistan  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWhiWXlnV1RSUGppTkFRSDEteUdMeGJhWkhSaHlqWUwwSE5pdGtFeUdlM3E5X0tnVkE4alpGMTBCWG1qZEFfRW9sMGxHUlZqU2E2Ty1pdW1NdFNVbnc3elc3NE53cTNoQzdDM29sdndfMy1OcEV3QnZJUXJXeVVRWDl6Mlk3YVplM1BXbkFVWkFHZVRvZEJwdEtQWlNSRWlyYjBXS25IRHl0dW1WVmdoWHZ6SUZJbW5Vd3I2WQ?oc=5",
+   "datetime": 1796424595
+  },
+  {
+   "headline": "Former Trump adviser John Bolton sentenced to six months in prison in classified documents case - Reuters",
+   "summary": "Former Trump adviser John Bolton sentenced to six months in prison in classified documents case  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPWXhEVk81TXpSMFVpX09YX29jM0xuRHlHeENad0FRWF94TVNnanozZTlTMTV3bnRyeHRVR1VHUWJ4QUVyUzFCOVhzRnBNeW10QmlzQy1paU5NMmJPWDFiMFY3eUdnYWM2cno2UmRjbXVpT2xxcG4xa2J0VEx5LUQyaFVDS0N6VWNPbnZsaUNqTXp3TGxNNnljNk1la1IzR0R4b2NYY0VSQTBVX05yZDc5QmhQZFdiaUFYdFYzUWFTb2c?oc=5",
+   "datetime": 1796421605
+  },
+  {
+   "headline": "CFTC finalizes rules for reviewing prediction-market event contracts",
+   "summary": "The CFTC finalized a framework for deciding when prediction-market event contracts, including sports contracts, are contrary to the public interest.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/04/cftc-prediction-market-event-contract-rule.html",
+   "datetime": 1796416946
+  },
+  {
+   "headline": "Oil falls after US employment declines, crude inventories build - Reuters",
+   "summary": "Oil falls after US employment declines, crude inventories build  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQXFxLXpxNXd0dFpjUmJrQXRvd3JGUko1MmhDalZrazNDOW9zaWg1QkN6cUtfVi1EdzF6TFFDcUhObVBoVGpQLW9ETTB4a2pWNFZYQXJxZWtMS21LSG15SEFackJZNWhERGQzME1rR2g5QzRRT2VQa0FfbU1KLXpZVU9jbjBDbjQ1UnlXZGxyQWdCNll0Z2lVYlAzcU04MDgybkV0bHN3dHoyVVlLVTA4eF9MWmduMXZGZDI0OFR1WndLcnJu?oc=5",
+   "datetime": 1796415382
+  },
+  {
+   "headline": "Are ‘zero-sugar’ foods actually healthier? What nutrition experts say",
+   "summary": "Are zero-sugar foods and beverages actually sugar-free and healthier? Here's what nutrition experts say about the sweetener found in many of those products.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/make-it/2026/12/04/allulose-sugar-free-sweetener-health.html",
+   "datetime": 1796414017
+  },
+  {
+   "headline": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
+   "summary": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/04/ai-stocks-slide-on-openai-growth-jitters-plus-the-latest-on-salesforce-.html",
+   "datetime": 1796413761
+  },
+  {
+   "headline": "Government shutdown threat could derail holiday travel",
+   "summary": "Over half of Americans with holiday travel plans said they would change or cancel those plans if the government shuts down, per a survey by Morning Consult.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/04/government-shutdown-holiday-travel.html",
+   "datetime": 1796409452
+  }
+ ],
+ "macro": [],
+ "macro_analysis": "",
+ "tips": [],
+ "glossary": {
+  "term": "x",
+  "explanation": "y"
+ },
+ "weekly_recap": null
+}
