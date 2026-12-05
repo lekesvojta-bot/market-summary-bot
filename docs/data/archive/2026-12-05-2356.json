@@ -1,0 +1,473 @@
+{
+ "timestamp": "2026-12-05T23:56:02.226089+00:00",
+ "stocks": [
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA Corp.",
+   "quote": {
+    "symbol": "NVDA",
+    "price": 138.81,
+    "change_pct": -7.810320781032072,
+    "day_high": 141.18,
+    "day_low": 136.51,
+    "day_open": 140.05
+   },
+   "news": [
+    {
+     "headline": "Nvidia faces major governance and financial transparency risk",
+     "summary": "The chipmaker’s SEC notice points to problems inside the boardroom.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=751d4caeb6c70c5c9181b9122ca2be554434281e1baf55fa5f4f7ab00e124c1c",
+     "datetime": 1796507493
+    },
+    {
+     "headline": "Better AI Stock: Anthropic vs. Nvidia",
+     "summary": "Anthropic may be the most exciting AI company on the market, but Nvidia gets paid every time Claude grows, and its shares cost far less for each dollar of expected earnings.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=4bc4758d3c8973457298d14f9651c66b4867598f5609d12c58ed4d17b8765f69",
+     "datetime": 1796506202
+    },
+    {
+     "headline": "Lucid’s Deliveries Slipped. Gravity Gave Investors an Intriguing Silver Lining.",
+     "summary": "Despite selling fewer vehicles, Lucid's revenue rose in part due to strong Gravity pricing.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=f4eebf4df98ddc40872f12cbe198b2b663f9db08ec8d7e100d9f041e8a24d7b5",
+     "datetime": 1796505902
+    },
+    {
+     "headline": "SpaceX’s Starlink Nearly Doubled Its Subscribers While Revenue per User Slid 17%",
+     "summary": "The lucrative segment is giving up price for scale, and its profits show the trade is paying off.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=60f442abd70e864e49dd6b97ba7e4f165faa61a350c015c770c569eb01535312",
+     "datetime": 1796504702
+    },
+    {
+     "headline": "Eli Lilly Stock Is Near $1,400 a Share. Is a Stock Split Next?",
+     "summary": "The stock is long past the point at which it has split its stock before.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1d6629614b3344e4d0a1de140f85410418abfe0a85cde0556275d481393f2344",
+     "datetime": 1796503802
+    },
+    {
+     "headline": "What $5,000 Invested in Enterprise Products Partners Pays You in Dividends Every Year",
+     "summary": "The company has raised its dividend for 28 consecutive years.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=4017af23e329fa83cd674789a7d794c8c9ff964c8eb0bebd2087f3763615e981",
+     "datetime": 1796502002
+    },
+    {
+     "headline": "Microsoft Stock Just Lost $320 Billion in a Week, More Than Nvidia. Here's What Investors Should Do",
+     "summary": "An embarrassing outage and fresh doubts about OpenAI sent the software giant's stock down nearly 9% in five days. The business behind it hasn't changed nearly as much.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=8b33b1cab352dc4b3b969f32ba077327b85aaf842e685bdb6a19a88b40e03915",
+     "datetime": 1796501987
+    },
+    {
+     "headline": "Nvidia Is 42% Off Its All-Time High. What Would Make This Dip Worth Buying?",
+     "summary": "A better entry price only helps if the company's earnings power holds up.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1ac26efdc315066f716871df169f2cdfe2e2a67b5caa38625186f7e12c06f794",
+     "datetime": 1796501882
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-23",
+   "next_earnings": {
+    "date": "2027-02-23",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-12-31",
+    "actual": 2.68,
+    "estimate": 2.53,
+    "beat": true
+   },
+   "week_change_pct": -7.761313044056088,
+   "analysis": "Nvidia dnes zaznamenala citelný propad o 7,81 % a je již 42 % pod svým historickým maximem, což naznačuje, že trh přehodnocuje některé své dřívější velmi optimistické AI projekce. Klíčovým tématem je zpráva o problémech s firemní správou a transparentností, na kterou upozornila SEC - takové signály obvykle zvyšují nejistotu investorů ohledně kvality vedení firmy a mohou vést k dočasnému výprodeji i bez změny fundamentálních čísel. Současně se objevují srovnání s konkurencí typu Anthropic, které naznačují, že i když AI boom pokračuje, Nvidia už nemusí být jediným způsobem, jak na něm vydělat - nicméně stále je klíčovým dodavatelem infrastruktury pro firmy jako Anthropic, takže z jejich růstu profituje nepřímo. Za posledních 7 dní je akcie dole o 7,76 %, což ukazuje, že pokles není jen jednodenní výkyv, ale trend posledního týdne. Poslední reportované výsledky byly nad odhady (EPS 2,68 vs. 2,53), což je fundamentálně pozitivní signál a ukazuje, že byznys samotný stále roste rychleji, než trh čekal. Rizikem je kombinace vysoké valuace, závislosti na kapitálových výdajích velkých technologických firem do AI infrastruktury a nyní i obav o governance. Dalším rizikovým faktorem je nepřímá vazba na OpenAI a jeho výdaje - pokud velcí zákazníci zpomalí investice do AI, dopadne to i na Nvidii. Příští earnings jsou naplánovány až na 23. února 2027, takže do té doby bude cena více reagovat na makro zprávy, sentiment v sektoru a případné další detaily kolem SEC notice. Investoři by měli sledovat, zda se objeví konkrétnější informace o povaze problémů s governance, protože to může určit, zda jde o krátkodobý šum, nebo hlubší problém. Celkově zůstává dlouhodobý příběh AI infrastruktury nedotčen, ale krátkodobě je nálada křehká a volatilita zvýšená.",
+   "outlook": "loss"
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices",
+   "quote": {
+    "symbol": "AMD",
+    "price": 451.14,
+    "change_pct": -8.011336989988381,
+    "day_high": 466,
+    "day_low": 441.35,
+    "day_open": 465.19
+   },
+   "news": [
+    {
+     "headline": "Intel Is Up 45% in a Year. Doubling Its Server Chip Capacity Is “Still Not Enough.” Time to Buy?",
+     "summary": "Key TakeawaysIntel stock is up 45% in the past year, but a weak fourth-quarter outlook in late October left it far below its June high. Intel’s CFO says more than doubling its server chip capacity in 2027 still won’t meet demand, while rival AMD’s data center sales nearly doubled last quarter.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a79cbc48e08a734ea20ba575cc51f4c0a6b23a45cb102211d23e8bf9107329f3",
+     "datetime": 1796502124
+    },
+    {
+     "headline": "Intel Lost 39% in Three Months. Its Data Center Sales Just Grew 78%",
+     "summary": "Key TakeawaysIntel fell 7. 2% on Friday as a Wall Street Journal report on OpenAI’s revenue shortfall hit chip stocks, extending a 38.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=643567323d3249f2775a9b521e4e6f3c50c03d1ada139ebf7f30b0e1407f2300",
+     "datetime": 1796502095
+    },
+    {
+     "headline": "Advanced Micro Devices (AMD) Grapples With AI Demand Questions After A Major Customer Misses By 20%",
+     "summary": "Advanced Micro Devices (NasdaqGS:AMD) shares dropped after reports that OpenAI missed internal revenue targets by about 20% in recent months. The reported revenue shortfall has raised concerns about OpenAI's spending plans for AI infrastructure capacity tied to high-performance chips. Investors questioned demand assumptions for AMD's Instinct accelerators and Helios rack systems that were linked to OpenAI related workloads. The OpenAI revenue miss and potential impact on AMD's AI chip demand...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=326db96cf7d8ee86a95c90f701863f390846a002d4991de69c8e3562b8ec014f",
+     "datetime": 1796494132
+    },
+    {
+     "headline": "Chip Stocks Plunge as the SOX Falls 6.4% a Day After Topping 10,000",
+     "summary": "The chip index cleared a milestone it had struggled to hold, then gave it back almost instantly. Two ETFs with nearly identical Friday losses ended the week miles apart, and the reason sits inside their holdings.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=aa3a01926d73df25052fbaa647119e553a414f84fcc166d9e825f56b20830e92",
+     "datetime": 1796486915
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-01",
+   "next_earnings": {
+    "date": "2027-02-01",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.09,
+    "estimate": 1.97,
+    "beat": true
+   },
+   "week_change_pct": 6.265605125547643,
+   "analysis": "AMD zažilo prudký jednodenní propad o 8,01 %, přestože za posledních 7 dní je akcie stále v plusu o 6,27 %, což naznačuje, že šlo primárně o reakci na čerstvé zprávy, nikoli o obrat dlouhodobého trendu. Hlavním spouštěčem je informace, že klíčový AI zákazník OpenAI nedosáhl svých interních výnosových cílů zhruba o 20 %, což vyvolalo širší obavy, zda poptávka po AI výpočetním výkonu neroste tak rychle, jak trh očekával. Tyto obavy srazily celý index čipových firem SOX o 6,4 % jen den poté, co poprvé v historii překonal hranici 10 000 bodů - což je symbolicky významný zvrat nálady. Pro AMD je to citlivé téma, protože firma silně sází na růst segmentu AI akcelerátorů jako protiváhu k Nvidii, a jakékoli zpochybnění poptávky ze strany velkých AI laboratoří se promítá přímo do očekávání budoucích tržeb. Poslední reportované výsledky přitom byly nad odhady (EPS 2,09 vs. 1,97), což ukazuje, že aktuální byznys stále překvapuje pozitivně, i když trh teď hledí dopředu s větší opatrností. Rizikem do budoucna je koncentrace poptávky u několika velkých zákazníků (hyperscalerů a AI firem) - pokud jeden z nich zpomalí investice, efekt se rychle projeví na odhadech. Earnings jsou naplánovány už na 1. února 2027, tedy relativně brzy, a budou klíčovým testem, zda obavy z poptávky byly oprávněné nebo přehnané. Krátkodobě lze čekat zvýšenou citlivost na jakékoli zprávy související s OpenAI, Microsoftem a dalšími velkými odběrateli AI čipů. Dlouhodobě ale konkurenční pozice AMD vůči Intelu i Nvidii zůstává zajímavá, zejména v segmentu datacenter.",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "Alphabet Inc.",
+   "quote": {
+    "symbol": "GOOGL",
+    "price": 285.39,
+    "change_pct": -2.166535257618866,
+    "day_high": 294.42,
+    "day_low": 283.3405,
+    "day_open": 289.53
+   },
+   "news": [
+    {
+     "headline": "David Sacks on Warren Buffett: He Wanted Businesses Simple Enough to Be “Run by Monkeys”",
+     "summary": "Berkshire now faces its first year without Buffett, and David Sacks says the old master built his empire on a blunt premise about management. Does the evidence hold up, or did Berkshire quietly break its own rule?",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=406aa12e38cb8167025bca40d65da0db5727d2c9ada435b904e1cf05fc03568f",
+     "datetime": 1796494627
+    },
+    {
+     "headline": "If an AI Helps Hack Your Company, Who Pays? Big Companies Don’t Really Know",
+     "summary": "As AI makes cyberattacks cheaper and faster, businesses are questioning whether the companies developing these powerful models should also bear some financial responsibility for the damage they help cause.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=5cdcc22c78b3899b7d267b9e8a8035ca00453c2b0b580796aaec06a6da5b93cb",
+     "datetime": 1796486462
+    },
+    {
+     "headline": "Musk Says Cybercab Could Make “About 10 Times the Profit of the Cybertruck.” Uber and Lyft Are on the Other Side",
+     "summary": "Key TakeawaysElon Musk said at Tesla’s Dec. 3 annual meeting that Cybercab could earn about 10 times the Cybertruck’s profit, because building the Cybertruck takes as much work as building about five times as many Cybercabs.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2eff15552848b77a330bf28de5511a33620c6818ddafd508c47f3e415b0856bf",
+     "datetime": 1796486208
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-02",
+   "next_earnings": {
+    "date": "2027-02-02",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.67,
+    "estimate": 3.11,
+    "beat": false
+   },
+   "week_change_pct": 3.793279022403261,
+   "analysis": "Alphabet dnes klesl o 2,17 %, což je výrazně mírnější propad než u čistě hardwarových AI hráčů jako Nvidia nebo AMD, a za posledních 7 dní je akcie dokonce v plusu o 3,79 %. To naznačuje, že investoři vnímají Google/Alphabet jako relativně odolnější vůči aktuálním obavám z AI poptávky, pravděpodobně díky diverzifikovanému byznysu (vyhledávání, cloud, reklama) oproti firmám závislým čistě na prodeji čipů. Poslední kvartální výsledky ale byly pod odhady analytiků (EPS 2,67 vs. očekávaných 3,11), což je varovný signál a ukazuje, že ne všechno jde firmě podle plánu, přestože akcie si poslední týden vedla lépe než konkurence. Zprávy z dnešního dne se netýkaly přímo Alphabetu, ale širšího kontextu - například diskuse o odpovědnosti AI firem za škody způsobené zneužitím jejich modelů k kyberútokům je relevantní i pro Google, který vyvíjí vlastní AI modely. Rizikem pro Alphabet zůstává regulatorní tlak (antimonopolní žaloby, AI regulace) a konkurence v oblasti AI vyhledávání a cloudu. Zajímavá je také nepřímá vazba na automobilový/mobility sektor přes zmínky o Waymo a srovnání s Teslou a Uberem v kontextu autonomních vozidel. Earnings jsou naplánovány už na 2. února 2027, což je poměrně brzy, a po minulém zklamání budou investoři sledovat, zda firma dokáže překonat odhady. Krátkodobě by se cena měla pohybovat podle celkové nálady v tech sektoru, dlouhodobě zůstává Alphabet jedním z nejdiverzifikovanějších hráčů v AI prostoru.",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "META",
+   "name": "Meta Platforms",
+   "quote": {
+    "symbol": "META",
+    "price": 625.7,
+    "change_pct": -0.2884416184602549,
+    "day_high": 651.285,
+    "day_low": 622.45,
+    "day_open": 631.17
+   },
+   "news": [
+    {
+     "headline": "Meta Platforms Has Been Dead Money This Year. Here's Why You Should Buy the Dip.",
+     "summary": "Meta Platforms' fundamental growth does not align with its lackluster year-to-date performance.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=4edc62336d595ae6306030da7db6c68ead00430e7cdefb3562acca8628c8a5bf",
+     "datetime": 1796496602
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 7.4,
+    "estimate": 6.87,
+    "beat": true
+   },
+   "week_change_pct": -0.518315950139912,
+   "analysis": "Meta se dnes pohybovala prakticky beze změny (-0,29 %), což ji staví do kontrastu s prudšími propady u Nvidie, AMD nebo Microsoftu - za týden je pokles jen mírný (-0,52 %). To naznačuje, že trh vnímá Metu jako relativně stabilnější sázku uprostřed aktuální nervozity kolem AI infrastruktury a výdajů. Objevil se zajímavý komentář analytiků, že akcie je letos \"mrtvým penězem\" (dead money) navzdory tomu, že fundamentální růst firmy neodpovídá její ploché výkonnosti - jinými slovy, byznys roste, ale cena akcie to nereflektuje, což někteří vnímají jako příležitost ke koupi na poklesu. Poslední reportované výsledky výrazně překonaly odhady (EPS 7,40 vs. 6,87 - rozdíl je poměrně velký), což je silný fundamentální signál, že reklamní byznys a investice do AI začínají nést ovoce. Rizikem zůstávají vysoké kapitálové výdaje na AI a metaverse projekty, které tlačí na marže, a také obecná nervozita trhu z přeceňování AI investic napříč sektorem. Meta také není tak přímo vystavena hardwarovým obavám jako čipové firmy, protože je spíše zákazníkem než dodavatelem výpočetního výkonu. Earnings jsou už 26. ledna 2027, tedy relativně brzy, a budou klíčovým momentem pro potvrzení, zda silný trend z minulého kvartálu pokračuje. Krátkodobě lze čekat stabilnější chování akcie oproti hardwarovým AI firmám, dlouhodobě bude záležet na tom, zda se vysoké investice do AI promítnou do dalšího růstu zisků.",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "quote": {
+    "symbol": "AAPL",
+    "price": 345.87,
+    "change_pct": -0.2825428859737691,
+    "day_high": 350.9199,
+    "day_low": 344.27,
+    "day_open": 349.76
+   },
+   "news": [
+    {
+     "headline": "What Apple Shareholders Got Right",
+     "summary": "If you had chosen Apple on the first trading day of 2026 instead of sitting on the sidelines, the decision now looks worth re-examining. For Apple shareholders, the return from the start of the year was 28.1%, including dividends. Early in that period, investors were weighing bullish AI and services forecasts against worries about hardware maturity, regulation, and supply chains. Which of those competing storylines looked stronger to you when the calendar still read 2026-01-01? A Narrative on...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=ac3fdb56b9ce890000aef7ee3c6918d6d4b599517516a4a84b6a46a45122c563",
+     "datetime": 1796501391
+    },
+    {
+     "headline": "Billionaire Duan Yongping’s H&H International Has 78% of Its $17.2 Billion Stock Portfolio in 3 Stocks, Led by Apple",
+     "summary": "China's answer to Warren Buffett kept his biggest bets on American soil, and one of them quietly doubles his exposure to another. A new 13F shows how concentrated one billionaire's portfolio has become, and what that means for ordinary investors.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b20130f3879f7c4fd860a939719670a98b8e9b71ceac7055e06889c9499291e7",
+     "datetime": 1796500892
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-27",
+   "next_earnings": {
+    "date": "2027-01-27",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.1,
+    "estimate": 2.03,
+    "beat": true
+   },
+   "week_change_pct": -3.533775868801254,
+   "analysis": "Apple si dnes vedl relativně klidně s poklesem jen o 0,28 %, přestože za posledních 7 dní je akcie dole o 3,53 %, což naznačuje mírný, ale ne dramatický sestupný trend v kontextu širšího oslabení tech sektoru. Na rozdíl od AI hardwarových firem Apple nečelí přímým obavám z poptávky po čipech, takže je méně vystaven aktuálnímu výprodeji spojenému se zprávami o OpenAI. Objevily se zprávy o tom, že dlouhodobí investoři, včetně čínského miliardáře Duan Yongpinga, drží velkou část svého portfolia právě v Apple akciích, což signalizuje důvěru velkých hráčů v dlouhodobou hodnotu firmy. Také retrospektivní pohled na výkonnost od začátku roku 2026 ukazuje, že Apple akcionáři měli solidní návratnost, což podporuje obraz stabilní, defenzivní tech akcie. Poslední výsledky byly mírně nad odhady (EPS 2,10 vs. 2,03), což potvrzuje zdravý, i když ne nijak explozivní růst. Rizikem pro Apple zůstává citlivost na spotřebitelskou poptávku, zejména v Číně, a obecná konkurence v segmentu AI, kde Apple zatím nemá tak výrazný příběh jako Microsoft nebo Google. Earnings jsou naplánovány už na 27. ledna 2027, tedy poměrně brzy, a budou klíčové pro potvrzení, zda defenzivní charakter akcie vydrží i v nových číslech. Krátkodobě by Apple měl zůstat relativně stabilní vzhledem ke svému diverzifikovanému byznysu a silné značce, dlouhodobě bude záležet na tom, jak firma zareaguje na AI trendy ve svých produktech.",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "MSFT",
+   "name": "Microsoft Corp.",
+   "quote": {
+    "symbol": "MSFT",
+    "price": 450,
+    "change_pct": -3.662948770096982,
+    "day_high": 459.16,
+    "day_low": 446.13,
+    "day_open": 457.95
+   },
+   "news": [
+    {
+     "headline": "Microsoft (MSFT) Deepens AI Tie With Multiyear Azure Commitment",
+     "summary": "Microsoft (NasdaqGS:MSFT) and Snowflake announced a deepened AI partnership that includes a multi billion dollar commitment to Azure infrastructure. The multi year agreement expands interoperability between Snowflake data and Microsoft's Copilot and Foundry AI tools. Both companies plan broader go to market coordination aimed at joint AI and data customers across industries. The Azure infrastructure commitment and tighter Copilot integration are only one part of the Microsoft story that...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2ee940b4826b8b0dcbcc065a62e19c6104274d29703212437f4393fd285b0cdb",
+     "datetime": 1796504909
+    },
+    {
+     "headline": "Microsoft Stock Just Lost $320 Billion in a Week, More Than Nvidia. Here's What Investors Should Do",
+     "summary": "An embarrassing outage and fresh doubts about OpenAI sent the software giant's stock down nearly 9% in five days. The business behind it hasn't changed nearly as much.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=8b33b1cab352dc4b3b969f32ba077327b85aaf842e685bdb6a19a88b40e03915",
+     "datetime": 1796501987
+    },
+    {
+     "headline": "Oracle, Broadcom and Microsoft Fell After OpenAI’s Reported Revenue Miss. How Safe Are Their Dividends?",
+     "summary": "Key TakeawaysOracle, Broadcom and Microsoft fell 9%, 8% and 4% on Dec. 4 after the Wall Street Journal reported that OpenAI’s revenue fell short of its internal target.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d0679cd5b97f125ea77f517687be5a79ac4d5b05988e4fd80fc678cac02f3448",
+     "datetime": 1796499326
+    },
+    {
+     "headline": "Microsoft Stock Just Had Its Worst Week Since March 2020",
+     "summary": "Wall Street still sees huge room to run, yet the market just dumped Microsoft in a way it hasn't since the COVID crash. Between an OpenAI scare and a spending spree, one number may decide who is right.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=ee1dba30651d1ebbbd02f9b2382d1ddb8426425a0460140b23d4e669efd6b489",
+     "datetime": 1796490216
+    },
+    {
+     "headline": "Prediction: This Will Be Microsoft's Stock Price by the End of 2027",
+     "summary": "Microsoft looks like a safe stock pick for 2027.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=bfaefc8eeb09a68877c1f2f56af666188cd2bdf7d3e06a1e2b9a000508499c4d",
+     "datetime": 1796489222
+    },
+    {
+     "headline": "Bitcoin Plunges to Nearly Three-Year Low as AI and Quantum Warnings Spark Encryption Fears",
+     "summary": "On Saturday, Bitcoin fell some 17% from a day earlier to $42,300, around the lowest point since January 2024, according to CoinDesk data.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=421de027522798bba0ecd90b4a13dd72a05b879632e9ec3e30923ecf515c6e3a",
+     "datetime": 1796488140
+    },
+    {
+     "headline": "F5’s $900 Million Zenity Deal Is a Bet That AI Agents Need Bodyguards",
+     "summary": "F5 just paid a startup's founders roughly $100 million each to police software that acts with an employee's authority. The growth boost looks tiny, the margin hit is real, and one upcoming earnings report will show whether the gamble works.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=5596371d1bebff13c579f99025133667f5885a76c93b5effe5feae041d8ef3e0",
+     "datetime": 1796488049
+    },
+    {
+     "headline": "If an AI Helps Hack Your Company, Who Pays? Big Companies Don’t Really Know",
+     "summary": "As AI makes cyberattacks cheaper and faster, businesses are questioning whether the companies developing these powerful models should also bear some financial responsibility for the damage they help cause.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=5cdcc22c78b3899b7d267b9e8a8035ca00453c2b0b580796aaec06a6da5b93cb",
+     "datetime": 1796486462
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 4.89,
+    "estimate": 4.82,
+    "beat": true
+   },
+   "week_change_pct": -8.694328903317444,
+   "analysis": "Microsoft zažil mimořádně špatný týden - pokles 8,69 % za 7 dní je popisován jako nejhorší týdenní výkon od března 2020, tedy od začátku covidové krize, což je velmi silný signál nervozity investorů. Dnešní pokles o 3,66 % navazuje na kombinaci dvou negativních faktorů: trapný výpadek služeb (outage) a obnovené pochybnosti o OpenAI, do kterého Microsoft investoval obrovské částky a je jedním z jeho hlavních AI partnerů. Zprávy uvádějí, že firma ztratila přes týden tržní hodnotu 320 miliard dolarů, což je více než u Nvidie, a to navzdory tomu, že se samotný byznys firmy zásadně nezměnil - jde tedy spíše o přecenění sentimentu než fundamentální zhoršení. Pozitivní zprávou je rozšíření partnerství se Snowflake v rámci Azure s mnoha miliardovým závazkem, což ukazuje, že poptávka po cloudové AI infrastruktuře reálně pokračuje. Poslední reportované výsledky byly nad odhady (EPS 4,89 vs. 4,82), což naznačuje, že fundamentálně firma stále dodává solidní čísla. Rizikem zůstává vysoká závislost na úspěchu OpenAI a obecně AI investic - pokud se ukáže, že očekávání výnosů z AI byla přehnaná, Microsoft jako jeden z největších investorů do této oblasti bude mezi nejvíce postiženými. Earnings jsou už 26. ledna 2027, tedy brzy, a budou klíčovým testem důvěry trhu po tak turbulentním týdnu. Krátkodobě lze čekat pokračující zvýšenou volatilitu, dlouhodobě bude záležet na tom, zda se obavy z AI výdajů potvrdí nebo ukáží jako přehnané.",
+   "outlook": "loss"
+  },
+  {
+   "symbol": "VUAA",
+   "name": "S&P 500 (přes SPY)",
+   "quote": {
+    "symbol": "SPY",
+    "price": 728.08,
+    "change_pct": -1.501664006060758,
+    "day_high": 736.2,
+    "day_low": 725.665,
+    "day_open": 734.11
+   },
+   "news": [],
+   "note": "VUAA je evropský ETF na S&P 500 (LSE/Xetra), Finnhub free tier ale evropské burzy nepodporuje. Cena a novinky jsou proto z amerického ETF SPY, který sleduje stejný index 1:1.",
+   "earnings_date": null,
+   "next_earnings": null,
+   "last_earnings": null,
+   "week_change_pct": -0.032952548330405465,
+   "analysis": "VUAA jako ETF sledující index S&P 500 dnes klesl o 1,50 %, což odráží obecně slabší náladu na americkém akciovém trhu způsobenou hlavně výprodejem v technologickém a čipovém sektoru. Za posledních 7 dní je však změna prakticky nulová (-0,03 %), což ukazuje, že širší index je mnohem stabilnější než jednotlivé technologické tituly jako Nvidia, AMD nebo Microsoft, které zažily výraznější propady - diverzifikace napříč stovkami firem tlumí dopad problémů v jednom sektoru. Je potřeba upozornit, že data pro VUAA jsou čerpána z amerického ETF SPY, protože evropské burzy nejsou v datovém zdroji podporovány, nicméně SPY sleduje stejný index 1:1, takže vypovídací hodnota zůstává zachována. Dnešní pokles tak lze interpretovat jako odraz celkové nervozity z AI sektoru, kybernetických hrozeb a geopolitického napětí, nikoli jako specifický problém samotného indexu. Rizikem pro širší trh zůstává koncentrace váhy S&P 500 v několika velkých technologických firmách (Nvidia, Microsoft, Apple, Alphabet, Meta), takže pokud tyto firmy budou nadále pod tlakem, může to táhnout index dolů i přes sílu ostatních sektorů. Pozitivní zprávou je, že kybernetické bezpečnostní akcie dnes rostly, což ukazuje na rotaci kapitálu uvnitř trhu spíše než plošný útlum. Pro dlouhodobého investora do širokého indexu zůstává tento typ volatility relativně standardní součástí investování a nevyžaduje okamžitou reakci. V krátkodobém horizontu lze čekat, že vývoj VUAA/SPY bude úzce kopírovat náladu kolem velkých technologických firem a makroekonomických zpráv.",
+   "outlook": "neutral"
+  }
+ ],
+ "macro_news": [
+  {
+   "headline": "Australian, South African nationals among eight killed in Pakistan's Barrick's gold mine attack - Reuters",
+   "summary": "Australian, South African nationals among eight killed in Pakistan's Barrick's gold mine attack  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWhiWXlnV1RSUGppTkFRSDEteUdMeGJhWkhSaHlqWUwwSE5pdGtFeUdlM3E5X0tnVkE4alpGMTBCWG1qZEFfRW9sMGxHUlZqU2E2Ty1pdW1NdFNVbnc3elc3NE53cTNoQzdDM29sdndfMy1OcEV3QnZJUXJXeVVRWDl6Mlk3YVplM1BXbkFVWkFHZVRvZEJwdEtQWlNSRWlyYjBXS25IRHl0dW1WVmdoWHZ6SUZJbW5Vd3I2WQ?oc=5",
+   "datetime": 1796501999
+  },
+  {
+   "headline": "Former Army Maj. Nidal Hasan executed by firing squad at Fort Hood, where he killed 13 people",
+   "summary": "The U.S. Army executed Nidal Hasan by firing squad at 2 p.m. EST on Saturday at Fort Hood, Texas. The Supreme Court denied his bid to delay the execution.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/05/nidal-hasan-executed-firing-squad-fort-hood.html",
+   "datetime": 1796500430
+  },
+  {
+   "headline": "Hezbollah chief vows more protests against Lebanese government - Reuters",
+   "summary": "Hezbollah chief vows more protests against Lebanese government  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTk9GS1IyVll2VHBTeUUwT282eHVnRHpWVzNjV2dEZUJSUzZxeDhMYVRQTUl0eWZUZlhwc2djTkFmSUNyZnJINDNnNkNxRFFhc29SNjdTV1Y1cE5JM1ZhV0lraDBONXJIWnl0a3g1N1VSMjVLdEc1dWI5X0d0d1ZCNVc5UlV3QXBEcVVxRGN2cTFndE9SdmNYWV9UYkdYOS1KQ1l0V3duVnRoUGdhb3RKaWI2T3hUck0?oc=5",
+   "datetime": 1796499414
+  },
+  {
+   "headline": "Cybersecurity stocks surge, Nvidia sinks, and Salesforce fails to impress",
+   "summary": "Cybersecurity stocks kept rolling, Nvidia took another round of hits, and Salesforce came up short.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/investingclub/2026/12/05/cybersecurity-stocks-surge-nvidia-sinks-and-salesforce-fails-to-impress.html",
+   "datetime": 1796498189
+  },
+  {
+   "headline": "Saudi-led coalition launches response as Houthis threaten Riyadh sites - Reuters",
+   "summary": "Saudi-led coalition launches response as Houthis threaten Riyadh sites  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPX3F2LThWR2FYcXNKTjZlUVBXMUUxVjhURktGV0JDMEJKMUhwejF1ckVhZXFzU0FnaU9WQ19sY2RnWTdwYW1EMUpfNXE0TWROWXpQZURfT21wTU8xVzh3VEQ2eXNSb3M4ZkpyZ1daNkxYandWWHVDWFNfTUdHSTg0aXdrV29zNnZnQmJHWHI1MDZKZWhBVnRISmxzejd4OWljNDhUOVRyYlQ4cFZCM2xQYzV6WkY4T0RNb3dBcUJGbmxzdkIzV0VHaQ?oc=5",
+   "datetime": 1796487322
+  }
+ ],
+ "macro": [
+  {
+   "time": "21:19",
+   "title": "Útok na zlatý důl v Pákistánu si vyžádal osm obětí",
+   "body": "Při útoku na důl společnosti Barrick v Pákistánu zemřelo osm lidí, mezi nimi australští a jihoafričtí občané. Incident zvyšuje bezpečnostní rizika spojená s těžbou zlata v regionu a může dočasně ovlivnit vnímání rizika u komoditních firem působících v nestabilních oblastech. Podobné události historicky přispívají k posilování cen zlata jako bezpečného přístavu. Investoři sledující těžební sektor by měli brát v potaz zvýšené geopolitické riziko v dané oblasti.",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWhiWXlnV1RSUGppTkFRSDEteUdMeGJhWkhSaHlqWUwwSE5pdGtFeUdlM3E5X0tnVkE4alpGMTBCWG1qZEFfRW9sMGxHUlZqU2E2Ty1pdW1NdFNVbnc3elc3NE53cTNoQzdDM29sdndfMy1OcEV3QnZJUXJXeVVRWDl6Mlk3YVplM1BXbkFVWkFHZVRvZEJwdEtQWlNSRWlyYjBXS25IRHl0dW1WVmdoWHZ6SUZJbW5Vd3I2WQ?oc=5",
+   "source": "Reuters"
+  },
+  {
+   "time": "20:16",
+   "title": "Nvidia a čipový sektor propadly, kybernetická bezpečnost naopak rostla",
+   "body": "Akcie Nvidia pokračovaly v propadu uprostřed obav z AI poptávky, zatímco kybernetické bezpečnostní firmy zaznamenaly výrazné zisky. Salesforce zklamal trh svými výsledky, což přispělo k celkově smíšenému obrazu technologického sektoru. Tento kontrast ukazuje, že kapitál se uvnitř trhu přesouvá spíše než plošně odchází z technologií. Pro investory je to signál, že je potřeba rozlišovat mezi jednotlivými subsektory, nikoli vnímat technologie jako jeden blok.",
+   "url": "https://www.cnbc.com/investingclub/2026/12/05/cybersecurity-stocks-surge-nvidia-sinks-and-salesforce-fails-to-impress.html",
+   "source": "CNBC"
+  },
+  {
+   "time": "17:15",
+   "title": "Saúdskoarabská koalice reaguje na hrozby Hútíů vůči Rijádu",
+   "body": "Saúdskoarabská koalice zahájila odvetnou akci poté, co Hútíové pohrozili útokem na cíle v Rijádu. Eskalace napětí na Blízkém východě může zvyšovat volatilitu na trzích s ropou a zvyšovat vnímané geopolitické riziko obecně. Podobné konflikty historicky vedou k dočasným výkyvům cen energetických komodit. Investoři by měli sledovat vývoj situace jako potenciální zdroj šoků pro energetický sektor.",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPX3F2LThWR2FYcXNKTjZlUVBXMUUxVjhURktGV0JDMEJKMUhwejF1ckVhZXFzU0FnaU9WQ19sY2RnWTdwYW1EMUpfNXE0TWROWXpQZURfT21wTU8xVzh3VEQ2eXNSb3M4ZkpyZ1daNkxYandWWHVDWFNfTUdHSTg0aXdrV29zNnZnQmJHWHI1MDZKZWhBVnRISmxzejd4OWljNDhUOVRyYlQ4cFZCM2xQYzV6WkY4T0RNb3dBcUJGbmxzdkIzV0VHaQ?oc=5",
+   "source": "Reuters"
+  }
+ ],
+ "macro_analysis": "",
+ "tips": [
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "tag": "výrobní kapacita",
+   "reason": "Intel více než zdvojnásobuje kapacitu výroby serverových čipů a akcie je za poslední rok v plusu o 45 %. Datacentrové tržby firmě rostou o desítky procent, což naznačuje možný comeback v konkurenci s AMD a Nvidií."
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike Holdings",
+   "tag": "kybernetická bezpečnost",
+   "reason": "Kybernetické bezpečnostní akcie dnes rostly i uprostřed propadu zbytku tech sektoru, což ukazuje na silnou poptávku po ochraně proti AI-asistovaným útokům. Sektor může těžit z rostoucích obav o zneužití AI ke kyberzločinu."
+  },
+  {
+   "ticker": "EPD",
+   "name": "Enterprise Products Partners",
+   "tag": "mimo tech sektor",
+   "reason": "Energetická partnerská společnost zvyšuje dividendu už 28 let po sobě, což ji činí zajímavou pro investory hledající stabilní příjem mimo volatilní technologický sektor. Jde o defenzivní doplněk k portfoliu zaměřenému na růstové tech akcie."
+  },
+  {
+   "ticker": "LCID",
+   "name": "Lucid Group",
+   "tag": "elektromobily",
+   "reason": "Přestože počet dodaných vozidel klesl, tržby firmy rostly díky silnější ceně modelu Gravity. To naznačuje, že Lucid se posouvá k vyšší ziskovosti na vůz i přes nižší objemy prodeje."
+  }
+ ],
+ "glossary": {
+  "term": "EPS (zisk na akcii)",
+  "explanation": "EPS neboli zisk na akcii je čistý zisk firmy vydělený počtem jejích akcií - ukazuje, kolik peněz firma vydělala na jednu akcii v daném období. Pokud firma nahlásí vyšší EPS, než analytici čekali, trh to obvykle vnímá jako dobrou zprávu a akcie často roste, a naopak."
+ },
+ "weekly_recap": null
+}
