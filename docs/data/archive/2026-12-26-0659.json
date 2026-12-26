@@ -1,0 +1,354 @@
+{
+ "timestamp": "2026-12-26T06:59:48.484586+00:00",
+ "stocks": [
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA Corp.",
+   "quote": {
+    "symbol": "NVDA",
+    "price": 141.83,
+    "change_pct": 0.7243803707123146,
+    "day_high": 143.5684,
+    "day_low": 139.88,
+    "day_open": 140.02
+   },
+   "news": [
+    {
+     "headline": "Walmart Stock Costs About 3 Times as Much as Nvidia's for Every Dollar of Profit. Here's What I Think It's Worth.",
+     "summary": "The retail giant could grow its earnings at a healthy clip for years and still deliver disappointing returns for investors.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b02251761741efbb464c47d4f816b0ee1c3d66b0b0fc50a3db11b57e74e6f34b",
+     "datetime": 1798262642
+    },
+    {
+     "headline": "Corning Hasn't Raised Its Dividend Since 2023. Here's What I Expect in 2027.",
+     "summary": "The specialty glass maker can easily afford a dividend increase, but management has other plans for the company's growing cash flow.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=865e8ec50685d2996aa4421d22659013db15276ebec8a1f1ad3a263629061bc8",
+     "datetime": 1798258322
+    },
+    {
+     "headline": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+     "summary": "I like Vanguard's tech fund a lot more when it's paired with an S&P 500 index fund.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=31447ca91ae73a93431a8438e16816d1ca38d0fbe7f0e7c3dc710c17726abd00",
+     "datetime": 1798249862
+    },
+    {
+     "headline": "If Wall Street’s Most Bullish Analyst Is Right, Nvidia Will Be an $8.4 Trillion Company by the End of 2027",
+     "summary": "Raymond James’ Simon Leopold has the Street’s highest price target on Nvidia. His record on the stock tells a more complicated story.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=75b1b27a229d497b21a52323abe4696b9780d95b639563aba9c861532b301338",
+     "datetime": 1798248002
+    },
+    {
+     "headline": "Could Investing $300 a Month in SpaceX Help You Retire a Millionaire?",
+     "summary": "SpaceX is a remarkable business, but a $1.9 trillion starting price makes it a tough engine for a $300-a-month millionaire plan.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=839b45edaef736d995ddfa667a4db87dcbf06b5704cd353afdb500331a486522",
+     "datetime": 1798244402
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-23",
+   "next_earnings": {
+    "date": "2027-02-23",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-12-31",
+    "actual": 2.68,
+    "estimate": 2.53,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "analysis": "Nvidia dnes přidala 0,72 % a obchoduje se v rozpětí 139,88–143,57 USD, což je pokračování dlouhodobě silného trendu spojeného s AI boomem. Poslední kvartální výsledky překonaly odhady analytiků (EPS 2,68 vs 2,53), což potvrzuje, že poptávka po čipech pro datová centra zůstává silná. Mediální pozornost přitahuje extrémně býčí odhad od analytika Raymond James, který předpovídá tržní hodnotu 8,4 bilionu USD do konce roku 2027 – takový odhad je ale třeba brát s rezervou, protože jde o nejvyšší cíl na Wall Street a historie podobných odhadů bývá smíšená. Zajímavé je také srovnání s Walmartem, kde komentátoři poukazují na to, že Nvidia je relativně levnější na dolar zisku, což naznačuje, že ocenění akcie i přes vysoký růst ještě nemusí být přehnané. Rizikem zůstává extrémní závislost na pokračující poptávce po AI hardwaru a možné zpomalení investic velkých cloudových firem. Dalším rizikem je citlivost na geopolitické napětí ohledně vývozu čipů do Číny. Earnings se blíží až 2027-02-23, takže v nejbližších týdnech by cena měla reagovat spíš na makro zprávy a sentiment k AI sektoru než na firemní fundamenty. Celkově zůstává nastavení pro Nvidii pozitivní, ale investoři by měli sledovat valuaci a širší náladu na trhu s technologickými akciemi.",
+   "outlook": "gain"
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices",
+   "quote": {
+    "symbol": "AMD",
+    "price": 481.1,
+    "change_pct": -1.337106763463349,
+    "day_high": 492.1695,
+    "day_low": 478.03,
+    "day_open": 484.7
+   },
+   "news": [],
+   "note": null,
+   "earnings_date": "2027-02-01",
+   "next_earnings": {
+    "date": "2027-02-01",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.09,
+    "estimate": 1.97,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "analysis": "AMD dnes klesla o 1,34 % na 481,10 USD, pohybujíc se v rozpětí 478,03–492,17 USD, přičemž k poklesu nejsou žádné konkrétní novinky, což naznačuje spíše technickou korekci po předchozích ziscích. Firma v posledním kvartále překonala odhady (EPS 2,09 vs 1,97), což potvrzuje, že AMD drží tempo v segmentu datacenter a AI čipů, kde soupeří s Nvidií. Chybějící novinky dnes znamenají, že pohyb ceny je pravděpodobně odrazem širšího sentimentu k polovodičovému sektoru spíše než firemně specifické události. Důležitým momentem bude blížící se zveřejnění výsledků 2027-02-01, kolem kterého lze očekávat zvýšenou volatilitu, protože trh bude hodnotit, zda AMD dokáže udržet tempo růstu v konkurenci s Nvidií v AI čipech. Rizikem je cyklický charakter polovodičového průmyslu a možnost zklamání, pokud guidance na příští kvartály nebude odpovídat vysokým očekáváním trhu. Investoři by měli sledovat zprávy o nových kontraktech s cloudovými giganty a případné komentáře o kapacitě výroby u partnerů jako TSMC. Krátkodobě je pravděpodobné pokračování zvýšené nejistoty až do zveřejnění výsledků.",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "Alphabet Inc.",
+   "quote": {
+    "symbol": "GOOGL",
+    "price": 292.91,
+    "change_pct": 1.2058599958537797,
+    "day_high": 293.52,
+    "day_low": 290.9,
+    "day_open": 291.5
+   },
+   "news": [
+    {
+     "headline": "Alphabet Stock Is Down About 27% From Its Record. Here's Where I Think It Will Be in 3 Years.",
+     "summary": "The Google parent's growing share count could make a surprisingly big difference to investors.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=7d281ff4711a621ada5a8614b2517a22e7ebf6e3448ccaf21a965f55823aa045",
+     "datetime": 1798263842
+    },
+    {
+     "headline": "Alphabet (GOOGL) Draws $2.5 Million Fine Proposal Over Unaccompanied Minors Rides",
+     "summary": "Alphabet (NasdaqGS:GOOGL) unit Waymo faces a proposed US$2.5 million fine from California regulators over unaccompanied minors in its robotaxis. State officials allege Waymo allowed children to ride without adult supervision in autonomous vehicles, contrary to current California rules. Waymo has indicated it plans to contest the proposed penalty and participate in upcoming rulemaking on autonomous vehicle passenger policies. The proposed fine over unaccompanied minors in Waymo robotaxis is...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=eed45adc3cf627859637d7a39baf1f3ad553348f5454c7b7fcf18531cde1687a",
+     "datetime": 1798250739
+    },
+    {
+     "headline": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+     "summary": "I like Vanguard's tech fund a lot more when it's paired with an S&P 500 index fund.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=31447ca91ae73a93431a8438e16816d1ca38d0fbe7f0e7c3dc710c17726abd00",
+     "datetime": 1798249862
+    },
+    {
+     "headline": "Spotify and YouTube have a Jan. 1 problem",
+     "summary": "A new California law bans streaming ads that play louder than the show around them. It does not say who will check.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a1f66d6b94cc37ddc5d4da91c6640270a503146a4b8cc94dd0c25fa173936abf",
+     "datetime": 1798244220
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-02",
+   "next_earnings": {
+    "date": "2027-02-02",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.67,
+    "estimate": 3.11,
+    "beat": false
+   },
+   "week_change_pct": null,
+   "analysis": "Alphabet dnes přidal 1,21 % na 292,91 USD, ale akcie zůstává zhruba 27 % pod svým historickým maximem, což odráží kombinaci zklamání z posledních výsledků a nových regulačních tlaků. Poslední kvartální EPS 2,67 nedosáhl odhadu 3,11, což je výraznější miss a signalizuje, že firma čelí tlaku na marže nebo zpomalení růstu v klíčových segmentech jako reklama či cloud. Navíc kalifornští regulátoři navrhují pokutu 2,5 milionu USD pro Waymo kvůli jízdám nezletilých bez doprovodu, což přidává na regulačním riziku v oblasti autonomních vozidel, byť finančně jde o zanedbatelnou částku vzhledem k velikosti firmy. Článek o rostoucím počtu akcií v oběhu naznačuje obavy z ředění hodnoty pro akcionáře, což může dlouhodobě tlumit návratnost i při růstu zisků. Dalším tématem je nový kalifornský zákon omezující hlasitost reklam na streamovacích službách, který se týká YouTube a může zvýšit provozní náklady na compliance. Earnings se blíží už 2027-02-02, což bude klíčový test, zda firma dokáže zvrátit negativní trend z posledního kvartálu. Rizikem zůstává kombinace zpomalujícího růstu, regulačního tlaku a konkurence v AI vyhledávání ze strany OpenAI a dalších. Vzhledem k nedávnému miss a akumulaci negativních zpráv je obezřetnější výhled na místě.",
+   "outlook": "loss"
+  },
+  {
+   "symbol": "META",
+   "name": "Meta Platforms",
+   "quote": {
+    "symbol": "META",
+    "price": 736.89,
+    "change_pct": 0.9134233518665552,
+    "day_high": 744.64,
+    "day_low": 729.51,
+    "day_open": 731.765
+   },
+   "news": [
+    {
+     "headline": "What Does Meta Platforms (META) Dutch Smart Glasses Ban Mean For AI?",
+     "summary": "Meta Platforms (NasdaqGS:META) has been ordered by a Dutch court to halt sales of its Ray-Ban and Oakley smart glasses in the Netherlands. The ruling cites serious privacy concerns and alleged breaches of the EU's GDPR linked to audio and video capture by the devices. The court also directed Meta to stop using recordings of Dutch residents from these glasses to train its AI models. The first Dutch court ban on Meta's smart glasses sales and AI data use is a key development to weigh alongside...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a07d3f3d67f1559d0af795a76b7551fa2e92eb9d18878d223617592e1f708ae3",
+     "datetime": 1798258194
+    },
+    {
+     "headline": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+     "summary": "I like Vanguard's tech fund a lot more when it's paired with an S&P 500 index fund.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=31447ca91ae73a93431a8438e16816d1ca38d0fbe7f0e7c3dc710c17726abd00",
+     "datetime": 1798249862
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 7.4,
+    "estimate": 6.87,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "analysis": "Meta dnes posílila o 0,91 % na 736,89 USD a pohybovala se v rozpětí 729,51–744,64 USD, podpořena silnými posledními výsledky, kde EPS 7,4 výrazně překonalo odhad 6,87. To potvrzuje, že firma úspěšně monetizuje své reklamní platformy a investice do AI se zatím vyplácejí. Negativní zprávou je rozhodnutí nizozemského soudu zakázat prodej chytrých brýlí Ray-Ban a Oakley kvůli obavám o soukromí, což je citlivé téma zejména v Evropě a může signalizovat širší regulační tlak na nové produktové kategorie Mety v oblasti nositelné elektroniky. Tento zákaz je prozatím lokální (Nizozemsko), ale podobné precedenty by se mohly šířit do dalších zemí EU, což by ovlivnilo ambice firmy v segmentu AI hardwaru. Investoři by měli sledovat, zda se podobné soudní spory objeví i v jiných jurisdikcích a jak firma na ně zareaguje. Earnings se blíží už 2027-01-26, tedy velmi brzy, a lze očekávat zvýšenou volatilitu před i po zveřejnění. Rizikem zůstává vysoká závislost na reklamních příjmech a nejistota ohledně návratnosti masivních investic do metaverse a AI infrastruktury. Pozitivní momentum z posledních výsledků ale naznačuje, že základní byznys zůstává silný.",
+   "outlook": "gain"
+  },
+  {
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "quote": {
+    "symbol": "AAPL",
+    "price": 345.67,
+    "change_pct": 0.9461787810647458,
+    "day_high": 345.83,
+    "day_low": 342.6005,
+    "day_open": 343.575
+   },
+   "news": [
+    {
+     "headline": "Apple shoppers face a surprising deadline after Christmas",
+     "summary": "Americans who received an iPhone, iPad or AirPods for Christmas could have considerably less time to return their gifts than they realize.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=63a169a2ec138123ba36da7dcd9a916e5b850c0e1d3de4fa126242f143c0e7f1",
+     "datetime": 1798252620
+    },
+    {
+     "headline": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+     "summary": "I like Vanguard's tech fund a lot more when it's paired with an S&P 500 index fund.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=31447ca91ae73a93431a8438e16816d1ca38d0fbe7f0e7c3dc710c17726abd00",
+     "datetime": 1798249862
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-27",
+   "next_earnings": {
+    "date": "2027-01-27",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.1,
+    "estimate": 2.03,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "analysis": "Apple dnes vzrostl o 0,95 % na 345,67 USD v rozpětí 342,60–345,83 USD, což pokračuje v mírně pozitivním trendu podpořeném výsledky nad očekáváním (EPS 2,1 vs 2,03). Drobná zpráva o kratší lhůtě na vrácení vánočních dárků je spíše kuriozitou pro spotřebitele než signálem o byznysu firmy, nicméně ukazuje na silnou sezónní poptávku po iPhonech, iPadech a AirPods během vánočního období. Fundamentálně zůstává Apple stabilní volbou s diverzifikovaným portfoliem hardwaru, služeb a rostoucí základnou předplatitelů. Earnings se blíží už 2027-01-27, což je velmi brzy, a historicky kolem tohoto data bývá zvýšená volatilita, zejména pokud firma zveřejní čísla o prodejích iPhonů za vánoční čtvrtletí. Rizikem zůstává citlivost na spotřebitelskou poptávku v Číně a případné zpomalení prodejů hardwaru, i když segment služeb částečně kompenzuje výkyvy. Investoři by měli sledovat marže a guidance na další kvartál, protože to ovlivní směr akcie po výsledcích. Krátkodobě je nálada pozitivní, ale blížící se earnings přinesou klíčový test.",
+   "outlook": "gain"
+  },
+  {
+   "symbol": "MSFT",
+   "name": "Microsoft Corp.",
+   "quote": {
+    "symbol": "MSFT",
+    "price": 466.63,
+    "change_pct": 1.3950153190934609,
+    "day_high": 466.88,
+    "day_low": 462.58,
+    "day_open": 465.28
+   },
+   "news": [
+    {
+     "headline": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+     "summary": "I like Vanguard's tech fund a lot more when it's paired with an S&P 500 index fund.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=31447ca91ae73a93431a8438e16816d1ca38d0fbe7f0e7c3dc710c17726abd00",
+     "datetime": 1798249862
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 4.89,
+    "estimate": 4.82,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "analysis": "Microsoft dnes zaznamenal nejsilnější růst ze sledovaných akcií, +1,40 % na 466,63 USD, v rozpětí 462,58–466,88 USD, což odráží pokračující důvěru trhu v byznys model firmy postavený na cloudu (Azure) a AI integracích napříč produkty. Poslední výsledky mírně překonaly odhady (EPS 4,89 vs 4,82), což potvrzuje stabilní růst napříč segmenty. Firma je také součástí širšího tématu kolem ETF a indexových fondů, kde se objevuje v diskuzích o složení technologických fondů jako jedna z klíčových ",
+   "outlook": "gain"
+  },
+  {
+   "symbol": "VUAA",
+   "name": "S&P 500 (přes SPY)",
+   "quote": {
+    "symbol": "SPY",
+    "price": 740.23,
+    "change_pct": 0.7883557540438924,
+    "day_high": 740.47,
+    "day_low": 736.27,
+    "day_open": 736.62
+   },
+   "news": [
+    {
+     "headline": "Economy And Stock Market Outlook For 2027 (Upgrade)",
+     "summary": "The bull case for the S&P 500: its 16.9x forward P/E is below the 19.1x ten-year average, with 2027 earnings growth expected at 16.4%.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=1b148d8f157b2b365c71cff72143a74f37edc29832b6922742675f6c15fd4163",
+     "datetime": 1798244249
+    }
+   ],
+   "note": "VUAA je evropský ETF na S&P 500 (LSE/Xetra), Finnhub free tier ale evropské burzy nepodporuje. Cena a novinky jsou proto z amerického ETF SPY, který sleduje stejný index 1:1.",
+   "earnings_date": null,
+   "next_earnings": null,
+   "last_earnings": null,
+   "week_change_pct": null,
+   "analysis": "VUAA je evropsky obchodovaný ETF kopírující index S&P 500, přičemž dostupná cenová a zpravodajská data pocházejí z amerického ekvivalentu SPY, který sleduje stejný index 1:1, takže výsledky lze interpretovat analogicky. Dnešní růst o 0,79 % na 740,23 USD v rozpětí 736,27–740,47 USD odpovídá celkově pozitivní náladě na širokém trhu, podpořené růstem u velkých technologických firem jako Microsoft, Apple a Meta. Klíčovým článkem dne je výhled na rok 2027, který popisuje forward P/E S&P 500 na úrovni 16,9x, což je pod desetiletým průměrem 19,1x, a očekávaný růst zisků firem v indexu o 16,4 % v roce 2027. To naznačuje, že navzdory rekordním úrovním cen nemusí být index z pohledu valuace extrémně přehřátý, pokud se očekávaný růst zisků skutečně naplní. Pro dlouhodobé investory do indexových fondů jde o relativně uklidňující zprávu, protože naznačuje prostor pro další růst bez nutnosti drastického přecenění. Rizikem zůstává koncentrace indexu do hrstky velkých technologických firem (Magnificent Seven), takže výkonnost ETF je silně závislá na jejich výsledcích a náladě k AI sektoru. Geopolitické napětí, jako je dnešní zpráva o útoku na americkou základnu v Kuvajtu, může krátkodobě zvýšit volatilitu na celém trhu. Celkově zůstává dlouhodobý výhled pro širokého indexu mírně pozitivní, podpořený očekávaným růstem zisků a relativně rozumnou valuací.",
+   "outlook": "gain"
+  }
+ ],
+ "macro_news": [
+  {
+   "headline": "Iran-backed Iraq militia says it attacked US base in Kuwait - Reuters",
+   "summary": "Iran-backed Iraq militia says it attacked US base in Kuwait  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdUdhU2ZWYVBfMmlIZ1NxTGgzMkxSZ0dMVnI3MFpSeVhEVUYtMDVXVlY4SUlKcmVLMVhqSmNOMUlMeVBSMVFtd3B5S0Vad2M5dUIzZXRrZEc1clQxUGdkblJUUTZOV0hNejdHb3RWOU5WX3pBN2Yzb0pzaGdxdVo2b3NWVG9sTVMwOVFKQ0VUV09LVkFzRVh6Q3VnZjFLQlYtZnRnNHp4YnBQOUZtaDFjQWhfODh1ckY4UDJYcE5yUGJIMk1XU1VicHhVNy1HUQ?oc=5",
+   "datetime": 1798245262
+  }
+ ],
+ "macro": [
+  {
+   "time": "01:34",
+   "title": "Íránem podporovaná milice v Iráku zaútočila na americkou základnu v Kuvajtu",
+   "body": "Podle agentury Reuters iráčtí milicionáři napojení na Írán provedli útok na americkou vojenskou základnu v Kuvajtu. Incident zvyšuje geopolitické napětí na Blízkém východě a může ovlivnit ceny ropy a náladu investorů k rizikovým aktivům. Pokud se situace nebude dále eskalovat, dopad na akciové trhy by měl zůstat omezený a krátkodobý. Investoři by nicméně měli sledovat vývoj, protože podobné incidenty mohou vést k širším konfliktům ovlivňujícím globální dodavatelské řetězce a ceny energií.",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdUdhU2ZWYVBfMmlIZ1NxTGgzMkxSZ0dMVnI3MFpSeVhEVUYtMDVXVlY4SUlKcmVLMVhqSmNOMUlMeVBSMVFtd3B5S0Vad2M5dUIzZXRrZEc1clQxUGdkblJUUTZOV0hNejdHb3RWOU5WX3pBN2Yzb0pzaGdxdVo2b3NWVG9sTVMwOVFKQ0VUV09LVkFzRVh6Q3VnZjFLQlYtZnRnNHp4YnBQOUZtaDFjQWhfODh1ckY4UDJYcE5yUGJIMk1XU1VicHhVNy1HUQ?oc=5",
+   "source": "Reuters"
+  }
+ ],
+ "macro_analysis": "",
+ "tips": [
+  {
+   "ticker": "CRDO",
+   "name": "Credo Technology Group",
+   "tag": "AI síťování",
+   "reason": "Firma dodává vysokorychlostní propojovací technologie pro datová centra, což přímo těží z rostoucí poptávky po AI infrastruktuře. Zmínky o budování kapacit kolem AI naznačují, že poptávka po takových komponentách poroste i v dalších letech."
+  },
+  {
+   "ticker": "GLW",
+   "name": "Corning Incorporated",
+   "tag": "výrobní kapacita",
+   "reason": "Výrobce speciálního skla má rostoucí cash flow a prostor pro zvýšení dividendy, což z něj dělá zajímavou volbu pro investory hledající stabilitu kombinovanou s expozicí na optická vlákna a displeje. Management zatím preferuje jiné využití kapitálu, což stojí za sledování."
+  },
+  {
+   "ticker": "WMT",
+   "name": "Walmart Inc.",
+   "tag": "mimo tech sektor",
+   "reason": "Retailový gigant nabízí stabilní a předvídatelný růst zisků, což je vhodná diverzifikace vůči technologickým akciím s vysokou volatilitou. Srovnání ocenění s Nvidií ukazuje, jak odlišně trh hodnotí růstové a hodnotové firmy."
+  },
+  {
+   "ticker": "SPOT",
+   "name": "Spotify Technology",
+   "tag": "streaming regulace",
+   "reason": "Nový kalifornský zákon o hlasitosti reklam se dotkne streamovacích platforem včetně Spotify, což může vést k provozním změnám a nákladům na compliance. Sledování reakce firmy na regulaci může napovědět o budoucím směru celého streamovacího sektoru."
+  }
+ ],
+ "glossary": {
+  "term": "Forward P/E",
+  "explanation": "Forward P/E je poměr aktuální ceny akcie k očekávanému budoucímu zisku firmy na akcii. Ukazuje, jak draho trh akcii oceňuje vzhledem k tomu, kolik se čeká, že firma vydělá v příštím období – nižší hodnota obvykle znamená relativně levnější akcii vzhledem k očekávaným ziskům."
+ },
+ "weekly_recap": null
+}
