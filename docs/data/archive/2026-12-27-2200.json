@@ -1,0 +1,602 @@
+{
+ "timestamp": "2026-12-27T22:00:34.374204+00:00",
+ "stocks": [
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA Corp.",
+   "quote": {
+    "symbol": "NVDA",
+    "price": 141.83,
+    "change_pct": 0.7243803707123146,
+    "day_high": 143.5684,
+    "day_low": 139.88,
+    "day_open": 140.02
+   },
+   "news": [
+    {
+     "headline": "2 ETFs I'm Buying in 2027 and Holding Forever",
+     "summary": "VOO and QQQM are no-brainer buys for 2027 and beyond.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1bc717726d5358c91c216e9894a0737715a9b9f1cb43e4f9b061edf973bf37dd",
+     "datetime": 1798399622
+    },
+    {
+     "headline": "Is Anthropic Stock a Buy Before 2027?",
+     "summary": "Anthropic's growth should continue into next year.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=9c42856e057391c453f51f36a61fe585928bf93878ab45e23accafa7b2032a03",
+     "datetime": 1798399622
+    },
+    {
+     "headline": "Shopify Stock Has Nearly Doubled From Its May Low. Here's My Price Estimate for the End of 2027.",
+     "summary": "How much of a premium can the e-commerce stock command as growth slows?",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=790806637821000a014549e9e8493f590b8d6ab0a50e5bca5df3cc6f2bb6225f",
+     "datetime": 1798398422
+    },
+    {
+     "headline": "SK hynix Just Strengthened Its Lead in AI Memory. Is the Stock a Buy?",
+     "summary": "SK hynix stock trades at half its average target. See why analysts say buy, and why Samsung could still pull ahead.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=4790e7d4535817555dea2973ebf8446d1ca1673550f8ade72c9f1c0ba983d34f",
+     "datetime": 1798398000
+    },
+    {
+     "headline": "Nvidia Or Anthropic? Own Both, But Not Equally",
+     "summary": "Today's big story: The AI Build-Out.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b337d083f9670a6fd6cd7219dc38fbecf51cbaec163e3d2426ccaa17eaf20084",
+     "datetime": 1798397405
+    },
+    {
+     "headline": "The Great Rotation Into Old-Economy Stocks Is a Myth",
+     "summary": "Investors who fled tech for the safety of blue chips this year might have picked the wrong shelter.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2edc9c8f96824cff0116043e872428a0b2ffa476c897f566eb52342e60909504",
+     "datetime": 1798397402
+    },
+    {
+     "headline": "Where Will Micron Stock Be in 5 Years?",
+     "summary": "A record quarter and a new deal with Apple raised the bar for Micron, but memory prices move in cycles.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b228725b1d5cd96c3490e9975e6ec3b6e530183f7ee2c79cb0f78edd14550a20",
+     "datetime": 1798395782
+    },
+    {
+     "headline": "Not Nvidia. Not Taiwan Semi. This Dutch Company Controls the Machines Behind Every AI Chip.",
+     "summary": "No AI stocks have the competitive advantages that ASML has.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=5fab23ea18d200f113af34c7d739b666bd87ad53d4a6bae9f824451989e5cf60",
+     "datetime": 1798393802
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-23",
+   "next_earnings": {
+    "date": "2027-02-23",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-12-31",
+    "actual": 2.68,
+    "estimate": 2.53,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "analysis": "placeholder",
+   "outlook": "gain"
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices",
+   "quote": {
+    "symbol": "AMD",
+    "price": 481.1,
+    "change_pct": -1.337106763463349,
+    "day_high": 492.1695,
+    "day_low": 478.03,
+    "day_open": 484.7
+   },
+   "news": [
+    {
+     "headline": "5 Stocks Jim Cramer Prefers Over Their Rivals",
+     "summary": "Jim Cramer has become more selective about the companies he wants to own heading into 2027. During the CNBC Investing Club’s December 10 monthly meeting, he discussed some of his unsuccessful investments this year and expressed a preference for owning the best companies in their respective industries rather than pursuing additional turnaround opportunities. His Charitable […]",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=8244789ad1119cc4643207be33b31102bd6adfa9904e0e14aa7384481df302a1",
+     "datetime": 1798398765
+    },
+    {
+     "headline": "Nvidia Or Anthropic? Own Both, But Not Equally",
+     "summary": "Today's big story: The AI Build-Out.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b337d083f9670a6fd6cd7219dc38fbecf51cbaec163e3d2426ccaa17eaf20084",
+     "datetime": 1798397405
+    },
+    {
+     "headline": "Beyond Nvidia and Amazon: 3 AI Stocks I'd Love to Buy in 2027.",
+     "summary": "These three companies could be big winners from the AI boom, but I'm waiting for more attractive entry prices.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=199c3ea314a8adbd90695f629af9899d439c19219bd847f05aab8297ed6352cd",
+     "datetime": 1798389481
+    },
+    {
+     "headline": "AMD Fell 6.2% in a Week on New Chip Curbs. Its $17 Billion Forecast Is the Real Test",
+     "summary": "Key TakeawaysAMD stock fell 6. 2% last week after Congress passed tougher chip export curbs, yet it’s still up 115.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=ecd891d9dc46a8d201f8186656f1b03f84c7ea63ed5aea1b529a418dbfe8052a",
+     "datetime": 1798384809
+    },
+    {
+     "headline": "AI Coding Agents Spend “Very Different Machine Time” on Intel and AMD Chips, per SemiAnalysis. That’s Bad News for Intel",
+     "summary": "Key TakeawaysSemiAnalysis replayed recorded coding-agent sessions on Amazon’s cloud and found the machine took up 30% of each session on Intel’s Xeon chips and just 19% on AMD’s EPYC. As AI agents push more work onto server CPUs, the chip that gets through the same work faster should win share, and this first test favors AMD.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=6d070d00bba6bc88ec186d5a5653d5167885d7b5b4537cb1faca578451670bee",
+     "datetime": 1798383997
+    },
+    {
+     "headline": "AMD’s Data Center Opportunity Could Be Bigger Than Its CPU Business",
+     "summary": "AMD's stock has already more than doubled this year, yet one analyst-defying price level still looms. Five catalysts, a few stubborn risks, and a surprising history of outsized gains show what would have to go right in 2027.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=8995efa2a8f7a3591f0dfce2c75f100e704151ae2cdbd2afaeb61a50172e94d7",
+     "datetime": 1798383877
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-01",
+   "next_earnings": {
+    "date": "2027-02-01",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.09,
+    "estimate": 1.97,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "analysis": "placeholder",
+   "outlook": "loss"
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "Alphabet Inc.",
+   "quote": {
+    "symbol": "GOOGL",
+    "price": 292.91,
+    "change_pct": 1.2058599958537797,
+    "day_high": 293.52,
+    "day_low": 290.9,
+    "day_open": 291.5
+   },
+   "news": [
+    {
+     "headline": "Lenders Fear Anthropic “Negative YoY Revenues Growth,” X User Says. TeraWulf’s $19.29 Billion of Projected Rent Has One Tenant",
+     "summary": "Key TakeawaysTeraWulf (WULF) priced $5. 25 billion of senior secured notes to finance a Kentucky data center campus leased to Anthropic (ANT), with $19.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=857e251b4b12b33dde6f1641dcaf385b67aa25c5e58e6c47d7a23991d11da047",
+     "datetime": 1798396349
+    },
+    {
+     "headline": "2 Magnificent Stocks to Buy Hand Over Fist for 2027",
+     "summary": "I'd be buying Alphabet and Meta Platforms hand over fist in 2027.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a916f2332edca32c2445fe06b17b8a0cf0546e54eb11b7e623cabd29f5840b99",
+     "datetime": 1798392902
+    },
+    {
+     "headline": "Greg Abel’s First Year Running Berkshire Hathaway Has Turned $1,000 Into More Than $1,100, Well Ahead of the S&P 500",
+     "summary": "Greg Abel inherited a legend's empire, then lost the legend himself. Buybacks returned, cash got deployed, and a $10 billion Alphabet bet landed, but one warning sign in insurance could still test whether Berkshire's cheap valuation holds up.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=59982429548591704978f43c953240530be58cd63e9a2369475ed854977c7923",
+     "datetime": 1798392898
+    },
+    {
+     "headline": "AI start-ups face collapse in funding crunch, British billionaire warns",
+     "summary": "A string of AI start-ups face collapse next year amid a Silicon Valley funding crunch, a British billionaire investor has warned.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=dceb6e57b7627a45042aa461094e9437c554171d35e61b6991047e5d6e4080f7",
+     "datetime": 1798392735
+    },
+    {
+     "headline": "The Best \"Magnificent Seven\" Stocks to Buy With $1,000 Right Now",
+     "summary": "Three companies that start with the same letter were highly profitable long before generative AI took off.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=c3e4db47e78b5e47be804a12532d184674641def2a9822c24e5c5620a3147050",
+     "datetime": 1798392003
+    },
+    {
+     "headline": "AI debt insurance surges to record level",
+     "summary": "The cost of credit default swaps that protect investors against debt defaults by the hyperscalers driving the AI boom has soared to record levels...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=0915251dea8d18dbd1464b5523adc6fb0d227183b9a4ecc8897589ce2f4c4d00",
+     "datetime": 1798390800
+    },
+    {
+     "headline": "Google Owns $279 Billion Of Anthropic. Buy Google Instead?",
+     "summary": "Today's big story: The AI Build-Out.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=34f14612706ada7512394c461c763d55d652b5931440fa96af0910d4447e47d2",
+     "datetime": 1798389004
+    },
+    {
+     "headline": "Microsoft, Nvidia And 4 Giants Earn $470 Billion More",
+     "summary": "Today's big story: The AI Build-Out.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=4169f5e3ad7b171dc2936459bfdaa3efa2ee237e0d5b2deae4221f12dfb59bab",
+     "datetime": 1798387205
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-02",
+   "next_earnings": {
+    "date": "2027-02-02",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.67,
+    "estimate": 3.11,
+    "beat": false
+   },
+   "week_change_pct": null,
+   "analysis": "placeholder",
+   "outlook": "gain"
+  },
+  {
+   "symbol": "META",
+   "name": "Meta Platforms",
+   "quote": {
+    "symbol": "META",
+    "price": 736.89,
+    "change_pct": 0.9134233518665552,
+    "day_high": 744.64,
+    "day_low": 729.51,
+    "day_open": 731.765
+   },
+   "news": [
+    {
+     "headline": "Nvidia Stock Is Cheaper Than Walmart And 90 Giants",
+     "summary": "Today's big story: The AI Build-Out.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=fb6f0c53bc590c9cf62784e3548efb9b4c173cfc0c46bbe12018494ad7782c58",
+     "datetime": 1798393202
+    },
+    {
+     "headline": "2 Magnificent Stocks to Buy Hand Over Fist for 2027",
+     "summary": "I'd be buying Alphabet and Meta Platforms hand over fist in 2027.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a916f2332edca32c2445fe06b17b8a0cf0546e54eb11b7e623cabd29f5840b99",
+     "datetime": 1798392902
+    },
+    {
+     "headline": "AI debt insurance surges to record level",
+     "summary": "The cost of credit default swaps that protect investors against debt defaults by the hyperscalers driving the AI boom has soared to record levels...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=0915251dea8d18dbd1464b5523adc6fb0d227183b9a4ecc8897589ce2f4c4d00",
+     "datetime": 1798390800
+    },
+    {
+     "headline": "Pixelworks Signs TrueCut Licensing Deal With Meta",
+     "summary": "Pixelworks signed a multiyear deal to license its TrueCut Motion technology for Meta's VR devices.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=c82d103b69c9c93159d2f815773b46844e9daa129d0d77e14f415f30bedf6fed",
+     "datetime": 1798390739
+    },
+    {
+     "headline": "Meta Is Up 13.3% in 2026 on Muse Hype. Evercore Sees $45 Billion a Year From It by 2030",
+     "summary": "Key TakeawaysMeta stock is up 13. 3% in 2026 and sits within 6% of its 52-week high.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b4f048aea9cfa02a59064ddd1e5ffcbb2a7eba578463bcc13967cdbbf881051f",
+     "datetime": 1798389423
+    },
+    {
+     "headline": "Amazon Reportedly Wants a “Fair Fee” From Meta’s and OpenAI’s Shopping Agents. That Turns a Threat Into a Toll",
+     "summary": "Key TakeawaysAmazon is in talks to let Meta’s and OpenAI’s AI shopping agents into its store for a “fair fee,” the Financial Times reported on Dec. 25.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=fe2f8bb73ac541449650044a433e5f5667e160621a34c8167be5ef6faccbfe22",
+     "datetime": 1798387790
+    },
+    {
+     "headline": "Shopify Is Up 14.5% in 2026 as AI Agents Start Shopping: Take Profits, or Buy More?",
+     "summary": "Key TakeawaysShopify stock is up 14. 5% in 2026 and trades within 3% of its 52-week high.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=7dbd4de515bbf95e7cfd3eb989cd8681a3d5b1d9a1015ca0cad4adb28f967358",
+     "datetime": 1798387778
+    },
+    {
+     "headline": "Jim Cramer: “The Domestic Users of Semiconductors Are the Winners.” That’s Good News for Meta and Microsoft",
+     "summary": "Key TakeawaysPresident Trump said on Dec. 24 that he will sign a bill limiting China’s ability to buy advanced AI chips.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1b955f7cf9cddc8a971a68e765b84593d44b8bcae14a6606447d3bb7336e17e7",
+     "datetime": 1798387643
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 7.4,
+    "estimate": 6.87,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "analysis": "placeholder",
+   "outlook": "gain"
+  },
+  {
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "quote": {
+    "symbol": "AAPL",
+    "price": 345.67,
+    "change_pct": 0.9461787810647458,
+    "day_high": 345.83,
+    "day_low": 342.6005,
+    "day_open": 343.575
+   },
+   "news": [
+    {
+     "headline": "Where Will Micron Stock Be in 5 Years?",
+     "summary": "A record quarter and a new deal with Apple raised the bar for Micron, but memory prices move in cycles.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b228725b1d5cd96c3490e9975e6ec3b6e530183f7ee2c79cb0f78edd14550a20",
+     "datetime": 1798395782
+    },
+    {
+     "headline": "The Best \"Magnificent Seven\" Stocks to Buy With $1,000 Right Now",
+     "summary": "Three companies that start with the same letter were highly profitable long before generative AI took off.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=c3e4db47e78b5e47be804a12532d184674641def2a9822c24e5c5620a3147050",
+     "datetime": 1798392003
+    },
+    {
+     "headline": "Apple Is Up 27.5% in 2026. Its January Report Must Show the Memory Squeeze Is Peaking",
+     "summary": "Key TakeawaysApple shares are up 27. 5% in 2026 heading into the final trading days, while memory supplier Micron has gained 141%.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2347bed61d09193cc7d0a2d65c100a7a24cef326d9fb35bfd0e0a9b5ad3b7c94",
+     "datetime": 1798390268
+    },
+    {
+     "headline": "“It’s Time to Move On” From the Magnificent 7, per Steve Sosnick. So Where Does That Leave Nvidia?",
+     "summary": "Key TakeawaysSteve Sosnick says the Magnificent 7 idea has run its course, with only three of the seven up this year. Nvidia is the group’s worst performer, yet analysts expect 72% earnings growth next fiscal year.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b87e33b45e6fa002933b12c24000ccd447646d1c68caa5dbc55a3fd5310d463e",
+     "datetime": 1798389404
+    },
+    {
+     "headline": "Not Apple. Not Nvidia. This Could Be 2027’s Biggest Stock Winner",
+     "summary": "Marvell sank more than 50% from its summer peak, yet analysts keep raising earnings estimates. A pending all-stock deal and a possible Chinese backlash complicate the rebound, so which scenario does our model favor for the next year?",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a9cadf433d70f98b36aefe42c265f29c88f9a1e8fc5d8d12722634f445c07902",
+     "datetime": 1798389192
+    },
+    {
+     "headline": "Google Owns $279 Billion Of Anthropic. Buy Google Instead?",
+     "summary": "Today's big story: The AI Build-Out.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=34f14612706ada7512394c461c763d55d652b5931440fa96af0910d4447e47d2",
+     "datetime": 1798389004
+    },
+    {
+     "headline": "RDVY: Quality Dividend Growers At A Discount",
+     "summary": "The bull case for First Trust Rising Dividend Achievers ETF: nearly 30% return on equity and 43.1% of holdings trade below 15 times earnings.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=f6785d255bb97e0e87e18567c8de896a9be02b7409c16d7a41ea768841ad39dd",
+     "datetime": 1798383776
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-27",
+   "next_earnings": {
+    "date": "2027-01-27",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 2.1,
+    "estimate": 2.03,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "analysis": "placeholder",
+   "outlook": "neutral"
+  },
+  {
+   "symbol": "MSFT",
+   "name": "Microsoft Corp.",
+   "quote": {
+    "symbol": "MSFT",
+    "price": 466.63,
+    "change_pct": 1.3950153190934609,
+    "day_high": 466.88,
+    "day_low": 462.58,
+    "day_open": 465.28
+   },
+   "news": [
+    {
+     "headline": "“It’s Time to Move On” From the Magnificent 7, per Steve Sosnick. So Where Does That Leave Nvidia?",
+     "summary": "Key TakeawaysSteve Sosnick says the Magnificent 7 idea has run its course, with only three of the seven up this year. Nvidia is the group’s worst performer, yet analysts expect 72% earnings growth next fiscal year.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b87e33b45e6fa002933b12c24000ccd447646d1c68caa5dbc55a3fd5310d463e",
+     "datetime": 1798389404
+    },
+    {
+     "headline": "Jim Cramer: “The Domestic Users of Semiconductors Are the Winners.” That’s Good News for Meta and Microsoft",
+     "summary": "Key TakeawaysPresident Trump said on Dec. 24 that he will sign a bill limiting China’s ability to buy advanced AI chips.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1b955f7cf9cddc8a971a68e765b84593d44b8bcae14a6606447d3bb7336e17e7",
+     "datetime": 1798387643
+    },
+    {
+     "headline": "Microsoft, Nvidia And 4 Giants Earn $470 Billion More",
+     "summary": "Today's big story: The AI Build-Out.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=4169f5e3ad7b171dc2936459bfdaa3efa2ee237e0d5b2deae4221f12dfb59bab",
+     "datetime": 1798387205
+    },
+    {
+     "headline": "Vodafone cyber attack: What to do if your personal data is stolen by hackers",
+     "summary": "Cyber attacks are becoming a regular occurrence – here’s some expert advice on what to do if your data is affected",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=f785d26dc409cc3d688b9c6f04227a595cd112426c70dd6acbd1c49b79b7372d",
+     "datetime": 1798386267
+    },
+    {
+     "headline": "AWS Is Growing 39% and Amazon Is Up 21.1% in 2026. Free Cash Flow Is Going the Other Way",
+     "summary": "Key TakeawaysAmazon stock is up 21. 1% in 2026, well ahead of Microsoft’s 1.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=92990c172d55c72d05a35fff4572ce16344a5f14c1a3435f8314bb57757ca834",
+     "datetime": 1798385810
+    },
+    {
+     "headline": "AMD Fell 6.2% in a Week on New Chip Curbs. Its $17 Billion Forecast Is the Real Test",
+     "summary": "Key TakeawaysAMD stock fell 6. 2% last week after Congress passed tougher chip export curbs, yet it’s still up 115.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=ecd891d9dc46a8d201f8186656f1b03f84c7ea63ed5aea1b529a418dbfe8052a",
+     "datetime": 1798384809
+    },
+    {
+     "headline": "Anthropic Pays SpaceX Up to 3.6x Cloud Rates, per Citi. Can SpaceX Keep Selling Compute “at a Premium”?",
+     "summary": "Key TakeawaysCiti estimates Anthropic pays SpaceX about $40 billion per GW a year for temporary compute, up to 3. 6x what cloud partners such as Microsoft would charge.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=6e88c893eae10b9159babc9831e5a8928189e05729800a073463f8acc53b3ed0",
+     "datetime": 1798380397
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "actual": 4.89,
+    "estimate": 4.82,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "analysis": "placeholder",
+   "outlook": "gain"
+  },
+  {
+   "symbol": "VUAA",
+   "name": "S&P 500 (přes SPY)",
+   "quote": {
+    "symbol": "SPY",
+    "price": 740.23,
+    "change_pct": 0.7883557540438924,
+    "day_high": 740.47,
+    "day_low": 736.27,
+    "day_open": 736.62
+   },
+   "news": [
+    {
+     "headline": "Greg Abel’s First Year Running Berkshire Hathaway Has Turned $1,000 Into More Than $1,100, Well Ahead of the S&P 500",
+     "summary": "Greg Abel inherited a legend's empire, then lost the legend himself. Buybacks returned, cash got deployed, and a $10 billion Alphabet bet landed, but one warning sign in insurance could still test whether Berkshire's cheap valuation holds up.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=59982429548591704978f43c953240530be58cd63e9a2369475ed854977c7923",
+     "datetime": 1798392898
+    },
+    {
+     "headline": "Jim Cramer Says Reinvesting Dividends Is Where ‘Some Big Money Can Be Made’",
+     "summary": "Jim Cramer says his charitable trust lags because it can't reinvest dividends. But retirees face a catch he skipped: at some point, those payouts have to become the paycheck. Knowing when to flip the switch could decide how long your money lasts.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=901fc84494a3b67c3b9a136506a38f0240bbd1ab5757fbf0f753c98d5c199061",
+     "datetime": 1798391229
+    },
+    {
+     "headline": "2027 Market Outlook: Fed, SpaceX, Anthropic Could Take S&P 500 Down 18%",
+     "summary": "The bear case on the S&P 500: stocks earn about 0.4 points more yearly than 10-year Treasuries; over $1 trillion in 2027 shares may reach the market.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=08e5f0f14766b952802086a185a403e113ece05dfd93fb9d43ca0b3358b7bcc3",
+     "datetime": 1798385256
+    },
+    {
+     "headline": "RDVY: Quality Dividend Growers At A Discount",
+     "summary": "The bull case for First Trust Rising Dividend Achievers ETF: nearly 30% return on equity and 43.1% of holdings trade below 15 times earnings.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=f6785d255bb97e0e87e18567c8de896a9be02b7409c16d7a41ea768841ad39dd",
+     "datetime": 1798383776
+    }
+   ],
+   "note": "VUAA je evropský ETF na S&P 500 (LSE/Xetra), Finnhub free tier ale evropské burzy nepodporuje. Cena a novinky jsou proto z amerického ETF SPY, který sleduje stejný index 1:1.",
+   "earnings_date": null,
+   "next_earnings": null,
+   "last_earnings": null,
+   "week_change_pct": null,
+   "analysis": "placeholder",
+   "outlook": "neutral"
+  }
+ ],
+ "macro_news": [
+  {
+   "headline": "US asked Iran for direct talks, says senior Iranian official - Reuters",
+   "summary": "US asked Iran for direct talks, says senior Iranian official  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWThzMHpGdDNFNk5uaENJbVgwem5GNGNqRlJXa3JmaGdpOUd1S0ZDM2daN2tLMmRaVEI2a0JMeHVzai16azBfLTRTQUo0Rmh6d0Q0YkxpU212dlJ4RmhMbnA5LWZzTXFjTU8xUEZ0TDFTTmZuU2FfcUZzYUxlTGJLaGItYTAyS3IyRzZkNW9WbVJuVkZHdVlsRWUxdW9GWlhEekNPMHpXUFp3TmNjakE?oc=5",
+   "datetime": 1798405063
+  },
+  {
+   "headline": "At least 18 killed in Saudi strike in Yemen, Houthi-run TV reports - Reuters",
+   "summary": "At least 18 killed in Saudi strike in Yemen, Houthi-run TV reports  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObGxjcDlMYnJsLTZya2ZhSjlfMTdiT3hpdUZudmdmR1JYclFDVmhual9sQklSN3lFQ2lLRW0ybm5QU3BTZ1ZMMUZoV2VCSWltWDBmNTBmcG9EUWtrNzRYQ0VLYTR1dDA5ZDJCekZWTVI4Tl9pQThHcTItZXlOUHVDRFlaRFl6Uld1WlJza24yNzA5Q0ZzLVoyalpBMnlpWUs1ckQ0QjhxdzlTanRB?oc=5",
+   "datetime": 1798404974
+  },
+  {
+   "headline": "US Democrats, some Republicans warn against Trump attack on Cuba - Reuters",
+   "summary": "US Democrats, some Republicans warn against Trump attack on Cuba  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaEcxNjRUNGtmeW1Hc3pBMFZNV29hQlU3Vk1XSW92SmFaS2R3QVZCN0ZFRDJNbGlZQTZzZ3ZfSDdSWGxKMlhNS2s4UEpXVEZXOFFwOVlTelJWRERybDEzRXVoWWZFX0pINVBiNVQ3cHJEY3hIMXI0dzhyZTMxWGpfZWctd3NVQ0Jva0Jpb191dkp2UE0zSkI4SVZxVXpWX25MMllBRnNzTVY?oc=5",
+   "datetime": 1798403974
+  },
+  {
+   "headline": "Serbia's Saicic set to win presidential vote-pollster - Reuters",
+   "summary": "Serbia's Saicic set to win presidential vote-pollster  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTGdlV1p6SEpYNzQ1ZzkyaVpNczVnNGJBamNMR2dpRHhiYTcxNnlLcDdNUFBEc1JMdThjTF9lYjVvVUZ4bXJRXzRSWUR2ZXNjbElmVjgyVFJ4N19HQVh3UFAybk92Y2RBN1hyTGJNQ3NTa1ZJS3VyZE1tZDk2NXFVRGlxUUowVE1YeEpNRjBhb0hDUno4Y3c?oc=5",
+   "datetime": 1798402724
+  },
+  {
+   "headline": "Israel central bank chief to step down nearly two years early - Reuters",
+   "summary": "Israel central bank chief to step down nearly two years early  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTThmc2ZfRFFUeHhhR01pbnRjRTVDOGxyUkp0bmROUEJZWlBWaVczbTZhb3hUZ0txVnRIa2lQZHNfWVE5T2laNXFsNnhiU2x3WXNrdU1wbEZPcHZjLU1OS05Nem1MVHU1ZGNDRU5tdmdjZks0X2tGSGlOZkhCRG1VaDJhZWlJdHVhdVJEZ3JxX1ZNMVp5OWdpeVQ4cTBSMGt4MDlCT0Vuaw?oc=5",
+   "datetime": 1798399912
+  },
+  {
+   "headline": "Explosive-laden drone hits Iranian Kurdish opposition group camp in Iraq, sources say - Reuters",
+   "summary": "Explosive-laden drone hits Iranian Kurdish opposition group camp in Iraq, sources say  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOeDVhZlFMeWwzZ3MxOC1pUE9mcnQzV1lkWWsxVUJXVGI5X2xuVjRaQ2EyWWtxaXFWYU5oTktmMUN0VGJVNjlNTDlORFdtd2tYZzJNUklrcVc5OVZzRHpFUWJsNjVRTnNVUlhIR28xSXVTb19kWVBrQVQwX3VtdVBzaE9Yd1hYWnBlbmtGWnJ2NmtGYlBCbHFZVTlqSm5wZFFTNXpmSkkzbzVMZ21veF9maWhzWXlLZG5WRHZ6cFZJdzM3SE04cjhveS1RSEVPWVVuOXc?oc=5",
+   "datetime": 1798392223
+  },
+  {
+   "headline": "Indian state promises security for Sheikh Hasina's planned Bangladesh return - Reuters",
+   "summary": "Indian state promises security for Sheikh Hasina's planned Bangladesh return  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNXBOU2Q1NnZGZHJXTlVJMWxVMnF0YWlvaDU5VFhLaWI5elhlN0ZlYm51TUVlcjFLMkxiR0F4ZGZvNXgydmdYY1ZIRnRvbnpxMXdaUkZBa2xYWXUtVWZ4WUFtdDJfT0NTeTROVVo0NE1CbXAyQmIwRW1ZQ1c0X3U4YS15MzZoall5OVo4cjVzRWdIRUxpN2d5WVhkYWRybS1EaGMzSlFYN3gwWEpjR2FqSTdwU05Zd3IxQlIwR0l4djZ2dGFT?oc=5",
+   "datetime": 1798391841
+  },
+  {
+   "headline": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander - Reuters",
+   "summary": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVVkOEJIM1lSakhoWjBfUzhJVnh4UHVnVEZSRjlRc01DVlBCTTdPOTNIXzZuckJiQUxwMVk4WnpMUjhkYXJzbThsbGZQOXEwVTIxazktVnB3TFdNY29NVUtkX2haeUdtSjV5SmZEY18zZmRKVzJha2xUd1BtRVFyU2M2ZVZpeXUtVzFRZm1mQmdSMjZld2RFbHNDNWIyR3dNRWIxTm4tNE05ak5kN2VBcW0zTm5TcGh5TUZ2Y3phbUt4TXRfQ3c?oc=5",
+   "datetime": 1798388828
+  }
+ ],
+ "macro": [],
+ "macro_analysis": "",
+ "tips": [],
+ "glossary": {
+  "term": "EPS",
+  "explanation": "placeholder"
+ },
+ "weekly_recap": null
+}
