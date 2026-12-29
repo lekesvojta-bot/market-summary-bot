@@ -73,7 +73,7 @@ def _build_stock_section(stock):
 
 
 def build_prompt(stocks, macro_news, weekly_recap):
-    """`stocks` je seznam slovníků - viz main.py. `weekly_recap`: True v pátek večer."""
+    """`stocks` je seznam slovníků - viz main.py. `weekly_recap`: True na konci obchodního týdne."""
     stocks_block = "\n\n".join(_build_stock_section(stock) for stock in stocks)
     macro_block = _format_news(macro_news, with_meta=True)
     tickers = ", ".join(stock["symbol"] for stock in stocks)
@@ -81,7 +81,7 @@ def build_prompt(stocks, macro_news, weekly_recap):
 
     if weekly_recap:
         recap_instruction = (
-            'Je pátek večer - do klíče "weekly_recap" napiš týdenní rekapitulaci (8-12 vět): '
+            'Je konec obchodního týdne - do klíče "weekly_recap" napiš týdenní rekapitulaci (8-12 vět): '
             "co tento týden hýbalo trhem, kterým sledovaným akciím se dařilo/nedařilo a proč, "
             "s využitím týdenních změn v datech. Piš srozumitelně pro neprofesionála."
         )

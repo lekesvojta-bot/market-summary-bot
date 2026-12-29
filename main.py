@@ -42,8 +42,13 @@ def collect_stock_data(history):
 
 
 def is_weekly_recap_time(now):
-    """Páteční večerní běh (po 15:00 UTC) přidává týdenní rekapitulaci."""
-    return now.weekday() == 4 and now.hour >= 15
+    """Páteční večerní běh (po 15:00 UTC) přidává týdenní rekapitulaci.
+
+    GitHub běh často spustí až po půlnoci, proto platí i sobota do 12:00 UTC.
+    """
+    friday_evening = now.weekday() == 4 and now.hour >= 15
+    delayed_to_saturday = now.weekday() == 5 and now.hour < 12
+    return friday_evening or delayed_to_saturday
 
 
 def main():
