@@ -131,6 +131,47 @@
   section + section{border-top:1px solid var(--line);}
   .hidden{display:none;}
 
+  /* ---------- Day summary ---------- */
+  .summary{ padding:34px 0; }
+  .summary-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1.3fr;
+    background:var(--bg-elevated);
+    border:1px solid var(--line);
+    border-radius:3px;
+  }
+  .summary-col{ padding:16px 20px; min-width:0; }
+  .summary-col + .summary-col{ border-left:1px solid var(--line); }
+  .summary-col h2{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:400;
+    font-size:11px;
+    letter-spacing:0.04em;
+    color:var(--text-dim);
+    margin:0 0 6px;
+  }
+  .summary-row{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:4px 0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--text-dim);
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .summary-row b{ color:var(--text); font-weight:600; }
+  a.summary-row:hover b{ color:var(--amber); }
+  .summary-row .up{ color:var(--gain); }
+  .summary-row .down{ color:var(--loss); }
+  @media (max-width:760px){
+    .summary-grid{ grid-template-columns:1fr 1fr; }
+    .summary-col{ padding:14px; }
+    .summary-col.wide{ grid-column:1 / -1; border-left:none; border-top:1px solid var(--line); }
+    .summary-row{ padding:6px 0; }
+  }
+
   /* ---------- Weekly recap (editorial) ---------- */
   .recap p{
     font-size:18px;
@@ -161,6 +202,7 @@
     border:1px solid var(--line);
     border-radius:3px;
     padding:20px;
+    scroll-margin-top:16px; /* odkazy ze souhrnu dne */
     transition:border-color 0.15s ease, transform 0.15s ease;
   }
   .card:hover{ border-color:#37455a; transform:translateY(-1px); }
@@ -515,6 +557,12 @@
       </div>
     </header>
 
+    <!-- Day summary -->
+    <section class="summary">
+      <div class="eyebrow">Souhrn dne</div>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </section>
+
     <!-- Weekly recap -->
     <section class="recap hidden" id="recapSection">
       <div class="eyebrow">Týdenní rekapitulace</div>
@@ -844,6 +892,7 @@ function lastEarningsLabel(last) {
 function renderCard(stock, idx, runTime) {
   const card = document.createElement("div");
   card.className = "card";
+  card.id = "card-" + stock.symbol;
   const quote = stock.quote;
   const color = quote && quote.change_pct < 0 ? "var(--loss)" : "var(--gain)";
   const outlook = outlookOf(stock);
@@ -909,6 +958,54 @@ function renderCard(stock, idx, runTime) {
     if (note.scrollHeight <= note.clientHeight + 2) toggle.style.display = "none";
   });
   return card;
+}
+
+// ---------- Souhrn dne ----------
+const SUMMARY_ROWS = 3;
+
+// Kolik kalendářních dní zbývá od dne běhu (v Praze) do data "YYYY-MM-DD".
+function daysUntil(dateString, runTime) {
+  const runDay = new Date(runTime).toLocaleDateString("sv-SE", { timeZone: "Europe/Prague" });
+  return Math.round((Date.parse(dateString) - Date.parse(runDay)) / DAY_MS);
+}
+
+function daysText(days) {
+  if (days === 0) return "dnes";
+  if (days === 1) return "zítra";
+  return `za ${days} ${days < 5 ? "dny" : "dní"}`;
+}
+
+function renderSummary(run, runTime) {
+  const moves = run.stocks
+    .filter((stock) => stock.quote)
+    .map((stock) => ({ symbol: stock.symbol, pct: Number(stock.quote.change_pct.toFixed(2)) }))
+    .sort((a, b) => b.pct - a.pct);
+  const up = moves.filter((move) => move.pct > 0).slice(0, SUMMARY_ROWS);
+  const down = moves.filter((move) => move.pct < 0).reverse().slice(0, SUMMARY_ROWS);
+
+  const earnings = run.stocks
+    .map((stock) => ({
+      symbol: stock.symbol,
+      date: stock.next_earnings ? stock.next_earnings.date : stock.earnings_date,
+    }))
+    .filter((item) => item.date)
+    .map((item) => ({ ...item, days: daysUntil(item.date, runTime) }))
+    .filter((item) => item.days >= 0)
+    .sort((a, b) => a.days - b.days)
+    .slice(0, SUMMARY_ROWS);
+
+  const row = (symbol, rest) =>
+    `<a class="summary-row" href="#card-${esc(symbol)}"><b>${esc(symbol)}</b>${rest}</a>`;
+  const column = (title, rows, empty, cls = "") => `<div class="summary-col ${cls}">
+    <h2>${title}</h2>
+    ${rows.length ? rows.join("") : `<div class="summary-row">${empty}</div>`}
+  </div>`;
+
+  document.getElementById("summaryGrid").innerHTML =
+    column("Nejvíc rostlo", up.map((m) => row(m.symbol, `<span class="up">${esc(fmtPct(m.pct))}</span>`)), "nic") +
+    column("Nejvíc klesalo", down.map((m) => row(m.symbol, `<span class="down">${esc(fmtPct(m.pct))}</span>`)), "nic") +
+    column("Nejbližší výsledky", earnings.map((e) =>
+      row(e.symbol, `<span>${esc(fmtCzDate(e.date))} · ${esc(daysText(e.days))}</span>`)), "žádné známé datum", "wide");
 }
 
 function renderMacro(run) {
@@ -1013,6 +1110,7 @@ function renderRun(run) {
   grid.replaceChildren();
   charts = [];
   const runTime = Date.parse(run.timestamp);
+  renderSummary(run, runTime);
   run.stocks.forEach((stock, idx) => grid.appendChild(renderCard(stock, idx, runTime)));
 
   renderMacro(run);
