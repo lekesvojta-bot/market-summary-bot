@@ -21,6 +21,7 @@ def collect_stock_data(history):
         news = finnhub_client.get_company_news(finnhub_symbol, config.NEWS_LOOKBACK_HOURS)
         next_earnings = finnhub_client.get_next_earnings(finnhub_symbol)
         last_earnings = finnhub_client.get_last_earnings(finnhub_symbol)
+        period_returns = finnhub_client.get_period_returns(finnhub_symbol)
         week_change = storage.get_week_change(
             history, symbol, quote["price"] if quote else None
         )
@@ -36,6 +37,7 @@ def collect_stock_data(history):
                 "next_earnings": next_earnings,
                 "last_earnings": last_earnings,
                 "week_change_pct": week_change,
+                "period_returns": period_returns,
             }
         )
     return stocks

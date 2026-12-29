@@ -95,6 +95,7 @@ def _stock_entry(stock, ai_output):
         "next_earnings": stock.get("next_earnings"),
         "last_earnings": stock.get("last_earnings"),
         "week_change_pct": stock.get("week_change_pct"),
+        "period_returns": stock.get("period_returns"),
         "analysis": analysis,
         "outlook": outlook,
     }

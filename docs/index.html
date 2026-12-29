@@ -197,6 +197,10 @@
     gap:var(--space-3);
     margin-bottom:var(--space-4);
   }
+  /* Eight periods: two even rows on a phone, one row where there is room */
+  #rangeSwitch{ display:grid; grid-template-columns:repeat(4, 1fr); width:100%; }
+  #rangeSwitch button{ padding:0 var(--space-1); font-size:var(--text-sm); }
+
   .grid{ display:grid; gap:var(--space-4); }
   .card{
     min-width:0;
@@ -363,6 +367,8 @@
     .masthead{ flex-direction:row; justify-content:space-between; align-items:flex-end; padding:var(--space-7) 0 var(--space-5); }
     .masthead .meta{ text-align:right; white-space:nowrap; }
     .summary-col{ padding:var(--space-4); }
+    #rangeSwitch{ display:flex; width:auto; }
+    #rangeSwitch button{ padding:0 var(--space-3); }
     .grid{ grid-template-columns:1fr 1fr; }
     .tip-card{ grid-template-columns:96px 1fr; }
     .macro-item{ grid-template-columns:72px 1fr; }
@@ -429,8 +435,13 @@
         <div class="section-head">
           <h2>Sledované tickery</h2>
           <div class="options" id="rangeSwitch" role="group" aria-label="Období grafů">
+            <button type="button" data-range="day" aria-pressed="true">Den</button>
             <button type="button" data-range="week" aria-pressed="false">Týden</button>
-            <button type="button" data-range="month" aria-pressed="true">Měsíc</button>
+            <button type="button" data-range="month" aria-pressed="false">Měsíc</button>
+            <button type="button" data-range="3m" aria-pressed="false">3 měsíce</button>
+            <button type="button" data-range="6m" aria-pressed="false">6 měsíců</button>
+            <button type="button" data-range="1y" aria-pressed="false">1 rok</button>
+            <button type="button" data-range="ytd" aria-pressed="false">YTD</button>
             <button type="button" data-range="all" aria-pressed="false">Vše</button>
           </div>
         </div>
@@ -541,13 +552,20 @@ function fmtCzDate(dateString) {
 
 // ---------- Price charts ----------
 const DAY_MS = 86400000;
-const RANGE_DAYS = { week: 7, month: 30, all: Infinity };
+const RANGE_DAYS = { week: 7, month: 30 };
+const RANGE_MONTHS = { "3m": 3, "6m": 6, "1y": 12 };
+// Labels for changes taken from Finnhub, see periodChange().
+const FINNHUB_LABELS = {
+  "6m": "za 6 měsíců (Finnhub)",
+  "1y": "za rok (Finnhub)",
+  ytd: "od začátku roku (Finnhub)",
+};
 // A longer pause between runs is an outage. A single day without a run happens
 // because of delays on GitHub and does not count.
 const OUTAGE_MS = 3 * DAY_MS;
 const PLOT_H = 112, PLOT_PAD = 8;
 
-let chartRange = "month";
+let chartRange = "day";
 let charts = []; // redraw functions, called when the period changes
 
 function fmtDay(ms, withYear) {
@@ -561,25 +579,62 @@ function fmtDay(ms, withYear) {
 function pricePoints(symbol, untilMs) {
   return history
     .filter((rec) => rec.prices[symbol])
-    .map((rec) => ({ t: Date.parse(rec.timestamp), price: rec.prices[symbol].price }))
+    .map((rec) => ({
+      t: Date.parse(rec.timestamp),
+      price: rec.prices[symbol].price,
+      dayPct: rec.prices[symbol].change_pct,
+    }))
     .filter((point) => point.t <= untilMs)
     .sort((a, b) => a.t - b.t);
 }
 
+function rangeStart(all, range, endMs) {
+  if (range === "all") return all[0].t;
+  if (RANGE_DAYS[range]) return endMs - RANGE_DAYS[range] * DAY_MS;
+  const start = new Date(endMs);
+  if (range === "ytd") {
+    // Year to date is measured from the last price of the previous year.
+    const newYear = Date.UTC(start.getUTCFullYear(), 0, 1);
+    const before = all.filter((point) => point.t < newYear).pop();
+    return before && newYear - before.t < OUTAGE_MS ? before.t : newYear;
+  }
+  const day = start.getUTCDate();
+  start.setUTCMonth(start.getUTCMonth() - RANGE_MONTHS[range]);
+  // 31 May minus 3 months must not overflow into March.
+  if (start.getUTCDate() !== day) start.setUTCDate(0);
+  return start.getTime();
+}
+
 // Points inside the chosen period plus outages, clipped to its start.
 function chartWindow(all, range, endMs) {
-  const start = Math.max(all[0].t, endMs - RANGE_DAYS[range] * DAY_MS);
+  const start = rangeStart(all, range, endMs);
   const gaps = [];
+  // The bot started later than this period: show the missing part as well.
+  const short = all[0].t - start > OUTAGE_MS;
+  if (short) gaps.push({ from: start, to: all[0].t, drawFrom: start, before: true });
   for (let i = 1; i < all.length; i++) {
     const from = all[i - 1].t, to = all[i].t;
     if (to - from > OUTAGE_MS && to > start) {
       gaps.push({ from, to, drawFrom: Math.max(from, start) });
     }
   }
-  return { start, end: endMs, points: all.filter((point) => point.t >= start), gaps };
+  return { start, end: endMs, points: all.filter((point) => point.t >= start), gaps, short };
 }
 
-function buildChart(symbol, endMs) {
+// The bot runs once a day, so the day view has only the prices known from the
+// quote: previous close, open and the last price, evenly spaced.
+function dayWindow(quote) {
+  const points = [];
+  if (quote) {
+    points.push({ price: quote.price / (1 + quote.change_pct / 100), label: "předchozí zavření" });
+    if (quote.day_open) points.push({ price: quote.day_open, label: "otevření" });
+    points.push({ price: quote.price, label: "poslední cena", dayPct: quote.change_pct });
+  }
+  points.forEach((point, i) => { point.t = i; });
+  return { start: 0, end: points.length - 1, points, gaps: [] };
+}
+
+function buildChart(symbol, endMs, quote, periodReturns) {
   const all = pricePoints(symbol, endMs);
   if (all.length < 2) return null;
 
@@ -606,7 +661,7 @@ function buildChart(symbol, endMs) {
   const cross = root.querySelector(".cross");
   const marker = root.querySelector(".marker");
   const [left, right] = root.querySelector(".readout").children;
-  plot.setAttribute("aria-label", `Vývoj ceny ${symbol}, šipkami procházíš jednotlivé dny`);
+  plot.setAttribute("aria-label", `Vývoj ceny ${symbol}, šipkami procházíš jednotlivé hodnoty`);
 
   let view, x, y, active = -1;
 
@@ -623,17 +678,25 @@ function buildChart(symbol, endMs) {
     marker.style.top = y(point.price) + "px";
   }
 
-  // Idle state: the real date span and the change between its first and last point.
+  // Change over the period with a label saying what exactly it covers.
+  function periodChange() {
+    const first = view.points[0], last = view.points[view.points.length - 1];
+    if (view.points.length < 2) return null;
+    if (chartRange === "day") return { label: "oproti předchozímu dni", pct: quote.change_pct };
+    const known = periodReturns && periodReturns[chartRange];
+    if (view.short && known != null) return { label: FINNHUB_LABELS[chartRange], pct: known };
+    const withYear = new Date(first.t).getFullYear() !== new Date(last.t).getFullYear();
+    return {
+      label: `${fmtDay(first.t, withYear)} – ${fmtDay(last.t, withYear)}`,
+      pct: (last.price - first.price) / first.price * 100,
+    };
+  }
+
   function showSummary() {
     clearActive();
-    const first = view.points[0], last = view.points[view.points.length - 1];
-    if (view.points.length < 2) {
-      left.textContent = "málo dat pro toto období";
-      right.textContent = "";
-    } else {
-      left.textContent = `${fmtDay(first.t)} – ${fmtDay(last.t)}`;
-      right.textContent = fmtPct((last.price - first.price) / first.price * 100);
-    }
+    const change = periodChange();
+    left.textContent = change ? change.label : "málo dat pro toto období";
+    right.textContent = change ? fmtPct(change.pct) : "";
     plot.setAttribute("aria-valuenow", view.points.length - 1);
     plot.setAttribute("aria-valuetext", `${left.textContent} ${right.textContent}`);
   }
@@ -645,8 +708,9 @@ function buildChart(symbol, endMs) {
     placeMarker(point);
     cross.style.left = x(point.t) + "%";
     cross.hidden = false;
-    left.textContent = fmtDay(point.t, true);
-    right.textContent = fmtMoney(point.price);
+    left.textContent = point.label || fmtDay(point.t, true);
+    right.textContent = fmtMoney(point.price) +
+      (point.dayPct != null ? ` (${fmtPct(point.dayPct)})` : "");
     plot.setAttribute("aria-valuenow", index);
     plot.setAttribute("aria-valuetext", `${left.textContent} ${right.textContent}`);
   }
@@ -654,7 +718,9 @@ function buildChart(symbol, endMs) {
   function showGap(gap) {
     clearActive();
     gap.el.classList.add("active");
-    left.textContent = `výpadek ${fmtDay(gap.from)} – ${fmtDay(gap.to)}`;
+    left.textContent = gap.before
+      ? `ceny až od ${fmtDay(gap.to, true)}`
+      : `výpadek ${fmtDay(gap.from)} – ${fmtDay(gap.to)}`;
     right.textContent = "bez dat";
   }
 
@@ -675,7 +741,7 @@ function buildChart(symbol, endMs) {
 
   function draw() {
     if (view) for (const gap of view.gaps) gap.el.remove();
-    view = chartWindow(all, chartRange, endMs);
+    view = chartRange === "day" ? dayWindow(quote) : chartWindow(all, chartRange, endMs);
     const { points, start, end } = view;
     const prices = points.map((point) => point.price);
     const min = Math.min(...prices), max = Math.max(...prices);
@@ -695,7 +761,8 @@ function buildChart(symbol, endMs) {
     line.setAttribute("d", parts.map(outline).join(""));
     area.setAttribute("d", parts.map((part) =>
       `${outline(part)}V${PLOT_H}H${part[0][0]}Z`).join(""));
-    const color = prices[prices.length - 1] < prices[0] ? "var(--color-loss)" : "var(--color-gain)";
+    const change = periodChange();
+    const color = change && change.pct < 0 ? "var(--color-loss)" : "var(--color-gain)";
     svg.style.color = marker.style.background = color;
     marker.hidden = !points.length;
 
@@ -832,7 +899,7 @@ function renderCard(stock, idx, runTime) {
     ${newsLinks}
   `;
 
-  const chart = buildChart(stock.symbol, runTime);
+  const chart = buildChart(stock.symbol, runTime, quote, stock.period_returns);
   if (chart) card.querySelector(".card-top").after(chart);
 
   const note = card.querySelector(`#note-${idx}`);

@@ -163,6 +163,29 @@ def get_last_earnings(symbol):
         return None
 
 
+def get_period_returns(symbol):
+    """Vrátí % změnu ceny za delší období {"6m", "1y", "ytd"}, nebo None.
+
+    Web je použije, dokud bot nemá vlastní ceny tak daleko zpátky. Finnhub je
+    počítá ze závěrečných cen a může být o den či dva pozadu.
+    """
+    try:
+        metric = _get("/stock/metric", {"symbol": symbol, "metric": "all"})["metric"]
+        fields = {
+            "6m": "26WeekPriceReturnDaily",
+            "1y": "52WeekPriceReturnDaily",
+            "ytd": "yearToDatePriceReturnDaily",
+        }
+        return {
+            period: round(metric[field], 2)
+            for period, field in fields.items()
+            if metric.get(field) is not None
+        }
+    except Exception as error:
+        print(f"[finnhub] Nepodařilo se stáhnout dlouhodobé změny pro {symbol}: {error}")
+        return None
+
+
 def get_general_market_news(hours):
     """Vrátí MACRO_NEWS_LIMIT nejnovějších makro novinek za posledních `hours` hodin."""
     cutoff_timestamp = time.time() - hours * 3600
