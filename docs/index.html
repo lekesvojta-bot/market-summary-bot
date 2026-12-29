@@ -146,7 +146,8 @@
   }
   .masthead .dot.err{ background:var(--color-loss); }
 
-  .offline-note{
+  .offline-note:not([hidden]){
+    display:flex; flex-wrap:wrap; align-items:center; gap:0 var(--space-4);
     padding:var(--space-3) var(--space-4);
     background:var(--color-surface);
     border-radius:var(--radius-sm);
@@ -174,6 +175,15 @@
   .summary-row + .summary-row{ border-top:1px solid var(--color-border); }
   .summary-row b{ color:var(--color-text-strong); }
   a.summary-row:hover b{ color:var(--color-accent); }
+  /* Changes since an earlier run */
+  .changes:not([hidden]){ margin-top:var(--space-5); }
+  .changes h3{ margin-bottom:var(--space-2); }
+  .changes ul{ margin:0; padding:0; list-style:none; }
+  .changes li + li{ border-top:1px solid var(--color-border); }
+  .changes a, .changes .none{ display:block; padding:10px 0; min-height:var(--tap); color:var(--color-text); text-decoration:none; }
+  .changes b{ color:var(--color-text-strong); }
+  .changes a:hover b{ color:var(--color-accent); }
+
   .pct{
     padding:2px var(--space-2);
     border-radius:var(--radius-sm);
@@ -197,9 +207,21 @@
     gap:var(--space-3);
     margin-bottom:var(--space-4);
   }
-  /* Eight periods: two even rows on a phone, one row where there is room */
-  #rangeSwitch{ display:grid; grid-template-columns:repeat(4, 1fr); width:100%; }
-  #rangeSwitch button{ padding:0 var(--space-1); font-size:var(--text-sm); }
+  /* Eight periods: a menu on a phone, buttons where there is room for them */
+  #rangeSwitch{ display:none; }
+  .range-menu{ position:relative; }
+  .range-menu select{
+    appearance:none;
+    min-height:var(--tap);
+    padding:0 var(--space-6) 0 var(--space-3);
+    background:var(--color-surface);
+    color:var(--color-text);
+    border:none;
+    border-radius:var(--radius-sm);
+    font:inherit;
+    cursor:pointer;
+  }
+  .range-menu .icon{ position:absolute; right:var(--space-2); top:50%; margin-top:-8px; pointer-events:none; }
 
   .grid{ display:grid; gap:var(--space-4); }
   .card{
@@ -301,12 +323,11 @@
   .earnings .lbl{ display:block; margin-bottom:var(--space-1); color:var(--color-text-muted); }
 
   .card h4{ margin:var(--space-4) 0 var(--space-1); font-size:var(--text-base); color:var(--color-text-strong); }
-  .note.collapsed{
-    display:-webkit-box;
-    -webkit-line-clamp:3;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
-  }
+  /* On a phone the lower part of a card opens as a whole, with the full text */
+  .details{ display:none; }
+  .card.open .details{ display:block; }
+  .details .note-toggle{ display:none; }
+  .details-toggle{ margin-top:var(--space-2); }
   .action[aria-expanded="true"] .icon, details[open] > .action .icon{ transform:rotate(180deg); }
 
   .sources{ border-top:1px solid var(--color-border); margin-top:var(--space-2); padding-top:var(--space-2); }
@@ -371,6 +392,25 @@
   }
   footer .action{ font-size:var(--text-sm); }
 
+  /* ---------- Archive calendar ---------- */
+  .archive{ display:grid; gap:var(--space-5); }
+  .calendar{ max-width:24rem; }
+  .calendar-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--space-2); }
+  .calendar-head h3{ text-transform:capitalize; }
+  .calendar-grid{ display:grid; grid-template-columns:repeat(7, 1fr); gap:var(--space-1); text-align:center; }
+  .calendar-grid .weekday{ font-size:var(--text-sm); color:var(--color-text-muted); }
+  .calendar-grid .empty{ display:grid; place-items:center; min-height:var(--tap); color:var(--color-text-muted); }
+  .calendar-grid button, .calendar-head button{
+    min-height:var(--tap); min-width:0; padding:0;
+    background:var(--color-surface); color:var(--color-text);
+    border:none; border-radius:var(--radius-sm); cursor:pointer;
+  }
+  .calendar-head button{ width:var(--tap); display:grid; place-items:center; }
+  .calendar-grid button:hover, .calendar-head button:hover:not(:disabled){ background:var(--color-surface-hover); }
+  .calendar-grid button[aria-pressed="true"]{ background:var(--color-inverse); color:var(--color-on-inverse); font-weight:700; }
+  .calendar-head button:disabled{ background:none; color:var(--color-surface-hover); cursor:default; }
+  .day-runs p{ margin-bottom:var(--space-3); }
+
   /* ---------- Larger screens ---------- */
   @media (min-width:360px){
     .summary-grid{ grid-template-columns:1fr 1fr; }
@@ -383,9 +423,20 @@
     .masthead{ flex-direction:row; justify-content:space-between; align-items:flex-end; padding:var(--space-7) 0 var(--space-5); }
     .masthead .meta{ text-align:right; white-space:nowrap; }
     .summary-col{ padding:var(--space-4); }
-    #rangeSwitch{ display:flex; width:auto; }
-    #rangeSwitch button{ padding:0 var(--space-3); }
+    .range-menu{ display:none; }
+    #rangeSwitch{ display:flex; }
+    #rangeSwitch button{ padding:0 var(--space-3); font-size:var(--text-sm); }
     .grid{ grid-template-columns:1fr 1fr; }
+    .details{ display:block; }
+    .details-toggle, .details-close{ display:none; }
+    .details .note-toggle{ display:inline-flex; }
+    .note.collapsed{
+      display:-webkit-box;
+      -webkit-line-clamp:3;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .archive{ grid-template-columns:24rem 1fr; gap:var(--space-7); }
     .card-top{ min-height:64px; } /* a two-line company name must not shift the chart */
     .tip-card{ grid-template-columns:96px 1fr; }
     .macro-item{ grid-template-columns:72px 1fr; }
@@ -426,11 +477,16 @@
       </div>
       <div class="meta">
         <div class="updated"><span class="dot" id="statusDot"></span><span id="updatedAt">načítám data…</span></div>
-        <div>data: Finnhub · analýza: Claude · 1× denně</div>
+        <div>data: Finnhub · grafy: TradingView · analýza: Claude · 1× denně</div>
       </div>
     </header>
 
     <p class="offline-note" id="offlineNote" role="status" hidden>Bez připojení. Vidíš poslední uložený přehled, starší běhy z archivu teď nejdou otevřít.</p>
+
+    <p class="offline-note" id="archiveNote" hidden>
+      <span id="archiveNoteText"></span>
+      <button type="button" class="action" id="backToLatest">Zpět na nejnovější</button>
+    </p>
 
     <main id="main">
 
@@ -438,6 +494,7 @@
       <section class="summary">
         <h2>Souhrn dne</h2>
         <div class="summary-grid" id="summaryGrid"></div>
+        <div class="changes" id="changes" hidden></div>
       </section>
 
       <!-- Weekly recap -->
@@ -450,6 +507,10 @@
       <section>
         <div class="section-head">
           <h2>Sledované tickery</h2>
+          <div class="range-menu">
+            <select id="rangeMenu" aria-label="Období grafů"></select>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
           <div class="options" id="rangeSwitch" role="group" aria-label="Období grafů">
             <button type="button" data-range="day" aria-pressed="true">Den</button>
             <button type="button" data-range="week" aria-pressed="false">Týden</button>
@@ -489,13 +550,16 @@
       <!-- Archive -->
       <section>
         <h2>Archiv běhů</h2>
-        <div class="options" id="archiveList"></div>
+        <div class="archive">
+          <div class="calendar" id="calendar"></div>
+          <div class="day-runs" id="dayRuns"></div>
+        </div>
       </section>
 
     </main>
 
     <footer>
-      <div>Data: Finnhub · Analýzy: Claude · Aktualizace 1× denně</div>
+      <div>Data: Finnhub · Grafy: TradingView · Analýzy: Claude · Aktualizace 1× denně</div>
       <a class="action" href="https://github.com/lekesvojta-bot/market-summary-bot">GitHub repozitář
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </footer>
@@ -529,6 +593,8 @@ const EARNINGS_HOUR = {
 // Lucide icons
 const ICONS = {
   down: "m6 9 6 6 6-6",
+  left: "m15 18-6-6 6-6",
+  right: "m9 18 6-6-6-6",
   external: "M7 17 17 7M8 7h9v9",
 };
 
@@ -557,6 +623,13 @@ function fmtPragueDateTime(isoString) {
     timeZone: "Europe/Prague",
     day: "numeric", month: "numeric", year: "numeric",
     hour: "2-digit", minute: "2-digit",
+  });
+}
+
+function fmtNewsTime(unixSeconds) {
+  if (!unixSeconds) return "";
+  return new Date(unixSeconds * 1000).toLocaleString("cs-CZ", {
+    timeZone: "Europe/Prague", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit",
   });
 }
 
@@ -904,21 +977,29 @@ function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
   return root;
 }
 
+// The phone menu gets its options from the buttons, so both offer the same periods.
 function setupRangeSwitch() {
-  const buttons = document.querySelectorAll("#rangeSwitch button");
-  const mark = () => buttons.forEach((button) =>
-    button.setAttribute("aria-pressed", button.dataset.range === chartRange));
-  buttons.forEach((button) => button.addEventListener("click", () => {
-    chartRange = button.dataset.range;
+  const buttons = [...document.querySelectorAll("#rangeSwitch button")];
+  const menu = document.getElementById("rangeMenu");
+  menu.replaceChildren(...buttons.map((button) => new Option(button.textContent, button.dataset.range)));
+  const mark = () => {
+    menu.value = chartRange;
+    buttons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.range === chartRange));
+  };
+  const choose = (range) => {
+    chartRange = range;
     mark();
     charts.forEach((draw) => draw());
-  }));
+  };
+  buttons.forEach((button) => button.addEventListener("click", () => choose(button.dataset.range)));
+  menu.addEventListener("change", () => choose(menu.value));
   mark();
 }
 
 // How the news about the company reads according to Claude. It says nothing
 // about the price, so without Claude's verdict there is no label.
 const NEWS_TONE = { gain: "pozitivní", loss: "negativní", neutral: "neutrální" };
+const NEWS_TONE_ADVERB = { gain: "pozitivně", loss: "negativně", neutral: "neutrálně" };
 
 function newsToneChip(stock) {
   const tone = NEWS_TONE[stock.outlook];
@@ -975,12 +1056,16 @@ function renderCard(stock, idx, runTime, isLatest) {
     </div>`;
   }
 
-  // Sources are collapsed to keep the card short.
-  const newsItems = (stock.news || []).slice(0, 3);
+  // Sources are collapsed to keep the card short. Claude marks the news it used,
+  // runs without that show the newest three.
+  const news = stock.news || [];
+  const newsItems = Array.isArray(stock.sources)
+    ? stock.sources.map((position) => news[position]).filter(Boolean)
+    : news.slice(0, 3);
   const newsLinks = newsItems.length ? `<details class="sources">
     <summary class="action">Zdroje (${newsItems.length}) ${icon("down")}</summary>
     ${newsItems.map((item) =>
-      `<a class="news" href="${esc(item.url)}" target="_blank" rel="noopener"><span>${esc(item.source)}</span>${esc(item.headline)}</a>`
+      `<a class="news" href="${esc(item.url)}" target="_blank" rel="noopener"><span>${esc([item.source, fmtNewsTime(item.datetime)].filter(Boolean).join(" · "))}</span>${esc(item.headline)}</a>`
     ).join("")}
   </details>` : "";
 
@@ -997,15 +1082,16 @@ function renderCard(stock, idx, runTime, isLatest) {
       </div>
     </div>
     ${athHtml(stock)}
-    <div class="chips">
-      ${newsToneChip(stock)}
-      ${stock.week_change_pct != null ? `<span class="chip">7 dní: ${esc(fmtPct(stock.week_change_pct))}</span>` : ""}
-    </div>
+    <div class="chips">${newsToneChip(stock)}</div>
+    <button type="button" class="action details-toggle" aria-expanded="false" aria-controls="details-${idx}"><span>Podrobnosti</span>${icon("down")}</button>
+    <div class="details" id="details-${idx}">
     ${earningsHtml}
     <h4>Co se děje</h4>
     <p class="note collapsed" id="note-${idx}">${esc(stock.analysis || "Analýza není k dispozici.")}</p>
-    <button type="button" class="action" id="toggle-${idx}" aria-expanded="false" aria-controls="note-${idx}"><span>Zobrazit více</span>${icon("down")}</button>
+    <button type="button" class="action note-toggle" id="toggle-${idx}" aria-expanded="false" aria-controls="note-${idx}"><span>Zobrazit více</span>${icon("down")}</button>
     ${newsLinks}
+    <button type="button" class="action details-close"><span>Skrýt podrobnosti</span></button>
+    </div>
   `;
 
   const changeEl = card.querySelector(".change");
@@ -1019,6 +1105,20 @@ function renderCard(stock, idx, runTime, isLatest) {
   const chart = buildChart(stock.symbol, runTime, quote, stock.period_returns, isLatest, showChange);
   if (chart) card.querySelector(".card-top").after(chart);
 
+  const detailsToggle = card.querySelector(".details-toggle");
+  const toggleDetails = () => {
+    const open = card.classList.toggle("open");
+    detailsToggle.setAttribute("aria-expanded", open);
+    detailsToggle.firstElementChild.textContent = open ? "Skrýt podrobnosti" : "Podrobnosti";
+  };
+  detailsToggle.addEventListener("click", toggleDetails);
+  // The open part is long on a phone, so it can be closed from its end too.
+  card.querySelector(".details-close").addEventListener("click", () => {
+    toggleDetails();
+    detailsToggle.focus({ preventScroll: true });
+    card.scrollIntoView();
+  });
+
   const note = card.querySelector(`#note-${idx}`);
   const toggle = card.querySelector(`#toggle-${idx}`);
   toggle.addEventListener("click", () => {
@@ -1028,7 +1128,8 @@ function renderCard(stock, idx, runTime, isLatest) {
   });
   // A short text fits into 3 lines, the button would have nothing to do.
   requestAnimationFrame(() => {
-    if (note.scrollHeight <= note.clientHeight + 2) toggle.style.display = "none";
+    if (note.clientHeight && getComputedStyle(note).overflow === "hidden" &&
+        note.scrollHeight <= note.clientHeight + 2) toggle.style.display = "none";
   });
   return card;
 }
@@ -1079,6 +1180,69 @@ function renderSummary(run, runTime) {
     column("Nejvíc klesalo", down.map((m) => row(m.symbol, `<span class="pct down">${esc(fmtPct(m.pct))}</span>`)), "nic") +
     column("Nejbližší výsledky", earnings.map((e) =>
       row(e.symbol, `<span>${esc(fmtCzDate(e.date))} · ${esc(daysText(e.days))}</span>`)), "žádné známé datum", "wide");
+}
+
+// ---------- Changes since an earlier run ----------
+// Runs closer than this belong to the same day, e.g. one started by hand.
+const COMPARE_MIN_MS = 12 * 3600000;
+const EARNINGS_SOON_DAYS = 7;
+
+let archiveNames = []; // newest first
+let shownRun = null;
+
+// "2026-07-13-1717.json" -> time of the run in ms
+function runTimeOf(fileName) {
+  const [, y, mo, d, h, mi] = fileName.match(/^(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})/).map(Number);
+  return Date.UTC(y, mo - 1, d, h, mi);
+}
+
+function listChanges(run, previous) {
+  const runTime = Date.parse(run.timestamp);
+  const items = [];
+  for (const stock of run.stocks) {
+    const before = previous.stocks.find((other) => other.symbol === stock.symbol);
+    const add = (text) => items.push({ symbol: stock.symbol, text });
+    if (!before) continue;
+    if (stock.ath && stock.quote && stock.ath.date >= previous.timestamp.slice(0, 10) &&
+        (!before.ath || stock.ath.price > before.ath.price)) {
+      add(`nové historické maximum ${fmtMoney(stock.ath.price)}`);
+    }
+    const last = stock.last_earnings, lastBefore = before.last_earnings;
+    if (last && lastBefore && last.date !== lastBefore.date) {
+      add(`zveřejněné výsledky, zisk na akcii ${last.beat ? "nad odhadem" : "pod odhadem"}`);
+    }
+    // Damaged analyses (empty or filler) come with a random tone.
+    const reliable = [stock, before].every((s) => (s.analysis || "").length > 40 && NEWS_TONE[s.outlook]);
+    if (reliable && stock.outlook !== before.outlook) {
+      add(`zprávy vyznívají ${NEWS_TONE_ADVERB[stock.outlook]}, předtím ${NEWS_TONE_ADVERB[before.outlook]}`);
+    }
+    if (stock.next_earnings) {
+      const days = daysUntil(stock.next_earnings.date, runTime);
+      if (days >= 0 && days <= EARNINGS_SOON_DAYS) add(`výsledky ${daysText(days)}`);
+    }
+  }
+  return items;
+}
+
+async function renderChanges(run) {
+  const box = document.getElementById("changes");
+  box.hidden = true;
+  const runTime = Date.parse(run.timestamp);
+  const name = archiveNames.find((other) => runTimeOf(other) <= runTime - COMPARE_MIN_MS);
+  if (!name) return;
+  let previous;
+  try {
+    previous = await loadJson("data/archive/" + name);
+  } catch (error) {
+    return; // offline, the rest of the page works without it
+  }
+  if (shownRun !== run) return; // another run was opened meanwhile
+  const items = listChanges(run, previous);
+  box.innerHTML = `<h3>Co se změnilo od ${esc(fmtPragueDateTime(previous.timestamp))}</h3>
+    ${items.length ? `<ul>${items.map((item) =>
+      `<li><a href="#card-${esc(item.symbol)}"><b>${esc(item.symbol)}</b> ${esc(item.text)}</a></li>`).join("")}</ul>`
+      : `<p class="none">Žádná důležitá změna.</p>`}`;
+  box.hidden = false;
 }
 
 function renderMacro(run) {
@@ -1154,6 +1318,7 @@ function renderTips(run) {
 }
 
 function renderRun(run) {
+  shownRun = run;
   document.getElementById("updatedAt").textContent =
     "aktualizováno " + fmtPragueDateTime(run.timestamp);
   document.getElementById("subline").textContent =
@@ -1179,6 +1344,10 @@ function renderRun(run) {
   const runTime = Date.parse(run.timestamp);
   const isLatest = run.timestamp >= loadedTimestamp;
   renderSummary(run, runTime);
+  renderChanges(run);
+  document.getElementById("archiveNote").hidden = isLatest;
+  document.getElementById("archiveNoteText").textContent =
+    "Prohlížíš starší přehled z " + fmtPragueDateTime(run.timestamp) + ".";
   run.stocks.forEach((stock, idx) => grid.appendChild(renderCard(stock, idx, runTime, isLatest)));
 
   renderMacro(run);
@@ -1194,17 +1363,6 @@ function renderRun(run) {
   }
 }
 
-function archiveLabel(fileName) {
-  // "2026-07-13-1717.json" -> Prague time + part of the day
-  const match = fileName.match(/^(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})/);
-  if (!match) return fileName;
-  const utc = new Date(Date.UTC(+match[1], +match[2] - 1, +match[3], +match[4], +match[5]));
-  const pragueHour = Number(utc.toLocaleString("en-GB", { timeZone: "Europe/Prague", hour: "2-digit", hour12: false }));
-  const part = pragueHour < 11 ? "ráno" : pragueHour < 17 ? "odpoledne" : "večer";
-  const day = utc.toLocaleDateString("cs-CZ", { timeZone: "Europe/Prague", day: "numeric", month: "numeric" });
-  return `${day} ${part}`;
-}
-
 async function loadJson(path) {
   const response = await fetch(path, { cache: "no-store" });
   if (!response.ok) throw new Error(`Nelze načíst ${path} (HTTP ${response.status})`);
@@ -1213,54 +1371,103 @@ async function loadJson(path) {
   return response.json();
 }
 
-function buildArchive(archiveIndex) {
-  const list = document.getElementById("archiveList");
-  list.replaceChildren();
-  const VISIBLE = 4;
-  let expanded = false;
+function pragueDay(ms) {
+  return new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Europe/Prague" }); // YYYY-MM-DD
+}
 
-  function selectChip(chip) {
-    for (const button of list.querySelectorAll("[aria-pressed]")) button.setAttribute("aria-pressed", "false");
-    chip.setAttribute("aria-pressed", "true");
+function fmtClock(ms) {
+  return new Date(ms).toLocaleTimeString("cs-CZ", { timeZone: "Europe/Prague", hour: "2-digit", minute: "2-digit" });
+}
+
+function runsText(count) {
+  return `${count} ${count === 1 ? "přehled" : count < 5 ? "přehledy" : "přehledů"}`;
+}
+
+function buildArchive() {
+  const calendar = document.getElementById("calendar");
+  const dayRuns = document.getElementById("dayRuns");
+  const byDay = new Map(); // "YYYY-MM-DD" -> names, newest first
+  for (const name of archiveNames) {
+    const day = pragueDay(runTimeOf(name));
+    byDay.set(day, [...(byDay.get(day) || []), name]);
+  }
+  if (!byDay.size) return;
+  const days = [...byDay.keys()].sort();
+  const firstMonth = days[0].slice(0, 7), lastMonth = days[days.length - 1].slice(0, 7);
+  let selected = archiveNames[0];
+  let month = lastMonth;
+
+  function shiftMonth(step) {
+    const [y, m] = month.split("-").map(Number);
+    month = new Date(Date.UTC(y, m - 1 + step, 1)).toISOString().slice(0, 7);
+    drawCalendar();
+    // The buttons were replaced, keep keyboard focus on the one just used.
+    const button = calendar.querySelector(`[data-step="${step}"]`);
+    if (!button.disabled) button.focus();
   }
 
-  function addChip(label, title, loader) {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.setAttribute("aria-pressed", "false");
-    chip.textContent = label;
-    if (title) chip.title = title;
-    chip.addEventListener("click", async () => {
-      try {
-        renderRun(await loader());
-        selectChip(chip);
-      } catch (error) {
-        alert("Tento běh se nepodařilo načíst: " + error.message);
-      }
-    });
-    list.appendChild(chip);
-    return chip;
-  }
-
-  function rebuild() {
-    list.replaceChildren();
-    const latestChip = addChip("Nejnovější", null, () => loadJson("data/latest.json"));
-    latestChip.setAttribute("aria-pressed", "true");
-    const shown = expanded ? archiveIndex : archiveIndex.slice(0, VISIBLE);
-    for (const name of shown) {
-      addChip(archiveLabel(name), name, () => loadJson("data/archive/" + name));
+  function drawCalendar() {
+    const [y, m] = month.split("-").map(Number);
+    const first = new Date(Date.UTC(y, m - 1, 1));
+    const length = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const offset = (first.getUTCDay() + 6) % 7; // weeks start on Monday
+    const title = first.toLocaleDateString("cs-CZ", { timeZone: "UTC", month: "long", year: "numeric" });
+    const selectedDay = pragueDay(runTimeOf(selected));
+    const cells = Array(offset).fill("<span></span>");
+    for (let d = 1; d <= length; d++) {
+      const day = `${month}-${String(d).padStart(2, "0")}`;
+      const runs = byDay.get(day);
+      cells.push(runs
+        ? `<button type="button" data-day="${day}" aria-pressed="${day === selectedDay}" aria-label="${esc(fmtCzDate(day))}, ${runsText(runs.length)}">${d}</button>`
+        : `<span class="empty">${d}</span>`);
     }
-    if (archiveIndex.length > VISIBLE) {
-      const more = document.createElement("button");
-      more.type = "button";
-      more.className = "action";
-      more.setAttribute("aria-expanded", expanded);
-      more.textContent = expanded ? "Skrýt starší" : "Zobrazit vše";
-      more.addEventListener("click", () => { expanded = !expanded; rebuild(); });
-      list.appendChild(more);
+    calendar.innerHTML = `
+      <div class="calendar-head">
+        <button type="button" data-step="-1" aria-label="Předchozí měsíc" ${month <= firstMonth ? "disabled" : ""}>${icon("left")}</button>
+        <h3 aria-live="polite">${esc(title)}</h3>
+        <button type="button" data-step="1" aria-label="Další měsíc" ${month >= lastMonth ? "disabled" : ""}>${icon("right")}</button>
+      </div>
+      <div class="calendar-grid">
+        ${["Po", "Út", "St", "Čt", "Pá", "So", "Ne"].map((day) => `<span class="weekday">${day}</span>`).join("")}
+        ${cells.join("")}
+      </div>`;
+  }
+
+  function drawDayRuns() {
+    const day = pragueDay(runTimeOf(selected));
+    const runs = byDay.get(day);
+    dayRuns.innerHTML = `<p>Zobrazený přehled: <b>${esc(fmtCzDate(day))}</b>${runs.length > 1 ? `, ten den jich vyšlo víc:` : ` v ${esc(fmtClock(runTimeOf(selected)))}`}</p>
+      ${runs.length > 1 ? `<div class="options">${[...runs].reverse().map((name) =>
+        `<button type="button" data-run="${esc(name)}" aria-pressed="${name === selected}">${esc(fmtClock(runTimeOf(name)))}</button>`).join("")}</div>` : ""}`;
+  }
+
+  async function open(name) {
+    try {
+      const run = await loadJson(name === archiveNames[0] ? "data/latest.json" : "data/archive/" + name);
+      selected = name;
+      month = pragueDay(runTimeOf(name)).slice(0, 7);
+      renderRun(run);
+      drawCalendar();
+      drawDayRuns();
+      window.scrollTo({ top: 0 }); // the calendar is at the end, the overview at the top
+    } catch (error) {
+      alert("Tento přehled se nepodařilo načíst: " + error.message);
     }
   }
-  rebuild();
+
+  calendar.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.dataset.step) shiftMonth(Number(button.dataset.step));
+    else open(byDay.get(button.dataset.day)[0]);
+  });
+  dayRuns.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-run]");
+    if (button) open(button.dataset.run);
+  });
+  document.getElementById("backToLatest").addEventListener("click", () => open(archiveNames[0]));
+  drawCalendar();
+  drawDayRuns();
 }
 
 let loadedTimestamp = null;
@@ -1285,10 +1492,11 @@ async function init() {
       loadJson("data/archive/index.json").catch(() => []),
     ]);
     history = hist;
+    archiveNames = [...archiveIndex].sort().reverse();
     loadedTimestamp = latest.timestamp;
     setupRangeSwitch();
     renderRun(latest);
-    buildArchive(archiveIndex);
+    buildArchive();
   } catch (error) {
     document.getElementById("updatedAt").textContent =
       "data se nepodařilo načíst — " + error.message;

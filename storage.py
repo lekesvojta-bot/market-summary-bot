@@ -101,6 +101,21 @@ def get_all_time_high(symbol, year_high, quote, baseline=None):
     return max(candidates, key=lambda record: record["price"], default=None)
 
 
+MAX_SOURCES = 5
+
+
+def _source_positions(numbers, news):
+    """Převede čísla novinek od Claude (od 1) na pozice v seznamu `news` (od 0).
+
+    Vynechá opakovaná a neexistující čísla. None znamená, že je Claude nedodal,
+    web pak ukáže nejnovější novinky.
+    """
+    if numbers is None:
+        return None
+    valid = [number - 1 for number in dict.fromkeys(numbers) if 1 <= number <= len(news)]
+    return valid[:MAX_SOURCES]
+
+
 def _stock_entry(stock, ai_output):
     # Claude vrací pro akcii objekt {"analysis", "outlook"}; starší verze
     # promptu vracela jen string - obojí umíme zpracovat.
@@ -108,9 +123,11 @@ def _stock_entry(stock, ai_output):
     if isinstance(ai_stock, dict):
         analysis = ai_stock.get("analysis", "")
         outlook = ai_stock.get("outlook")
+        sources = _source_positions(ai_stock.get("sources"), stock["news"])
     else:
         analysis = ai_stock
         outlook = None
+        sources = None
     return {
         "symbol": stock["symbol"],
         "name": stock.get("name"),
@@ -125,6 +142,7 @@ def _stock_entry(stock, ai_output):
         "ath": stock.get("ath"),
         "analysis": analysis,
         "outlook": outlook,
+        "sources": sources,
     }
 
 

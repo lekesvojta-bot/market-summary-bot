@@ -27,11 +27,12 @@ def _fmt_news_time(unix_timestamp, time_format="%H:%M"):
 def _format_news(news_items, with_meta=False):
     """with_meta=True přidá čas a URL - potřebné pro makro feed, kde má
     Claude čas i odkaz zkopírovat do výstupu. Bez něj (novinky k akciím) se
-    přidá datum a čas, aby Claude poznal starší zprávy od čerstvých."""
+    přidá číslo, kterým Claude označí použité zdroje, a datum s časem, aby
+    poznal starší zprávy od čerstvých."""
     if not news_items:
         return "  (žádné novinky za sledované období)"
     lines = []
-    for item in news_items:
+    for number, item in enumerate(news_items, start=1):
         if with_meta:
             time_part = _fmt_news_time(item.get("datetime"))
             lines.append(
@@ -41,7 +42,7 @@ def _format_news(news_items, with_meta=False):
         else:
             published = _fmt_news_time(item.get("datetime"), "%d.%m.%Y %H:%M")
             prefix = f"({published}) " if published else ""
-            lines.append(f"  - {prefix}{item['headline']} — {item['summary'][:200]}")
+            lines.append(f"  [{number}] {prefix}{item['headline']} — {item['summary'][:200]}")
     return "\n".join(lines)
 
 
@@ -100,7 +101,7 @@ def build_prompt(stocks, macro_news, weekly_recap):
     return f"""Jsi finanční analytik píšící pro laika, který chce rozumět dění na trhu. Na základě dat níže vytvoř výstup PŘESNĚ ve formátu JSON popsaném na konci.
 
 AKTUÁLNÍ ČAS: {current_time} (všechny časy jsou pražské)
-U novinek k akciím je v kulaté závorce datum a čas vydání. Starší zprávy nepodávej jako čerstvé, a pokud si zprávy odporují, dej přednost novější.
+U novinek k akciím je v hranaté závorce číslo novinky a v kulaté datum a čas vydání. Čísla novinek piš jen do "sources", nikdy do textů. Starší zprávy nepodávej jako čerstvé, a pokud si zprávy odporují, dej přednost novější.
 
 DATA PRO JEDNOTLIVÉ AKCIE:
 {stocks_block}
@@ -120,9 +121,10 @@ POŽADOVANÝ VÝSTUP - vrať POUZE validní JSON objekt (žádný text před ní
    - Celkově 400-600 slov. Telegram HTML parse mode: pouze tagy <b></b> a <i></i>, žádný Markdown, žádné #.
 
 2. "stocks" (objekt): pro každý ze symbolů {tickers} klíč s objektem:
-   {{"analysis": "...", "outlook": "gain|loss|neutral"}}
+   {{"analysis": "...", "outlook": "gain|loss|neutral", "sources": [čísla novinek]}}
    - "analysis": podrobná analýza pro web, 8-12 vět prostého textu bez HTML. Piš ve stylu: co konkrétně se stalo, proč na tom trhu záleží, jak to zapadá do širšího příběhu firmy, jaká jsou rizika a na co si dát pozor v příštích dnech/týdnech. Zohledni i poslední výsledky (beat/miss) a blížící se earnings, pokud jsou v datech.
    - "outlook": jak pro firmu vyznívají aktuální zprávy - "gain" (pozitivně), "loss" (negativně), nebo "neutral" (nepřevažuje nic nebo si odporují). Hodnoť obsah zpráv, ne dnešní pohyb ceny. Není to předpověď ceny a ani v textech ji tak nepodávej.
+   - "sources": čísla 2-5 novinek u této akcie, ze kterých analýza nejvíc vychází, od nejdůležitější. Vynech novinky, které se firmy netýkají. Když žádná nesedí, dej prázdné pole.
 
 3. "macro" (pole 2-4 objektů): nejdůležitější makro témata dne jako zpravodajský feed, každé:
    {{"time": "HH:MM", "title": "novinový titulek česky", "body": "3-5 vět česky", "url": "...", "source": "..."}}
@@ -154,8 +156,9 @@ def _output_schema(symbols):
         "properties": {
             "analysis": {"type": "string"},
             "outlook": {"type": "string", "enum": ["gain", "loss", "neutral"]},
+            "sources": {"type": "array", "items": {"type": "integer"}},
         },
-        "required": ["analysis", "outlook"],
+        "required": ["analysis", "outlook", "sources"],
         "additionalProperties": False,
     }
     return {
@@ -278,6 +281,7 @@ def _drop_damaged(output, problems, stocks):
             # Bez "outlook" web štítek o vyznění zpráv nezobrazí.
             stock["analysis"] = ""
             stock["outlook"] = None
+            stock["sources"] = None
     output["macro"] = [item for item in output["macro"] if not _is_damaged(item["body"])]
     output["tips"] = [tip for tip in output["tips"] if not _is_damaged(tip["reason"])]
     if "glossary" in problems:
