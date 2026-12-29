@@ -35,42 +35,6 @@
   .mono{font-family:'IBM Plex Mono', monospace;}
   a{color:inherit;}
 
-  /* ---------- Ticker tape (signature element) ---------- */
-  .tape{
-    background:#0a0f16;
-    border-bottom:1px solid var(--line);
-    overflow:hidden;
-    white-space:nowrap;
-    padding:9px 0;
-  }
-  .tape-track{
-    display:inline-flex;
-    animation:scroll 38s linear infinite;
-  }
-  .tape:hover .tape-track{animation-play-state:paused;}
-  @keyframes scroll{
-    from{transform:translateX(0);}
-    to{transform:translateX(-50%);}
-  }
-  .tape-item{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12.5px;
-    letter-spacing:0.02em;
-    padding:0 22px;
-    display:inline-flex;
-    align-items:baseline;
-    gap:8px;
-    color:var(--text-dim);
-    border-right:1px solid var(--line);
-  }
-  .tape-item b{color:var(--text); font-weight:600;}
-  .tape-item .up{color:var(--gain);}
-  .tape-item .down{color:var(--loss);}
-
-  @media (prefers-reduced-motion: reduce){
-    .tape-track{animation:none;}
-  }
-
   /* ---------- Masthead ---------- */
   .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
   header.masthead{
@@ -538,11 +502,6 @@
 </style>
 </head>
 <body>
-
-  <!-- Ticker tape -->
-  <div class="tape">
-    <div class="tape-track" id="tapeTrack"></div>
-  </div>
 
   <div class="wrap">
 
@@ -1084,13 +1043,6 @@ function renderRun(run) {
     "aktualizováno " + fmtPragueDateTime(run.timestamp);
   document.getElementById("subline").textContent =
     "Denní čtení pro watchlist " + run.stocks.map((s) => s.symbol).join(" · ");
-
-  // Ticker tape (zdvojený kvůli plynulé smyčce).
-  const tapeSet = run.stocks.filter((s) => s.quote).map((s) => {
-    const dir = s.quote.change_pct < 0 ? "down" : "up";
-    return `<span class="tape-item"><b>${esc(s.symbol)}</b> ${esc(fmtMoney(s.quote.price))} <span class="${dir}">${esc(fmtPct(s.quote.change_pct))}</span></span>`;
-  }).join("");
-  document.getElementById("tapeTrack").innerHTML = tapeSet + tapeSet;
 
   const recapSection = document.getElementById("recapSection");
   if (run.weekly_recap) {
