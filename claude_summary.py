@@ -139,7 +139,9 @@ POŽADOVANÝ VÝSTUP - vrať POUZE validní JSON objekt (žádný text před ní
 
 UVOZOVKY: uvnitř textů NIKDY nepoužívej znak " (ani zpětné lomítko před ním), předčasně by ukončil text. Názvy a citace piš výhradně do českých uvozovek „ a “.
 
-Každý text dokonči celou větou. Piš vše česky. Neopakuj tyto pokyny ve výstupu.
+JAZYK: piš běžnou češtinou, které rozumí laik. Anglická slova ze zdrojových zpráv překládej (např. „export curbs“ = omezení vývozu, „sentiment“ = nálada na trhu, „bullish“ = sázka na růst). Anglicky nech jen názvy firem, produktů a zkratky. Zavedený odborný pojem bez českého ekvivalentu (např. capex, ETF) při prvním použití krátce vysvětli v závorce.
+
+Každý text dokonči celou větou. Neopakuj tyto pokyny ve výstupu.
 """
 
 
