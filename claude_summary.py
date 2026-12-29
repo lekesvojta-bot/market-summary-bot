@@ -11,16 +11,17 @@ client = Anthropic(api_key=ANTHROPIC_API_KEY)
 PRAGUE = ZoneInfo("Europe/Prague")
 
 
-def _fmt_news_time(unix_timestamp):
+def _fmt_news_time(unix_timestamp, time_format="%H:%M"):
     if not unix_timestamp:
         return ""
     prague = datetime.fromtimestamp(unix_timestamp, tz=timezone.utc).astimezone(PRAGUE)
-    return prague.strftime("%H:%M")
+    return prague.strftime(time_format)
 
 
 def _format_news(news_items, with_meta=False):
     """with_meta=True přidá čas a URL - potřebné pro makro feed, kde má
-    Claude čas i odkaz zkopírovat do výstupu."""
+    Claude čas i odkaz zkopírovat do výstupu. Bez něj (novinky k akciím) se
+    přidá datum a čas, aby Claude poznal starší zprávy od čerstvých."""
     if not news_items:
         return "  (žádné novinky za sledované období)"
     lines = []
@@ -32,7 +33,9 @@ def _format_news(news_items, with_meta=False):
                 f" (zdroj: {item['source']}, url: {item['url']})"
             )
         else:
-            lines.append(f"  - {item['headline']} — {item['summary'][:200]}")
+            published = _fmt_news_time(item.get("datetime"), "%d.%m.%Y %H:%M")
+            prefix = f"({published}) " if published else ""
+            lines.append(f"  - {prefix}{item['headline']} — {item['summary'][:200]}")
     return "\n".join(lines)
 
 
@@ -74,6 +77,7 @@ def build_prompt(stocks, macro_news, weekly_recap):
     stocks_block = "\n\n".join(_build_stock_section(stock) for stock in stocks)
     macro_block = _format_news(macro_news, with_meta=True)
     tickers = ", ".join(stock["symbol"] for stock in stocks)
+    current_time = datetime.now(PRAGUE).strftime("%d.%m.%Y %H:%M")
 
     if weekly_recap:
         recap_instruction = (
@@ -85,6 +89,9 @@ def build_prompt(stocks, macro_news, weekly_recap):
         recap_instruction = 'Do klíče "weekly_recap" dej null.'
 
     return f"""Jsi finanční analytik píšící pro laika, který chce rozumět dění na trhu. Na základě dat níže vytvoř výstup PŘESNĚ ve formátu JSON popsaném na konci.
+
+AKTUÁLNÍ ČAS: {current_time} (všechny časy jsou pražské)
+U novinek k akciím je v kulaté závorce datum a čas vydání. Starší zprávy nepodávej jako čerstvé, a pokud si zprávy odporují, dej přednost novější.
 
 DATA PRO JEDNOTLIVÉ AKCIE:
 {stocks_block}
