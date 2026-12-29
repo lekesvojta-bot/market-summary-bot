@@ -156,32 +156,36 @@
   }
 
   /* ---------- Day summary ---------- */
-  /* One line per stock: change on the day and the next earnings */
+  /* One line per stock: price, change on the day and the next earnings */
   .summary-grid{
     padding:var(--space-2) var(--space-3);
     background:var(--color-card);
     border:1px solid var(--color-border);
     border-radius:var(--radius-md);
   }
+  /* Columns are as wide as their content and the rest is split evenly between
+     them. Rows share the columns, so everything lines up. */
+  .summary-grid{ display:grid; grid-template-columns:repeat(4, auto); justify-content:space-between; }
+  .summary-part{ display:contents; } /* both halves form one table on a phone */
   .summary-row, .summary-head{
     display:grid;
-    grid-template-columns:3.75rem 4.25rem 1fr;
+    grid-column:1 / -1;
+    grid-template-columns:subgrid;
     align-items:center;
-    gap:var(--space-2);
     white-space:nowrap;
   }
   .summary-row{ min-height:34px; border-top:1px solid var(--color-border); color:var(--color-text); font-size:var(--text-sm); text-decoration:none; }
   .summary-head{ min-height:28px; color:var(--color-text-muted); font-size:var(--text-xs); }
-  .summary-row > :last-child, .summary-head > :last-child{ text-align:right; }
+  .summary-row > :not(:first-child), .summary-head > :not(:first-child){ justify-self:end; }
+  .summary-row .price{ color:var(--color-text-strong); }
+  .short{ display:inline; }
+  .long{ display:none; } /* details that fit only on a wide screen */
   .summary-row b{ color:var(--color-text-strong); font-size:var(--text-base); }
   .summary-row .none{ color:var(--color-text-muted); }
   a.summary-row:hover b{ color:var(--color-accent); }
   .summary-part + .summary-part .summary-head{ display:none; }
-  .summary-part + .summary-part{ border-top:1px solid var(--color-border); }
-  .summary-part + .summary-part .summary-row:nth-child(2){ border-top:none; }
 
   .pct{
-    justify-self:start;
     padding:1px 6px;
     border-radius:var(--radius-sm);
     color:var(--color-text-strong);
@@ -433,10 +437,9 @@
     section{ padding:var(--space-6) 0; }
     .masthead{ flex-direction:row; justify-content:space-between; align-items:flex-end; padding:var(--space-7) 0 var(--space-5); }
     .masthead .meta{ text-align:right; white-space:nowrap; }
-    .summary-grid{ display:grid; grid-template-columns:1fr 1fr; column-gap:var(--space-7); padding:var(--space-2) var(--space-4); }
-    .summary-part + .summary-part{ border-top:none; }
+    .summary-grid{ grid-template-columns:1fr 1fr; justify-content:normal; column-gap:var(--space-7); padding:var(--space-2) var(--space-4); }
+    .summary-part{ display:grid; grid-template-columns:repeat(4, auto); justify-content:space-between; align-content:start; }
     .summary-part + .summary-part .summary-head{ display:grid; }
-    .summary-part + .summary-part .summary-row:nth-child(2){ border-top:1px solid var(--color-border); }
     .range-all{ display:none; }
     #rangeSwitch{ display:flex; }
     #rangeSwitch button{ padding:0 var(--space-3); font-size:var(--text-sm); }
@@ -461,6 +464,8 @@
     section{ padding:var(--space-7) 0; }
     section.summary{ padding-top:var(--space-5); }
     section > h2, .section-head, .split h2{ margin-bottom:var(--space-5); }
+    .long{ display:inline; }
+    .short{ display:none; }
     .grid{ grid-template-columns:repeat(3, 1fr); gap:var(--space-5); }
     .split{ grid-template-columns:1.4fr 1fr; gap:var(--space-8); }
     .term{ padding:var(--space-5); }
@@ -1194,10 +1199,10 @@ function earningsCell(stock, runTime) {
   const days = date ? daysUntil(date, runTime) : -1;
   if (days < 0) {
     // A fund has no earnings at all, a company only no announced date.
-    return `<span class="none">${stock.last_earnings ? "termín neznámý" : "nemá výsledky"}</span>`;
+    return `<span class="none">${stock.last_earnings ? `<span class="long">termín </span>neznámý` : `nemá<span class="long"> výsledky</span>`}</span>`;
   }
-  const text = `${fmtDay(Date.parse(date))} · ${daysText(days)}`;
-  return `<span>${days <= EARNINGS_SOON_DAYS ? `<b>${esc(text)}</b>` : esc(text)}</span>`;
+  const text = `${esc(fmtDay(Date.parse(date)))}<span class="long"> · ${esc(daysText(days))}</span>`;
+  return `<span>${days <= EARNINGS_SOON_DAYS ? `<b>${text}</b>` : text}</span>`;
 }
 
 // The whole watchlist from the best change to the worst, no price last.
@@ -1208,11 +1213,12 @@ function renderSummary(run, runTime) {
     .map(({ stock, pct }) => {
       const direction = pct > 0 ? "up" : pct < 0 ? "down" : "flat";
       return `<a class="summary-row" href="#card-${esc(stock.symbol)}"><b>${esc(stock.symbol)}</b>
+        <span class="price">${stock.quote ? esc(fmtMoney(stock.quote.price)) : "—"}</span>
         <span class="pct ${direction}">${pct == null ? "—" : esc(fmtPct(pct))}</span>${earningsCell(stock, runTime)}</a>`;
     });
   const half = Math.ceil(rows.length / 2); // side by side on a wide screen
   const part = (items) => `<div class="summary-part">
-      <div class="summary-head"><span>Akcie</span><span>Den</span><span>Příští výsledky</span></div>${items.join("")}
+      <div class="summary-head"><span>Akcie</span><span>Cena</span><span>Den</span><span><span class="long">Příští v</span><span class="short">V</span>ýsledky</span></div>${items.join("")}
     </div>`;
   document.getElementById("summaryGrid").innerHTML = part(rows.slice(0, half)) + part(rows.slice(half));
 }
