@@ -1,0 +1,1445 @@
+{
+ "timestamp": "2026-12-29T22:53:22.569626+00:00",
+ "prices_note": "závěr burzy v úterý 29. 12.",
+ "stocks": [
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA Corp.",
+   "quote": {
+    "symbol": "NVDA",
+    "price": 140.11,
+    "change_pct": -1.2266478674656192,
+    "day_high": 143.1506,
+    "day_low": 139.33,
+    "day_open": 141.86,
+    "time": 1798578000
+   },
+   "news": [
+    {
+     "headline": "Trump: “Almost All Chips Are Made in China (Taiwan!).” Here’s the Downside Scenario for TSMC and Nvidia",
+     "summary": "Key TakeawaysPresident Trump again called Taiwan’s chips made in China in a Dec. 27 post, where he also said he’d let a new chip export bill become law without his signature.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=defa140093ed58ff9caa9b78b2e5dcc44c82160548d366961d7c77c4e1c856f2",
+     "datetime": 1798580920
+    },
+    {
+     "headline": "Apollo Sees US AI Computing Power More Than Quintupling by 2028",
+     "summary": "America's expanding data center network could sustain demand for advanced AI chips.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=aa1e7dba51a42264c0fd6ff5af6c9164e9a95d7b3e29bf311e496a79bbc020a3",
+     "datetime": 1798580447
+    },
+    {
+     "headline": "Nvidia Stock Is Trading at Just 15 Times Earnings. Why $5,000 Could Double by 2027",
+     "summary": "Nvidia's China Controversy Has Wall Street Watching as a $284 Stock Scenario Emerges",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d4795d8038f982df5ddb10385ac29a4b5298069c4831064b66dc5021f3488a2b",
+     "datetime": 1798575938
+    },
+    {
+     "headline": "Warren Buffett Wrote That the Stock Market Moves Money \"From the Active to the Patient.\" History Says He Was Right.",
+     "summary": "Interestingly, the most active investors picked stocks about as well as everyone else.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=f4645ba6a151de632dc7bd89d934c9e36b864210640e3832a26c13692fe65b4a",
+     "datetime": 1798570862
+    },
+    {
+     "headline": "$10,000 in Nvidia Stock vs. $10,000 in Broadcom: Which Could Be Worth More by 2030?",
+     "summary": "One AI chip giant is sinking this year while the other keeps climbing, yet a five-year price model sees a surprising gap between them. A CEO exit, export curbs, and a custom chip surge complicate where your $10,000 belongs.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=86f4ba98d5dddc438eaf6bab76ec555cdf19aa1dc0c439f7a86da772dd80c99a",
+     "datetime": 1798567424
+    },
+    {
+     "headline": "Prediction: Sandisk Stock Will Be Worth This Much by Year-end 2027.",
+     "summary": "Sandisk's exceptionally low valuation may not be as attractive as it appears.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=31109dfd505bca60ec66eb1f899cfd5c57763160e2fba048cfe98d38af004290",
+     "datetime": 1798563002
+    },
+    {
+     "headline": "Why Marvell's UALink Retreat Is Not Bad News",
+     "summary": "When a company says one of its products no longer has a market, most owners hear bad news. Marvell Technology said that about its dedicated UALink switches on its December 1 call. Yet management also said its leading customers had moved to Ethernet for the same job, and its talks with several large customers continue. We think Marvell changed its route and kept its market, and its Ethernet scale-up switch sales are where you will see whether that holds.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=72d1109706d40d3be6531f3c5df3e618344a41fd735da7565301e2537d74e6d2",
+     "datetime": 1798558503
+    },
+    {
+     "headline": "SCHD And CGDV: My Two-ETF Plan For 2027",
+     "summary": "The bull case for SCHD and CGDV: SCHD yields 3%, while CGDV's typical holding has 12% expected EPS growth; overlap is 8.08%.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=1dd674f991d8531fb101c94b733b1b389c4f4af64b29592642f551ca0d2bab5f",
+     "datetime": 1798552661
+    },
+    {
+     "headline": "Waiting On Nvidia Paid Off Only Half The Time",
+     "summary": "If you've been holding off on buying Nvidia until the new China chip decision hits the stock, the plan makes sense on its face: let the bad news land, then buy cheaper. Nvidia's own history doesn't back it up. Since 2003 the stock has had 75 days when it fell 5% or more while the broader market held, and a month later it was cheaper only about half the time. Waiting for the hit has been a coin flip, so the better question is whether you could own Nvidia through a fall that keeps going.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a64105304a2fc44603937e87965badba1bafb3df8c4b3e3808e030d2b6e19f5c",
+     "datetime": 1798549519
+    },
+    {
+     "headline": "Is Elon Musk’s Nvidia Denial Good News for NVDA Stock? The $10.48 Billion Catch",
+     "summary": "Elon Musk denies SpaceX gets Nvidia discounts. Here is the good news and the $10.48 billion catch for NVDA stock.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=9760455cb5cdfca18725a138eaa95fb4cce61013bb5449ccb15ff781b2f03830",
+     "datetime": 1798545851
+    },
+    {
+     "headline": "Opinion: “The Easy Money in AI Has Been Made,” per Steve Eisman. Nvidia Holders Need a Second Act",
+     "summary": "Key TakeawaysNvidia (NVDA) faces slowing expected earnings growth as investor Steve Eisman warns that the first phase of the AI investment boom is over. One Big Tech customer expects quarterly capital expenditures to exceed $50 billion, while another reported negative third-quarter free cash flow.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=155f50d904af1d14d11f6a7330d07455c4f8f38b2e05609bbbf562ec555ddfce",
+     "datetime": 1798541473
+    },
+    {
+     "headline": "Company News for Dec 29, 2026",
+     "summary": "Companies In The Article Are:BIDU,USAR,SMCI,NVDA,IONQ",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=e27db8b83badce5e315f36d68469f0e94cbed3d02c0c47bc761edf16f598b662",
+     "datetime": 1798537080
+    },
+    {
+     "headline": "Elon Musk Just Gave Nvidia and SpaceX Investors Great News for 2027",
+     "summary": "According to reports, SpaceX is set to spend $250 billion on Nvidia chips in 2027.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=f716d3360bb6ab91e72bb092a5b1caaad6c0ed02a93474e57b6fb57e66ed02ca",
+     "datetime": 1798532402
+    },
+    {
+     "headline": "Moat Index Adds Chip Stocks After Sell-Off",
+     "summary": "After the fourth-quarter chip sell-off, the Moat Index's December review swapped health care and restaurants for semiconductors and industrial cyclicals.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=d757ef4a30720ed2a76aec72e193835ceed325ab048f0a0f2a87f0dd2b9eb6c4",
+     "datetime": 1798527780
+    },
+    {
+     "headline": "Markets shrug off U.S. strike on Cuba",
+     "summary": "The U.S. strike on Cuba has led to a muted market reaction, even as it raises questions about what the Trump administration plans to do next on the island.",
+     "source": "CNBC",
+     "url": "https://finnhub.io/api/news?id=ece83006e04f27fb7019d45aa04e414d8a2867091cf35b088ce618c59d837aa7",
+     "datetime": 1798524310
+    },
+    {
+     "headline": "The Trump Effect: 5 Things The President Said In 2026 That Moved Markets",
+     "summary": "From threats to impose tariffs on European countries over Greenland to comments on Intel and Nvidia, U.S. President Donald Trump’s remarks on Truth Social impacted markets in 2026.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=39f5324668460236747ceba6a8c467e99eeb41a1d66ad291660e407e0e69465d",
+     "datetime": 1798518860
+    },
+    {
+     "headline": "Why Nvidia and Micron stocks hold the S&P 500’s 2027 fate",
+     "summary": "Two chip giants carry almost half the load.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=01b565c65d5603bb2314bc3d9c00860a992a163412b8ca1c09bc11520a17bb51",
+     "datetime": 1798513380
+    },
+    {
+     "headline": "Michael Burry Thinks AI’s Biggest Boom Is Already Over — Nvidia Is at the Center of His Warning",
+     "summary": "Michael Burry believes the AI bubble has already burst and that a long decline in spending is coming.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=7f9bf835cacb4213bfbf301bbe6d3714254a04b529893a9b2a06c7fbc1255042",
+     "datetime": 1798508710
+    },
+    {
+     "headline": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
+     "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.",
+     "source": "CNBC",
+     "url": "https://finnhub.io/api/news?id=9ecb38eb3831b8bb4ac3469c463f8c53a1603ffb603397ee0adb7efdf49dd08d",
+     "datetime": 1798506001
+    },
+    {
+     "headline": "Hive chairman says strong results get lost when Bitcoin and Nvidia fall",
+     "summary": "Hive’s Frank Holmes says Bitcoin and Nvidia moves can outweigh strong results, while its AI cloud business keeps growing.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=77ed0f44f3a9d0be518d87f6d1b1bde94f3dc3d82bb7480549a43a56a17f60d7",
+     "datetime": 1798502400
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-23",
+   "next_earnings": {
+    "date": "2027-02-23",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-12-31",
+    "quarter": 3,
+    "year": 2027,
+    "actual": 2.68,
+    "estimate": 2.53,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "period_returns": {
+    "week": 0.43,
+    "3m": -36.85,
+    "6m": -29.1,
+    "1y": -24.8,
+    "ytd": -23.95
+   },
+   "ath": {
+    "price": 243.37,
+    "date": "2026-10-06"
+   },
+   "analysis": "Nvidia zakončila obchodní den poklesem o 1,23 % na 140,11 dolaru a pohybovala se v rozpětí 139,33 až 143,15 dolaru, což odráží pokračující nervozitu kolem politiky vývozu čipů do Číny. Prezident Trump znovu tvrdil, že čipy jsou vlastně vyráběny v Číně (míněno přes Tchaj-wan), a naznačil, že nechá nový zákon o exportních omezeních projít bez svého podpisu, což zvyšuje nejistotu kolem budoucích pravidel. Investor Michael Burry a analytik Steve Eisman otevřeně varují, že nejlehčí zisky z AI boomu jsou už za námi a že růst zisků Nvidie se může zpomalovat. Na druhou stranu existují i silně pozitivní signály - firma Apollo odhaduje více než pětinásobný růst výpočetního výkonu pro AI v USA do roku 2028 a SpaceX má podle zpráv v roce 2027 utratit za čipy Nvidie až 250 miliard dolarů, což vyvrací spekulace o slevách pro spřízněné firmy. Elon Musk osobně popřel, že by SpaceX dostávala od Nvidie zvýhodněné ceny, což firmu staví do pozice cenově disciplinovaného dodavatele. Zároveň sílí konkurenční tlak - velcí zákazníci jako Google a AMD jsou podle Reuters stále více zvažováni jako alternativa k čipům Nvidie, částečně i kvůli politickým turbulencím kolem šéfa Jensena Huanga. Poslední kvartální výsledky firmu potvrdily jako silnou - EPS 2,68 dolaru překonalo odhad 2,53 dolaru. Firma má před sebou výsledky až 23. února 2027, takže nejbližší týdny budou spíš o sledování politického vývoje kolem čipových exportů a konkurence než o firemních číslech. Rizikem zůstává možná eroze tržního podílu ve prospěch vlastních čipů od zákazníků jako Google, Amazon či Meta. Dlouhodobý příběh AI poptávky zůstává nosný, ale valuace a očekávání jsou teď testovány politickou nejistotou.",
+   "outlook": "neutral",
+   "sources": [
+    0,
+    1,
+    2,
+    10,
+    12
+   ]
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices",
+   "quote": {
+    "symbol": "AMD",
+    "price": 476.95,
+    "change_pct": -1.4830727283993983,
+    "day_high": 483.75,
+    "day_low": 474.5,
+    "day_open": 477.385,
+    "time": 1798578000
+   },
+   "news": [
+    {
+     "headline": "Baidu (BIDU) Stock Slides Nearly 4% as Trump’s Chip Decision Puts AI Growth at Risk",
+     "summary": "Baidu Inc. (BIDU) shares fell 3.96% to $60.90 on Monday, approaching their 52-week low, as investors sold Chinese technology stocks ahead of tighter U.S. restrictions on advanced AI chip exports. The sell-off followed President Donald Trump’s announcement on Sunday that he would allow the Export Controls Modernization Act of 2026 to become law without his signature. The legislation, which passed unanimously in both chambers of Congress, is set to become law on January 1, 2027. The timing is far",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b778fb8602556fb7a5f0b3c4f27ef77e38b916e0703baed8d74925543427d44a",
+     "datetime": 1798580877
+    },
+    {
+     "headline": "Mizuho Picks Bloom Energy Over Nvidia and Micron as Its Top Stock for 2027",
+     "summary": "Mizuho Makes a Bold 2027 Call on Bloom Energy as Nvidia and Micron Land on Its Caution List",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=81bb52b393b75e55adec6964c8b3d1cb5fdaf186f52cf83ac2697b9c8b1cf703",
+     "datetime": 1798580340
+    },
+    {
+     "headline": "Nvidia faces rising chip competition as customers weigh Google and AMD - Reuters",
+     "summary": "Investing.com -- NVIDIA Corporation (NASDAQ:NVDA) is confronting a notable shift in its competitive landscape as major cloud and artificial intelligence customers increasingly weigh rival processors following a month of executive upheaval and political scrutiny in Washington. According to a Reuters report citing interviews with a dozen industry executives and political strategists, buyers who previously hesitated to explore alternatives out of fear of jeopardizing their chip allocations are now",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=81c828b7937c392e74cb8f9b7ce24d0137fd03bb03bc76a6115c0026843f9e4c",
+     "datetime": 1798579803
+    },
+    {
+     "headline": "Google’s reported hack raises risk in the AI race",
+     "summary": "Moor Insights & Strategy Founder, CEO & Chief Analyst, Patrick Moorhead, joins Deirdre Bosa Live to discuss Google's (GOOG, GOOGL) reported security breach, the vulnerability of unreleased AI models, and the broader security risks facing tech companies as the AI race intensifies.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=81ada8b4c282c91e45da9f4850e21f590684106ff2cde339d1235b5c02aace81",
+     "datetime": 1798578767
+    },
+    {
+     "headline": "OpenAI's Warrant on AMD Stock Is Worth $77 Billion. What Does AMD Get?",
+     "summary": "Shares move lower 0.57% as the 160 million-share warrant remains unvested, according to AMD's latest filing.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=32c709e7a09b4882e1fcb566e673c62c670a1627f4c5000237439cfcd58f1482",
+     "datetime": 1798577733
+    },
+    {
+     "headline": "‘NVIDIA Is Rigorous About Consistent Pricing,’ Says Elon Musk, Pushing Back on Talk of a SpaceX Discount. NVDA Stock Has Lost 25% This Year",
+     "summary": "One of the largest buyers of AI hardware just vouched for the pricing discipline at NVIDIA (NASDAQ:NVDA). SpaceX (NASDAQ:SPCX) founder Elon Musk replied on X early on December 29 to a Yahoo Finance post. In it, Yahoo Finance's Brian Sozzi discussed NVIDIA \"rolling out the red carpet for SpaceX.\" Elon Musk wrote: \"As far as […]",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=c7a5666354ca58c49ba8afaa08bc6e19afdd60ae0672693fd0b0ed46552b67c8",
+     "datetime": 1798574144
+    },
+    {
+     "headline": "Google, AMD Reportedly Gain Ground On Nvidia As Huang Faces Washington Fallout",
+     "summary": "Big Tech buyers are increasingly exploring alternatives to Nvidia chips as CEO Jensen Huang deals with political scrutiny and leadership turmoil following his brief exit, Reuters reported.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=75b8add8e9bd4a6fa1334f529c68786a8eabd649d9db2f6c6efc36f3165f682a",
+     "datetime": 1798573137
+    },
+    {
+     "headline": "1 AI Stock to Buy in January Before Its Earnings Double",
+     "summary": "AMD expects meaningful growth in data center revenue and earnings in 2027.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d4236f5ff159bd0d5775a29f7b48df09a85727050a59784acffdb558fbe37625",
+     "datetime": 1798572302
+    },
+    {
+     "headline": "New Year's investing resolutions, OpenAI revenue problems, and Disney's healthcare cuts",
+     "summary": "Yahoo Finance Executive Editor Brian Sozzi and his expert panel share their New Year's investing resolutions as the market heads into 2027.  Plus, the panel weighs in on Disney's (DIS) decision to cut healthcare coverage for some spouses and whether other companies should follow suit.Today's Market Hang panel consists of Futurum Group CEO Daniel Newman, Alumni Ventures Managing Partner Laura Rippy, and MarketWatch Editor-in-Chief Mark DeCambre.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a9b6a6ba3026c20b38289f981ba2d486ba2ef825832ea75b6a41804612a50959",
+     "datetime": 1798569886
+    },
+    {
+     "headline": "Why Intel could be 'the most important American company' if China moves on Taiwan",
+     "summary": "Yahoo Finance's Brian Sozzi and his panel of experts weigh in on Taiwan and the potential risks to chip supply chains and the market should a conflict with China emerge. Today's panel includes Laura Rippy, Alumni Ventures Managing Partner; Daniel Newman, Futurum CEO; and Mark DeCambre, MarketWatch Editor-in-Chief.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=979cbd2935ec30096f200aba57b8cadf8a935ad1476e619d51a3036ae81c9de2",
+     "datetime": 1798567126
+    },
+    {
+     "headline": "Advanced Micro Devices (AMD) Positioned as the Most Credible Alternative at Scale in AI Computing",
+     "summary": "Nightview Capital, an investment management company, released its Q3 2026 investor letter for the Nightview Fund. The letter can be downloaded here. The firm compared the current artificial intelligence boom to Britain’s railway speculation in the 1840s, highlighting how correctly identifying transformative technologies does not necessarily translate into successful investments, particularly when valuations become excessive. […]",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=0e6ce2aaae64ccd91bf035d1c49ce009a470adb1b73fac0973b1b6ce2d8a0065",
+     "datetime": 1798563115
+    },
+    {
+     "headline": "OpenAI Reportedly Burned $13.5 Billion and “They Need the Money.” Arm Is SoftBank’s Collateral",
+     "summary": "Key TakeawaysOpenAI reportedly burned $13. 5 billion in cash last quarter and missed its own fourth-quarter revenue target, which raises funding questions for suppliers like AMD (AMD:NASDAQ).",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=03fe92b0e39a94b7c6dc8a0aea392fedd44b25a5bcddcf9e5b2fdeb8431c1435",
+     "datetime": 1798558625
+    },
+    {
+     "headline": "Is AMD Stock a Buy for 2027?",
+     "summary": "AMD had a great 2026, and it's primed for a strong 2027.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a2a4c4554b141f6dcfe007457696fd7fa51219c0f191f6b752ab6d3857348b98",
+     "datetime": 1798554002
+    },
+    {
+     "headline": "EXCLUSIVE: ‘It’s Been All Nvidia’ — but AI Customers Are Starting to Ask for Alternatives, Cloud CEO Says",
+     "summary": "Some customers of cloud provider Axe Compute (NASDAQ:AGPU) have started asking for alternatives to Nvidia (NASDAQ:NVDA) chips, CEO Chris Miglino told Benzinga. \"To date it’s been all Nvidia, although we have some customers that have been asking for some additional...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b79c944075a48f4edebfec05a335794d756b69c7cccac392da27147185d3fadc",
+     "datetime": 1798549403
+    },
+    {
+     "headline": "$100,000 In Nasdaq Fund QQQ: $50,000 Of It Copies Your S&P 500 Fund",
+     "summary": "Say you have $1 million in VOO. It is a fund of the S&P 500, about 500 of the biggest US companies. Now you put $100,000 into QQQ, a fund of about 100 big companies on the Nasdaq exchange. What did you just buy.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=aafbb8a0825421bbb6ed558258dad7fefd1fae86d237a01228cf0ddd015734b5",
+     "datetime": 1798545656
+    },
+    {
+     "headline": "AMD: A Statistician's Favorite Mega-Cap Stock Is Improving Again",
+     "summary": "The bull case for Advanced Micro Devices, Inc.: accelerating demand and projected earnings growth face 29 consecutive weeks of negative tech signals.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=d793ddaa5282a15d009d9a2107e9d06b4e68613bd0486840bce6078a3f68223d",
+     "datetime": 1798540471
+    },
+    {
+     "headline": "Wells Fargo's 2 Favorite Sectors For 2027 Aren't Tech — But Both Are AI Plays",
+     "summary": "Wells Fargo&#39;s wealth and advisory clients want a &#39;show me&#39; market where earnings growth will have to do the heavy lifting.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=c89d7baff119b3391fb0e6a2725a32b1e793ac209eb2e6b021ebf416e3b8048a",
+     "datetime": 1798536568
+    },
+    {
+     "headline": "Trump’s Power To Move Wall Street Is Fading, Says Analyst — Flags Bigger Threats To Markets In 2027",
+     "summary": "Futurum Group CEO Daniel Newman identified the Federal Reserve, inflation and the Iran conflict as bigger concerns than the Cuba strikes heading into 2027.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=da1077e4a0dff203bf0f3b7cb89cea9aba999b7445b4c5e2019682f46fe6859b",
+     "datetime": 1798525813
+    },
+    {
+     "headline": "Markets shrug off U.S. strike on Cuba",
+     "summary": "The U.S. strike on Cuba has led to a muted market reaction, even as it raises questions about what the Trump administration plans to do next on the island.",
+     "source": "CNBC",
+     "url": "https://finnhub.io/api/news?id=ece83006e04f27fb7019d45aa04e414d8a2867091cf35b088ce618c59d837aa7",
+     "datetime": 1798524310
+    },
+    {
+     "headline": "What Does Advanced Micro Devices (AMD) Need To Prove In Enterprise AI?",
+     "summary": "Advanced Micro Devices (NasdaqGS:AMD) announced a new collaboration with Deloitte LLP to help large enterprises speed up AI adoption. The two firms plan to focus on infrastructure modernization and hybrid cloud optimization to support enterprise-grade AI workloads. AMD is also working with the Open Compute Project Foundation and Digital Infrastructure World on architectures for megawatt-scale AI data centers. The Deloitte AI partnership and megawatt-scale infrastructure work only capture...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=c14f95275dc7b6ecd1903ecda27c8fe6ecd200403c3c87156ed614ab0e0df75e",
+     "datetime": 1798518082
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-01",
+   "next_earnings": {
+    "date": "2027-02-01",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "quarter": 3,
+    "year": 2026,
+    "actual": 2.09,
+    "estimate": 1.97,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "period_returns": {
+    "week": -6.19,
+    "3m": -23.55,
+    "6m": -7.45,
+    "1y": 123.73,
+    "ytd": 124.65
+   },
+   "ath": {
+    "price": 658.52,
+    "date": "2026-10-06"
+   },
+   "analysis": "AMD kleslo o 1,48 % na 476,95 dolaru s denním rozpětím 474,50 až 483,75 dolaru, což je v souladu s celkově slabším dnem pro čipové firmy. Zásadní zprávou je, že podle agentury Reuters velcí zákazníci cloudových a AI služeb stále více zvažují čipy od Googlu a AMD jako alternativu k Nvidii, částečně kvůli politickému tlaku na CEO Nvidie Jensena Huanga. To posiluje dlouhodobý narativ AMD jako „nejvěrohodnější alternativy ve velkém měřítku“ v AI výpočtech, jak uvádí investiční dopis fondu Nightview Capital. Důležitým faktorem je také opční podíl (warrant) OpenAI na akciích AMD v hodnotě až 77 miliard dolarů, který sice zatím není vypořádaný, ale signalizuje hlubokou obchodní provázanost mezi oběma firmami. Rizikem je zpráva, že OpenAI loni spálila 13,5 miliardy dolarů hotovosti a nedosáhla vlastního cíle tržeb za čtvrté čtvrtletí, což vyvolává otázky o budoucím financování nákupů čipů od dodavatelů jako AMD. Poslední kvartální výsledky AMD byly nad očekáváním (EPS 2,09 vs. 1,97), což potvrzuje zdravý operativní základ firmy. Analytici obecně hodnotí AMD jako silného kandidáta pro rok 2027 díky růstu datacenterového segmentu. Earnings firmy přijdou už 1. února 2027, což by mohlo přinést zvýšenou volatilitu kolem zveřejnění čísel. Investoři by měli sledovat, zda se renomé AMD jako alternativy k Nvidii promítne i do konkrétních nových zakázek od velkých cloudových hráčů.",
+   "outlook": "gain",
+   "sources": [
+    2,
+    4,
+    6,
+    10,
+    7
+   ]
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "Alphabet Inc.",
+   "quote": {
+    "symbol": "GOOGL",
+    "price": 285.55,
+    "change_pct": -1.5887786049076418,
+    "day_high": 290.4,
+    "day_low": 284.55,
+    "day_open": 289.37,
+    "time": 1798578000
+   },
+   "news": [
+    {
+     "headline": "3 of My Favorite AI Stocks for 2027",
+     "summary": "Alphabet, Amazon, and Broadcom are three of my favorite stocks to own for 2027.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=67dbae71c0b607930d9fad21458745761dfbbffe6af9259d9e09188db4540f58",
+     "datetime": 1798581002
+    },
+    {
+     "headline": "How Google's Gemini hack is a 'double-edged sword' for AI adoption",
+     "summary": "Alphabet (GOOG, GOOGL) has reported that hackers stole code from Google's Gemini 4 AI model in a cyberattack that took place over the Christmas holiday. Foundation Capital partner Jaya Gupta joins Deirdre Bosa to discuss what the Gemini could mean for further AI adoption.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=0614a8f615df8228723c6fd8f85311ea1c4ee59c218942edd07d6886bf0f8a9a",
+     "datetime": 1798580275
+    },
+    {
+     "headline": "Hacker Steals Google Gemini AI Code",
+     "summary": "Alphabet Inc.'s Google says a hacker breached its cloud-testing environment and stole copies of code for Google's Gemini 4  Hydrogen and Gemini 4 Carbon models. No customer or training data was accessed. Bloomberg's Tom Giles reports.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=0fac9ea97b389de5bf72b94b3b8e18315611fbb80d24e81790de5db9fe222495",
+     "datetime": 1798580000
+    },
+    {
+     "headline": "Nvidia faces rising chip competition as customers weigh Google and AMD - Reuters",
+     "summary": "Investing.com -- NVIDIA Corporation (NASDAQ:NVDA) is confronting a notable shift in its competitive landscape as major cloud and artificial intelligence customers increasingly weigh rival processors following a month of executive upheaval and political scrutiny in Washington. According to a Reuters report citing interviews with a dozen industry executives and political strategists, buyers who previously hesitated to explore alternatives out of fear of jeopardizing their chip allocations are now",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=81c828b7937c392e74cb8f9b7ce24d0137fd03bb03bc76a6115c0026843f9e4c",
+     "datetime": 1798579803
+    },
+    {
+     "headline": "Europe's Quantum Rule Puts D-Wave Machine Sales At Risk",
+     "summary": "The usual worry about D-Wave Quantum is whether its quantum computers will work well enough, soon enough. On its November 10 call, management raised a more down-to-earth problem: in Europe, government money for quantum computing has started to go only to European companies. We think that rule is the risk to watch, because machine sales are the part of D-Wave that management expects to matter more.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=eb7c615b1d53ce0540a933330edf6ef789bea339887c07a94f65483bdb6c6600",
+     "datetime": 1798575305
+    },
+    {
+     "headline": "How Deep Could Microsoft Stock's Next Fall Go?",
+     "summary": "Microsoft stock closed on Monday, December 28, about 17% below its November 2026 peak. Over the past month it lost about 5% while the S&P 500 gained about 3%, so a market-wide sell-off would come on top of this slide. If the whole market turns, how much more could Microsoft stock lose, and how long might you wait to get it back.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=40fea2ac5c327eb32eecdc7ed878fc4bddf04fbc38fa28c4305f57399a32f9bc",
+     "datetime": 1798571464
+    },
+    {
+     "headline": "Alphabet vs. Apple: Which AI Stock Is the Better Buy for 2027 and Beyond?",
+     "summary": "One of these stocks trades at nearly twice the earnings multiple of the other, even though its revenue is growing far more slowly.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=0f08dfde3992b828407b4b465ac2491694e6f498e3c9e25244600a372064fdf6",
+     "datetime": 1798566602
+    },
+    {
+     "headline": "Google AI code stolen in Christmas Day hack",
+     "summary": "Hackers stole secret AI code from Google in a Christmas Day heist, the tech giant has revealed.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1658d4240960c7d4d942faaf09f9e2f106a855f1eae86e103aeb15478da268b9",
+     "datetime": 1798562445
+    },
+    {
+     "headline": "Google discloses cyberattack targeting Gemini model testing environment",
+     "summary": "Investing.com -- Google parent Alphabet Inc’s (NASDAQ:GOOGL) shares slipped 0.8% in Tuesday trading after the company disclosed that a cyber intrusion compromised a standalone cloud testing environment hosting its Gemini artificial intelligence models. The breach, detailed in both a Form 8-K filing and a joint security blog post from Google executives, occurred over December 24 and 25 and resulted in the unauthorized copying of code from two widely available models.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=694333f971cdc844a9a348e2e094ae1f62ef7f0f580e0433dab3dcac236dd717",
+     "datetime": 1798557978
+    },
+    {
+     "headline": "Anthropic vs. Alphabet: Which AI Stock Has the Edge Right Now?",
+     "summary": "ANT's expanding Claude ecosystem and strong enterprise AI adoption give the stock an edge over GOOGL despite valuation and infrastructure spending concerns.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=08a8e1b5a0e13e8094615600f3f5353551b59ce6b840d995e49c34bccb811c4b",
+     "datetime": 1798554360
+    },
+    {
+     "headline": "TeraWulf Is Worth $5.4 Billion and Just Borrowed $5.25 Billion to Build for Anthropic",
+     "summary": "TeraWulf took on debt that rivals its entire market value, and its tenant covers only a sliver of the interest. The real test is whether construction finishes before the bill comes due, and one safety net has a gap.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b03c46b639869012965244e163a663e82cdfd632d080f708d80dd568c90a3301",
+     "datetime": 1798549426
+    },
+    {
+     "headline": "3 long-term tech stocks to buy and hold through AI uncertainty",
+     "summary": "Investing.com -- A screen of US tech stocks with market caps above $100B, ROIC above 15%, five-year revenue CAGR above 10%, and debt/equity below 100% returned 17 matches. Three stand out for a 5+ year hold: Microsoft (MSFT) and Alphabet A (GOOGL) as the core, and Broadcom (AVGO) as the higher-growth, higher-risk option. These are screen-based candidates, not recommendations. Screener figures are snapshots and may lag live prices.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2750ca4bf9f67f57c18797cccc76516ad7479e133b4aad993edea34424768606",
+     "datetime": 1798545799
+    },
+    {
+     "headline": "Alphabet Has “Never Been This Cheap.” Its Cloud and TPU Growth Make That Hard to Justify",
+     "summary": "Key TakeawaysTrendSpider says Google has “NEVER been this cheap. ” Its chart uses trailing P/E, which paper gains on stakes like SpaceX have pushed down to 15x.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=f455af3faaaa48607b419117a116768130b616cd81260bc5bb920aea3dc3eea6",
+     "datetime": 1798541424
+    },
+    {
+     "headline": "Wells Fargo's 2 Favorite Sectors For 2027 Aren't Tech — But Both Are AI Plays",
+     "summary": "Wells Fargo&#39;s wealth and advisory clients want a &#39;show me&#39; market where earnings growth will have to do the heavy lifting.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=c89d7baff119b3391fb0e6a2725a32b1e793ac209eb2e6b021ebf416e3b8048a",
+     "datetime": 1798536568
+    },
+    {
+     "headline": "2027 S&P 500 Market Outlook: Earnings Growth May Not Be Enough",
+     "summary": "The bear case on the S&P 500: rates could outweigh approximately 13% 2027 earnings growth; Meta spent 86% of nine-month operating cash flow on capex.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=a6cce61e6571eceaceb6d19337824399a5b0e8ec171ce543cd3e97614729ca7a",
+     "datetime": 1798529849
+    },
+    {
+     "headline": "Moat Index Adds Chip Stocks After Sell-Off",
+     "summary": "After the fourth-quarter chip sell-off, the Moat Index's December review swapped health care and restaurants for semiconductors and industrial cyclicals.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=d757ef4a30720ed2a76aec72e193835ceed325ab048f0a0f2a87f0dd2b9eb6c4",
+     "datetime": 1798527780
+    },
+    {
+     "headline": "Beth Kindig Sees Google Rivaling Nvidia In 2027 AI Chip Race — But Sees A Bigger Threat Putting Micron In Focus",
+     "summary": "Beth Kindig said Google could match or surpass Nvidia’s AI chip shipments in 2027, with up to 10 million TPUs versus 8.8 million Rubin GPUs.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=ae9916b9160a5f33974c0fcd9f730974cf5c11ebed2c6713a74d5c017e9d0194",
+     "datetime": 1798522156
+    },
+    {
+     "headline": "Two AI Software Stocks I'd Own With Treasuries Yielding 5%",
+     "summary": "The bull case for ServiceNow and Adobe: cash generation supports both, with ServiceNow's sticky workflows and Adobe's non-creative growth.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=f59e0ac79186db94d21ca36d8a223a93f94a44d0a76edef7a627e8456595eae2",
+     "datetime": 1798518544
+    },
+    {
+     "headline": "‘Generational Companies’: Jim Cramer’s Trust Buys SpaceX and Anthropic — Here’s How Much Upside He Sees in Elon Musk-Led SPCX",
+     "summary": "Jim Cramer’s trust buys SpaceX and Anthropic. CNBC’s Investing Club sees nearly 30% upside for Elon Musk’s SpaceX with a $200 target.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=0d0f5eb865b503f252c9d28d02fd3ee1f958a7e013d9b03fa04622c6e5e0f4db",
+     "datetime": 1798515284
+    },
+    {
+     "headline": "Berkshire Hathaway (BRK.A), Why Is It Getting Fresh Attention Today?",
+     "summary": "Berkshire Hathaway (BRK.A) is ending Greg Abel’s first year as chief executive with investors focused on a busy 2026 that included Alphabet buys, an Occidental chemicals deal, and sizeable repurchases. Recent moves under Greg Abel, from Alphabet purchases to the Occidental chemicals agreement and renewed buybacks, sit against a firm share price backdrop, with a 90 day share price return of 17.45% and a 5 year total shareholder return of 94.76%, suggesting momentum has been building rather...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=877660e8d6846cf4ef883c6b5d8b531058c15b12122626bf5251c6404ff2e40d",
+     "datetime": 1798506408
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-02-02",
+   "next_earnings": {
+    "date": "2027-02-02",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "quarter": 3,
+    "year": 2026,
+    "actual": 2.67,
+    "estimate": 3.11,
+    "beat": false
+   },
+   "week_change_pct": null,
+   "period_returns": {
+    "week": 3.69,
+    "3m": -14.44,
+    "6m": -15.38,
+    "1y": -6.74,
+    "ytd": -6.42
+   },
+   "ath": {
+    "price": 408.61,
+    "date": "2026-05-18"
+   },
+   "analysis": "Alphabet oslabil o 1,59 % na 285,55 dolaru s rozpětím 284,55 až 290,40 dolaru, částečně kvůli odhalenému kybernetickému útoku o vánočních svátcích, při kterém hackeři ukradli kód modelů Gemini 4 Hydrogen a Gemini 4 Carbon. Firma uvádí, že nedošlo k úniku dat zákazníků ani tréninkových dat, ale bezpečnostní incident vrhá stín na důvěryhodnost infrastruktury kolem nejmodernějších AI modelů právě ve chvíli, kdy firma soupeří o technologický náskok. Pozitivní zprávou je, že podle analytičky Beth Kindig by Google mohl v roce 2027 dohnat nebo i předstihnout Nvidii v počtu dodaných AI čipů (TPU), což by byl zásadní posun v konkurenčním postavení firmy. Zároveň Reuters potvrzuje, že velcí zákazníci zvažují TPU čipy Googlu jako alternativu k Nvidii, což firmě otevírá nový zdroj příjmů mimo klasickou reklamu a cloud. Na druhou stranu poslední kvartální výsledky nedosáhly odhadů (EPS 2,67 vs. 3,11), což naznačuje, že vysoké investice do AI zatím plně nepřeklápí do zisků. Někteří analytici tvrdí, že akcie je „nikdy nebyla tak levná“ měřeno poměrem ceny k zisku, i když to zčásti zkresluje účetní zisk z podílu v SpaceX. Earnings přijdou 2. února 2027 a budou klíčové pro potvrzení, zda se investice do cloudu a TPU čipů začínají vyplácet. Krátkodobě je třeba sledovat další vývoj kolem bezpečnostního incidentu a jeho možný dopad na důvěru zákazníků v AI produkty Googlu.",
+   "outlook": "neutral",
+   "sources": [
+    2,
+    5,
+    16,
+    1,
+    12
+   ]
+  },
+  {
+   "symbol": "META",
+   "name": "Meta Platforms",
+   "quote": {
+    "symbol": "META",
+    "price": 722.07,
+    "change_pct": -0.9655607521498765,
+    "day_high": 728.4499,
+    "day_low": 719.6052,
+    "day_open": 726.44,
+    "time": 1798578000
+   },
+   "news": [
+    {
+     "headline": "Mizuho Picks Bloom Energy Over Nvidia and Micron as Its Top Stock for 2027",
+     "summary": "Mizuho Makes a Bold 2027 Call on Bloom Energy as Nvidia and Micron Land on Its Caution List",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=81bb52b393b75e55adec6964c8b3d1cb5fdaf186f52cf83ac2697b9c8b1cf703",
+     "datetime": 1798580340
+    },
+    {
+     "headline": "Nvidia faces rising chip competition as customers weigh Google and AMD - Reuters",
+     "summary": "Investing.com -- NVIDIA Corporation (NASDAQ:NVDA) is confronting a notable shift in its competitive landscape as major cloud and artificial intelligence customers increasingly weigh rival processors following a month of executive upheaval and political scrutiny in Washington. According to a Reuters report citing interviews with a dozen industry executives and political strategists, buyers who previously hesitated to explore alternatives out of fear of jeopardizing their chip allocations are now",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=81c828b7937c392e74cb8f9b7ce24d0137fd03bb03bc76a6115c0026843f9e4c",
+     "datetime": 1798579803
+    },
+    {
+     "headline": "Vertiv Holdings Co (VRT) Could Be 58% Undervalued On Its AI Data Center Narrative",
+     "summary": "SemiAnalysis is flagging a sharp shift toward modular, factory-built data centers, with Meta and Amazon leaning into faster construction timelines that could pull Vertiv Holdings Co (VRT) deeper into AI infrastructure spending. Vertiv Holdings Co has ridden a powerful AI infrastructure story, yet the share price tells a more mixed recent tale, with a 1 day share price return of 1.09% and a 30 day share price gain of 4.96% sitting against a 90 day share price decline of 24.47% at a last close...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b80fde0f51fee5bd0af6f95ad321db60f3132e16af6e8675fae4b525142a18df",
+     "datetime": 1798578458
+    },
+    {
+     "headline": "Sector Update: Tech Stocks Fall Late Afternoon",
+     "summary": "Tech stocks were lower late Tuesday afternoon, with the State Street Technology Select Sector SPDR E",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=cdae381ff710c8256dc44256eed517d777bab1d230136e8a6d58d729ad28c68a",
+     "datetime": 1798577813
+    },
+    {
+     "headline": "Meta Stock Faces a $45.8 Billion Legal Tally, 2.3 Times Its Reserve",
+     "summary": "Shares edge 0.19% lower as a count of 2026 penalties and settlements exceeds the money Meta has set aside.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=434510bd1c968c4bfb3bc36c0bc8f2f40a32f09172251b09b1f9c4530318c875",
+     "datetime": 1798574776
+    },
+    {
+     "headline": "Starcom’s Jacques Du Preez: In the AI Age, Media Buyers Become Orchestrators",
+     "summary": "LONDON — AI’s first big effect on programmatic buying came in the chores around a campaign. Jacques Du Preez, head of programmatic at Starcom, says that is only the opening step. “The most immediate change we’re seeing is more operational function. So taxonomy, booking things into finance systems, trafficking, tagging, those kinds of elements,” Du Preez told Beet.TV’s Robert Andrews at Beet.TV’s Media 2027 event. “We’ve already transformed those completely, which has really made a significant shift in the speed",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d26adc1af2d81262dde55cff5b6700e884044f72badc5b1e2c3811b5de7a4770",
+     "datetime": 1798574599
+    },
+    {
+     "headline": "Prince Alwaleed's Firm Sold $2 Billion in Stocks, Including Meta and Citi. Should You Follow?",
+     "summary": "Kingdom Holding trimmed its stakes in 12 global companies, and its reasons for selling may have little to do with the stocks themselves.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1db78c68dc18cd2e8af94eeacde0d1400551a0cfb721342cf11cbc6067ee7d10",
+     "datetime": 1798574211
+    },
+    {
+     "headline": "The AI trade has swallowed the stock market. Investors are barely noticing — yet.",
+     "summary": "A lot of market risk is still being tied up in one area.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=6868d28a3875077b65a359f7e187dbf6e7c8c39ca22420e3f86281f95f330cc4",
+     "datetime": 1798570800
+    },
+    {
+     "headline": "Bulls Eye Zweig Breadth thrust, Pre-Election Seasonality",
+     "summary": "Whether the market locks in a full Zweig Breadth Thrust or settles for a near-miss, the breadth backdrop already leans constructive heading into the turn of the year.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d59575906c7eb24e3b2de5b0334d2454640a2f68d983545a62f3a294b296da42",
+     "datetime": 1798566420
+    },
+    {
+     "headline": "Top Midday Stories: CEOs of AI Giants to Testify Feb. 9 Before House Panel; Google Says Cyber Attacker Breached Gemini Cloud Testing Environment",
+     "summary": "All three major US stock indexes were down in late-morning trading Tuesday, as geopolitical tensions",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=74055df532ae87ca0db52467f7ed442639ed1cb2e2398fd2a571fbd16e8ac930",
+     "datetime": 1798562320
+    },
+    {
+     "headline": "Is Alphabet A Safe Stock To Own?",
+     "summary": "Most people who own Alphabet, the parent company of Google, think of it as one of the safest big stocks there is. Yet the stock closed on Monday about 28% below its May high, and it has now fallen by a quarter or more six times since 2004. Alphabet is a strong company, but its stock is not a safe place for money you will need in the next few years.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=eb39f8a143780855891cc81774654f8876a098a1a258ff345895436258c2fb18",
+     "datetime": 1798557919
+    },
+    {
+     "headline": "Everli Is Building Autonomous Grocery Shopping for the Age of AI Agents",
+     "summary": "Company is developing an agent-ready platform so that personal AI agents, such as Anthropic’s Claude, OpenAI’s ChatGPT, Google’s Gemini and Meta’s Muse, can plan, fill and complete the weekly grocery shop, with Everli’s shoppers picking and delivering the order NEW YORK, Dec. 29, 2026 (GLOBE NEWSWIRE) -- Everli Global Holdings, Inc. (Nasdaq: EVRL, EVRLW) (“Everli” or the “Company”), a leading e-grocery technology and fulfillment platform in Italy, today announced that it is developing autonomous",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=65b4759446f95c8bae9475e3858eef57fabc17d7889803661d48d2ef6b84eafd",
+     "datetime": 1798554000
+    },
+    {
+     "headline": "Sheryl Sandberg nearly took Facebook's first offer — until her husband stepped in. Why asking for more can pay off big",
+     "summary": "While better offers aren’t guaranteed, you should negotiate based on the value you will bring to the company.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d72da94fc2d1d95c9ecb70d658fb972ce038a588157680fc8e9d0155d2662b26",
+     "datetime": 1798549200
+    },
+    {
+     "headline": "Meta Or Alphabet? Media Fund XLC's Biggest Stock Changed 15 Times Since 2019",
+     "summary": "Say you want to own the companies behind Facebook and Google. You could buy XLC, a fund of about 20 US media, internet and phone companies. Or you could skip the fund and buy its biggest stock.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=90e9a118ba7e52d3ce4895df69ebd23c17567eb6fa9110289fbb93e0480c62bf",
+     "datetime": 1798545656
+    },
+    {
+     "headline": "Google Discloses December 24-25 Cyber Intrusion Into Standalone Cloud Testing Environment Hosting Gemini Models; Security Teams Blocked Attacker’s Access To The Testing Environment",
+     "summary": "On December 24 and 25, 2026, Google LLC (&#34;Google&#34;), a subsidiary of Alphabet Inc. (Alphabet&#34;), experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models. The attacker",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=c08626b42b99c9ab575babab1ad70049aabeead6d9e3fc998f30f1c329e45fde",
+     "datetime": 1798540241
+    },
+    {
+     "headline": "Wells Fargo's 2 Favorite Sectors For 2027 Aren't Tech — But Both Are AI Plays",
+     "summary": "Wells Fargo&#39;s wealth and advisory clients want a &#39;show me&#39; market where earnings growth will have to do the heavy lifting.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=c89d7baff119b3391fb0e6a2725a32b1e793ac209eb2e6b021ebf416e3b8048a",
+     "datetime": 1798536568
+    },
+    {
+     "headline": "Invesco Global Fund Q3 2026 Portfolio Update",
+     "summary": "Invesco Global Fund's Class A shares trailed the MSCI ACWI Growth Index.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=5e4be8a3bf3da46b12b9675d19f5b1d1af64e888b64a374a1591d89c9432bbe1",
+     "datetime": 1798532100
+    },
+    {
+     "headline": "The First “Million-Dollar Journeyman Electrician” Could Arrive by 2029, per SemiAnalysis. That’s Why Meta and Amazon Are Building Modular",
+     "summary": "Key TakeawaysSemiAnalysis’s model puts the first million-dollar journeyman electrician as early as 2029, if the AI buildout keeps accelerating and builders only raise pay. Meta and Amazon are moving data center work into factories.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=12b19205f1bfc4374ff4ebc76c7596969123e89bcc624d29e4c4552072b5813e",
+     "datetime": 1798527031
+    },
+    {
+     "headline": "Open-Source AI Won't Win on Economics but Sets the 'Pace' for Anthropic and OpenAI, Says Daniel Newman, Calls Frontier Labs 'Arsonists' and 'Fire Department'",
+     "summary": "Open-source models will never dominate the economics of AI, but the industry should not be left to police itself, Daniel Newman said.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=9e660614f3a45c5bb844e725dd149d94e9b36d623b736d98d5a32a4b44fd0a17",
+     "datetime": 1798518844
+    },
+    {
+     "headline": "What Could Amazon.com (AMZN) Lose If AI Shopping Agents Reshape Its Marketplace?",
+     "summary": "Amazon.com (NasdaqGS:AMZN) is in talks with Meta and OpenAI to connect AI shopping agents to its marketplace. The discussions focus on a \"fair fee\" model that could apply when external AI agents drive purchases on Amazon. Negotiators are weighing how AI-driven product recommendations might affect Amazon's sponsored listings and related advertising income. Amazon is also debating data access and revenue sharing terms with Meta and OpenAI that could shape future AI retail partnerships. These...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=9823afce1a5cbf43e0f0f4bee1688670f02421ed7ce4ac066420d7650c9c2cf2",
+     "datetime": 1798499507
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": "amc"
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "quarter": 3,
+    "year": 2026,
+    "actual": 7.4,
+    "estimate": 6.87,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "period_returns": {
+    "week": 3.43,
+    "3m": -5.23,
+    "6m": 31.07,
+    "1y": 10.39,
+    "ytd": 11.63
+   },
+   "ath": {
+    "price": 796.25,
+    "date": "2025-08-15"
+   },
+   "analysis": "Meta klesla o 0,97 % na 722,07 dolaru v rozpětí 719,61 až 728,45 dolaru uprostřed širšího poklesu technologických akcií. Významnou negativní zprávou je odhad, že celková výše právních pokut a vyrovnání firmy za rok 2026 dosahuje 45,8 miliardy dolarů, což je 2,3násobek rezervy, kterou si na to Meta vytvořila - to může znamenat budoucí tlak na hotovost nebo účetní odpisy. Saúdskoarabský investor Prince Alwaleed navíc prodal akcie Mety za 2 miliardy dolarů v rámci širšího snižování podílů, což může naznačovat opatrnost některých velkých investorů vůči sektoru. Na pozitivní straně Meta spolu s Amazonem posouvá vpřed koncept modulárních, rychleji stavěných datacenter, což by mohlo zlepšit efektivitu enormních investic (capex) do AI infrastruktury. Firma také jedná s Amazonem a OpenAI o propojení AI nákupních agentů s trhy, což otevírá nové obchodní modely. Poslední kvartální výsledky výrazně překonaly odhady (EPS 7,4 vs. 6,87), což potvrzuje silnou provozní výkonnost navzdory vysokým investicím. Rizikem zůstává, že vysoké kapitálové výdaje (86 % devítiměsíčního provozního cash flow dle jedné analýzy) snižují prostor pro chyby, pokud se návratnost investic zpozdí. Earnings přijdou už 26. ledna 2027, což je blíž než u většiny ostatních sledovaných firem, a mohou výrazně pohnout cenou akcie. Investoři by měli sledovat vývoj právních sporů i to, zda modulární výstavba datacenter skutečně sníží náklady.",
+   "outlook": "neutral",
+   "sources": [
+    4,
+    6,
+    2,
+    17,
+    7
+   ]
+  },
+  {
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "quote": {
+    "symbol": "AAPL",
+    "price": 343.4,
+    "change_pct": -0.10472422620433257,
+    "day_high": 345.18,
+    "day_low": 341.63,
+    "day_open": 344.31,
+    "time": 1798578000
+   },
+   "news": [
+    {
+     "headline": "Trump: “Almost All Chips Are Made in China (Taiwan!).” Here’s the Downside Scenario for TSMC and Nvidia",
+     "summary": "Key TakeawaysPresident Trump again called Taiwan’s chips made in China in a Dec. 27 post, where he also said he’d let a new chip export bill become law without his signature.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=defa140093ed58ff9caa9b78b2e5dcc44c82160548d366961d7c77c4e1c856f2",
+     "datetime": 1798580920
+    },
+    {
+     "headline": "Mizuho Picks Bloom Energy Over Nvidia and Micron as Its Top Stock for 2027",
+     "summary": "Mizuho Makes a Bold 2027 Call on Bloom Energy as Nvidia and Micron Land on Its Caution List",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=81bb52b393b75e55adec6964c8b3d1cb5fdaf186f52cf83ac2697b9c8b1cf703",
+     "datetime": 1798580340
+    },
+    {
+     "headline": "Mizuho Sends a Wake-Up Call to Nvidia Stock Investors",
+     "summary": "Mizuho favors an unexpected beneficiary of the AI spending boom.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=cf07a47a3bbec31294721219e3d3cfe47dcd9577417a767b4ad10d851c1bb805",
+     "datetime": 1798580225
+    },
+    {
+     "headline": "Qualcomm Looks Cheap at 13x, Until You Strip Out the Tax Benefit",
+     "summary": "The case for buying Qualcomm stock usually starts with its price. On the surface, Qualcomm trades at about 13 times trailing GAAP profit, well below the S&P 500 median of about 22 times. However, a one-off $5.7 billion tax benefit accounts for nearly all of that gap - stripping it out puts the normalized GAAP multiple near 22 times, while Non-GAAP earnings imply a more modest 15.6 times. With operating profit sliding for three straight quarters, buying here is less a deep-value discount and more",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1b1fa0dbfbf6ae91055c8878aa4a6f93797d67c44ade9a65dc36e010e46acd6e",
+     "datetime": 1798572155
+    },
+    {
+     "headline": "Alphabet vs. Apple: Which AI Stock Is the Better Buy for 2027 and Beyond?",
+     "summary": "One of these stocks trades at nearly twice the earnings multiple of the other, even though its revenue is growing far more slowly.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=0f08dfde3992b828407b4b465ac2491694e6f498e3c9e25244600a372064fdf6",
+     "datetime": 1798566602
+    },
+    {
+     "headline": "Nvidia Will Move to Recurring Revenue “Just Like Apple Did,” per Brad Gerstner. Its Balance Sheet Pays for the Shift",
+     "summary": "Key TakeawaysNvidia (NVDA) could develop a recurring revenue business resembling Apple (AAPL), according to Altimeter Capital CEO Brad Gerstner. Renting chips could ease financing pressures for companies like CoreWeave (CRWV) and Nebius (NBIS), while exposing Nvidia to capital-intensive infrastructure economics similar to Oracle (ORCL).",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2c3e6ec25c8de2bdd63833d9315b93f73872ba97c02efaa65ab4ed3c8b683ce4",
+     "datetime": 1798562195
+    },
+    {
+     "headline": "World's most valuable companies: How does Europe compare with the US?",
+     "summary": "Apple alone is worth more than all 16 European companies in the world's top 100 combined. The AI boom has further cemented US dominance, but where does Europe's best chance of catching up lie?View on euronews",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=231816b7b501d0e6f3a149c54799cdb73b2ca5394e0b3204177feb6dd07bf448",
+     "datetime": 1798556124
+    },
+    {
+     "headline": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
+     "summary": "Money keeps fleeing tech just as a new chip export law lands, while a surprisingly calm VIX hides a deeper shift underneath. Before the final week of 2026 unfolds, find out who is quietly winning and why.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b75100ee660dee8ac51416fb37349e83dc227a0e4ad3d7f0d232c53ff322e54c",
+     "datetime": 1798554537
+    },
+    {
+     "headline": "Apple near-term technical outlook: neutral momentum at a key decision point",
+     "summary": "Investing.com -- Apple Inc (AAPL) breaking above $348 would strengthen the rebound case. Apple Inc (AAPL) breaking below $338.15 would turn the setup defensive.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1c88af94b36a209273ea84994e6ce3d5c6bf8099ce309fa034004092e993d43d",
+     "datetime": 1798549310
+    },
+    {
+     "headline": "How I'd Split $3,000 Between Amazon, Apple, and Coca-Cola",
+     "summary": "Not every stock in a portfolio has to do the same job.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d420739e2a8f564bcf9f113a20232d255159fcf989e053354760a5a0027dced7",
+     "datetime": 1798545002
+    },
+    {
+     "headline": "Firefox, the little browser that could, now drives an $800 million business: ‘When you are given the option to remove the Big Tech monopoly, suddenly things shift’",
+     "summary": "Caring about what users actually want—and giving them choices over it—has turned out to be a decent business for Mozilla.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=696a4c72950bbcce5805a3d35d765d1d4b570dcc47b67d4c15a790fee76d5af5",
+     "datetime": 1798540200
+    },
+    {
+     "headline": "2026 Wrap: AI Pros And Cons (So Far ...) And Advice For 2027",
+     "summary": "AI's productivity gains are weighed against job displacement, utility costs and cyber risks; Alphabet and Broadcom are positioned for 2027.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=492c4c9d39ba123c91cf06de3502af008c2c6dbc93a2392deaa2d2230f19aa5e",
+     "datetime": 1798534800
+    },
+    {
+     "headline": "Invesco Global Fund Q3 2026 Portfolio Update",
+     "summary": "Invesco Global Fund's Class A shares trailed the MSCI ACWI Growth Index.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=5e4be8a3bf3da46b12b9675d19f5b1d1af64e888b64a374a1591d89c9432bbe1",
+     "datetime": 1798532100
+    },
+    {
+     "headline": "Nvidia Can Survive Jensen Huang Scandal, but Its Customers Google and Amazon Building Custom Chips Pose Bigger Threat, Says Dan Niles",
+     "summary": "Nvidia can withstand the Jensen Huang scandal, but customers building rival chips pose a bigger danger, Dan Niles said.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=ec02520114c3bb685a478969ea42534d507ee46ef42490b1e84d0f3bae4af713",
+     "datetime": 1798526746
+    },
+    {
+     "headline": "Nvidia Will Reportedly Spend Its Full $227 Billion Buyback in 5 Quarters, About 1.6x Apple’s Record Pace. Time to Buy?",
+     "summary": "Key TakeawaysNvidia plans to spend the $227 billion left on its buyback over the next five quarters, at a pace about 1. 6x Apple’s record quarter.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=218eb642ed78903a87afe4d15bc6c81f42063809bc27e83dba6afc31b7c12528",
+     "datetime": 1798521237
+    },
+    {
+     "headline": "Jim Cramer calls major tech stock a 'buy, buy, buy'",
+     "summary": "Cramer defers to Josh Brown on IBM, who says Big Blue is a quantum, cybersecurity, and AI implementation play.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=4189bd6813d0055791573bade90c6ee18835bf58cf417d175c9d726e70dac488",
+     "datetime": 1798517220
+    },
+    {
+     "headline": "Apple Is Winning The Smartphone War, But At What Price?",
+     "summary": "The bear case on Apple: rising memory costs compress margins, while FY2028 Products gross margin is forecast at 38%, versus 36.5% in FY2027.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=2e372b65d512b883aa583efda2c2ab0b3b36a164ddac7669296fd9f9a1d37b89",
+     "datetime": 1798513443
+    },
+    {
+     "headline": "Pressure For Micron And SK Hynix, But A Boon For Apple? Pentagon Removes China’s Biggest DRAM Supplier From Military Blacklist",
+     "summary": "Apple has reportedly been testing CXMT's chips for devices sold in China.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=85ca1f03f25ce3e544d22ed6030bc762b34502dbe5ecf2b49bb7981452d89687",
+     "datetime": 1798510903
+    },
+    {
+     "headline": "S&P 500, Nasdaq Futures Slip As Geopolitics Take Centerstage —  BE, NVDA, ASML, AAPL, IONQ In Focus",
+     "summary": "President Donald Trump on Monday directed targeted military strikes against Cuba",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1ea6c5e4fe6da38763cf8e7405a7663d7fa03517a3c32ff58dc6ec143811c5ce",
+     "datetime": 1798503590
+    },
+    {
+     "headline": "AAPL Stock On Track To Be Top Gainer Among Mag7 In 2026; This Analyst Thinks Siri AI Could Decide Its 2027 Performance",
+     "summary": "Apple outperformed its peers in 2026, but sustaining that momentum will depend on Siri’s AI developments, analysts at Monness Crespi Hardt think.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=4868cb043c9b17386a4071cc0f5b2d27c1ca4f3eff274e42974f72ddccb2b07d",
+     "datetime": 1798499766
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-27",
+   "next_earnings": {
+    "date": "2027-01-27",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "quarter": 4,
+    "year": 2026,
+    "actual": 2.1,
+    "estimate": 2.03,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "period_returns": {
+    "week": 2.34,
+    "3m": 2.9,
+    "6m": 17.45,
+    "1y": 26.24,
+    "ytd": 27.15
+   },
+   "ath": {
+    "price": 360.83,
+    "date": "2026-11-13"
+   },
+   "analysis": "Apple zůstal prakticky beze změny, pokles jen o 0,10 % na 343,40 dolaru v úzkém rozpětí 341,63 až 345,18 dolaru, což ukazuje na relativní klid kolem akcie uprostřed turbulentnějšího dne pro ostatní technologické tituly. Technický pohled vidí klíčovou hranici kolem 348 dolarů, jejíž prolomení by posílilo případ pro další růst, zatímco pod 338,15 dolaru by scénář začal vypadat defenzivně. Zajímavým tématem je srovnání s Nvidií - analytik Brad Gerstner naznačuje, že Nvidia by mohla přejít na model opakovaných příjmů podobný tomu, co dříve udělal Apple, což nepřímo potvrzuje sílu obchodního modelu Applu jako vzoru pro odvětví. Apple je také zmiňován jako možný příjemce přesunu zákazníků od Nvidie k alternativním čipovým řešením, i když přímý dopad na Apple není zatím jasný. Zpráva o testování čínských DRAM čipů od firmy CXMT pro zařízení prodávaná v Číně by mohla pomoci zmírnit tlak na marže způsobený rostoucími cenami paměťových čipů. Poslední kvartální výsledky firmy překonaly odhady (EPS 2,1 vs. 2,03), což potvrzuje zdravou finanční kondici. Rizikem zůstává tlak na marže produktů kvůli rostoucím nákladům na paměti, s odhadem marže na úrovni 38 % ve fiskálním roce 2028 oproti 36,5 % v roce 2027. Earnings přijdou 27. ledna 2027 a analytici budou sledovat zejména vývoj kolem AI funkcí Siri, které podle některých názorů rozhodnou o výkonnosti akcie v roce 2027.",
+   "outlook": "neutral",
+   "sources": [
+    8,
+    5,
+    17,
+    3,
+    16
+   ]
+  },
+  {
+   "symbol": "MSFT",
+   "name": "Microsoft Corp.",
+   "quote": {
+    "symbol": "MSFT",
+    "price": 461.84,
+    "change_pct": -0.407564746727631,
+    "day_high": 465.3,
+    "day_low": 459.31,
+    "day_open": 465.3,
+    "time": 1798578000
+   },
+   "news": [
+    {
+     "headline": "Microsoft Stock: Azure's Lead Over Google Cloud Shrinks to $2.5 Billion",
+     "summary": "Shares move lower 0.29% as a projection has Microsoft's cloud business losing second place as soon as this quarter.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=7ce1701ab393717d1a1cb9c41cfc082508e3a57d4ed3d209686fd828b8d89739",
+     "datetime": 1798578512
+    },
+    {
+     "headline": "Amazon Stock (AMZN) Looks Cheap for a Cloud Business Growing This Fast",
+     "summary": "Amazon (AMZN) stock looks inexpensive given how quickly its cloud business is growing. Although the company is best known for e-commerce, most of its profit now comes from its cloud computing arm, Amazon Web Services (AWS), generating $17.8 billion, or roughly 63%, of Amazon’s $28.1 billion in Q3 2026 operating income, according to its Q3 earnings report. AMZN shares have had a strong run into the holidays and now sit just shy of their August 3 all-time closing high of $284.02, with an intraday",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=758bc164b6a5172fd4e20f28ed4bb880d543c4b925b4509ca1e68acca6431363",
+     "datetime": 1798577580
+    },
+    {
+     "headline": "Europe's Quantum Rule Puts D-Wave Machine Sales At Risk",
+     "summary": "The usual worry about D-Wave Quantum is whether its quantum computers will work well enough, soon enough. On its November 10 call, management raised a more down-to-earth problem: in Europe, government money for quantum computing has started to go only to European companies. We think that rule is the risk to watch, because machine sales are the part of D-Wave that management expects to matter more.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=eb7c615b1d53ce0540a933330edf6ef789bea339887c07a94f65483bdb6c6600",
+     "datetime": 1798575305
+    },
+    {
+     "headline": "What Is Hewlett Packard Enterprise (HPE) Proving With Its New Multicloud Software Win?",
+     "summary": "Hewlett Packard Enterprise (NYSE:HPE) is supplying its HPE Morpheus Software to power I-NET Corp's new multicloud management platform. The I-NET Corp platform supports large scale virtual machine migrations involving thousands of VMs across AWS, Microsoft Azure, and private infrastructure. The deployment includes unified control of access permissions and spend monitoring across public cloud services and on premises environments. HPE Morpheus Software underpinning I-NET Corp's multicloud...",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=f4a4f6e3b91197fa5595425bf6e313a3c5ccdd72f9f6458a36d9d6f561e1a7a3",
+     "datetime": 1798575003
+    },
+    {
+     "headline": "Google, AMD Reportedly Gain Ground On Nvidia As Huang Faces Washington Fallout",
+     "summary": "Big Tech buyers are increasingly exploring alternatives to Nvidia chips as CEO Jensen Huang deals with political scrutiny and leadership turmoil following his brief exit, Reuters reported.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=75b8add8e9bd4a6fa1334f529c68786a8eabd649d9db2f6c6efc36f3165f682a",
+     "datetime": 1798573137
+    },
+    {
+     "headline": "Is Rigetti Stock A Buy After Its Steep Fall?",
+     "summary": "Rigetti Computing builds quantum computers, and if you're thinking about buying the stock, you're paying today for sales that are mostly years away. On its November 10 call, management said it believes the industry is about three years from showing data center managers that quantum computers earn back their cost over ordinary computers. So how much does the stock charge you for each dollar Rigetti sells now.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=111683fad1094829dd550a1a09ee92f34a254ac123b77a7ef59cc5aaa8f8dffd",
+     "datetime": 1798572716
+    },
+    {
+     "headline": "How Deep Could Microsoft Stock's Next Fall Go?",
+     "summary": "Microsoft stock closed on Monday, December 28, about 17% below its November 2026 peak. Over the past month it lost about 5% while the S&P 500 gained about 3%, so a market-wide sell-off would come on top of this slide. If the whole market turns, how much more could Microsoft stock lose, and how long might you wait to get it back.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=40fea2ac5c327eb32eecdc7ed878fc4bddf04fbc38fa28c4305f57399a32f9bc",
+     "datetime": 1798571464
+    },
+    {
+     "headline": "ASP.NET to Shopify Migration Guide Released After .NET 8 and .NET 9 End of Support",
+     "summary": "Microsoft ended security fixes for .NET 8 and .NET 9 on Nov. 10, 2026, and .NET Framework 4.6.2 follows Jan. 12, 2027.An ASP.NET to Shopify migration carries catalogs, customers and order history across as data, while custom checkout code is rebuilt.Optimum7's guide addresses SQL Server exports, .aspx redirects and ERP feeds for nopCommerce, AspDotNetStorefront and custom stores. Miami, FL, Dec. 29, 2026 (GLOBE NEWSWIRE) -- Optimum7 published an ASP.NET to Shopify migration guide for stores runn",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=47fc700c40a2d1b2e8df8c5d7bd8a484c07adf40d41d20425ccbb119351db73d",
+     "datetime": 1798567200
+    },
+    {
+     "headline": "Why Does Nightview Capital Believe Microsoft’s (MSFT) AI Distribution Advantage Is Difficult to Replicate?",
+     "summary": "Nightview Capital, an investment management company, released its Q3 2026 investor letter for the Nightview Fund. The letter can be downloaded here. The firm compared the current artificial intelligence boom to Britain’s railway speculation in the 1840s, highlighting how correctly identifying transformative technologies does not necessarily translate into successful investments, particularly when valuations become excessive. […]",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=15a4079cbbfe7593fa3ef12fb7334b4d746a7383e31760cbb445b8e4299d8b5e",
+     "datetime": 1798562234
+    },
+    {
+     "headline": "Satya Nadella Admits Wondering if AI “Will Actually Leave People Better Off.” Microsoft Holders Want Proof Its Capex Pays",
+     "summary": "Key TakeawaysMicrosoft CEO Satya Nadella wrote that he sometimes wonders whether AI will leave people better off, even as Microsoft spends more than ever to build it. Microsoft’s capex nearly quintupled from fiscal 2022 to fiscal 2026, and analysts expect free cash flow to roughly halve in fiscal 2027.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2de0535f4dd871b8a4af7d78e113f939814203707211158f1b81b5aaa9188fc0",
+     "datetime": 1798557678
+    },
+    {
+     "headline": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
+     "summary": "Money keeps fleeing tech just as a new chip export law lands, while a surprisingly calm VIX hides a deeper shift underneath. Before the final week of 2026 unfolds, find out who is quietly winning and why.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b75100ee660dee8ac51416fb37349e83dc227a0e4ad3d7f0d232c53ff322e54c",
+     "datetime": 1798554537
+    },
+    {
+     "headline": "The Zacks Analyst Blog Highlights Anthropic, Meta Platforms, Alphabet and Microsoft",
+     "summary": "ANT surges 47.5% in a month on growing AI adoption, but stretched valuation, rising compute costs and declining earnings estimates warrant caution.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=7081534d5f9244167592bf587238ed1527b0a23e8ac4c05f530275a8a3c9915b",
+     "datetime": 1798548660
+    },
+    {
+     "headline": "3 long-term tech stocks to buy and hold through AI uncertainty",
+     "summary": "Investing.com -- A screen of US tech stocks with market caps above $100B, ROIC above 15%, five-year revenue CAGR above 10%, and debt/equity below 100% returned 17 matches. Three stand out for a 5+ year hold: Microsoft (MSFT) and Alphabet A (GOOGL) as the core, and Broadcom (AVGO) as the higher-growth, higher-risk option. These are screen-based candidates, not recommendations. Screener figures are snapshots and may lag live prices.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=2750ca4bf9f67f57c18797cccc76516ad7479e133b4aad993edea34424768606",
+     "datetime": 1798545799
+    },
+    {
+     "headline": "Alphabet Has “Never Been This Cheap.” Its Cloud and TPU Growth Make That Hard to Justify",
+     "summary": "Key TakeawaysTrendSpider says Google has “NEVER been this cheap. ” Its chart uses trailing P/E, which paper gains on stakes like SpaceX have pushed down to 15x.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=f455af3faaaa48607b419117a116768130b616cd81260bc5bb920aea3dc3eea6",
+     "datetime": 1798541424
+    },
+    {
+     "headline": "Ray Dalio Says Humans Have ‘Invented a New Species’ With AI, Warns It Will ‘Probably Be More Intelligent and More Powerful Than Man’",
+     "summary": "Ray Dalio says AI is a new species that will probably be smarter than humans",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=7b7f57f0355b959ca535b7107541064f7939861da14f017ef6754588dfa8ac04",
+     "datetime": 1798535161
+    },
+    {
+     "headline": "Invesco Global Fund Q3 2026 Portfolio Update",
+     "summary": "Invesco Global Fund's Class A shares trailed the MSCI ACWI Growth Index.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=5e4be8a3bf3da46b12b9675d19f5b1d1af64e888b64a374a1591d89c9432bbe1",
+     "datetime": 1798532100
+    },
+    {
+     "headline": "Nvidia Can Survive Jensen Huang Scandal, but Its Customers Google and Amazon Building Custom Chips Pose Bigger Threat, Says Dan Niles",
+     "summary": "Nvidia can withstand the Jensen Huang scandal, but customers building rival chips pose a bigger danger, Dan Niles said.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=ec02520114c3bb685a478969ea42534d507ee46ef42490b1e84d0f3bae4af713",
+     "datetime": 1798526746
+    },
+    {
+     "headline": "Nvidia Will Reportedly Spend Its Full $227 Billion Buyback in 5 Quarters, About 1.6x Apple’s Record Pace. Time to Buy?",
+     "summary": "Key TakeawaysNvidia plans to spend the $227 billion left on its buyback over the next five quarters, at a pace about 1. 6x Apple’s record quarter.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=218eb642ed78903a87afe4d15bc6c81f42063809bc27e83dba6afc31b7c12528",
+     "datetime": 1798521237
+    },
+    {
+     "headline": "Open-Source AI Won't Win on Economics but Sets the 'Pace' for Anthropic and OpenAI, Says Daniel Newman, Calls Frontier Labs 'Arsonists' and 'Fire Department'",
+     "summary": "Open-source models will never dominate the economics of AI, but the industry should not be left to police itself, Daniel Newman said.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=9e660614f3a45c5bb844e725dd149d94e9b36d623b736d98d5a32a4b44fd0a17",
+     "datetime": 1798518844
+    },
+    {
+     "headline": "Microsoft CEO pours cold water on Wall Street’s biggest bet",
+     "summary": "One candid post challenges Silicon Valley’s favorite narrative.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=7c1c7ed9d718454f4e0b7b53d5549e28bee567f7c5cac1ed03c3d51e92ed6b80",
+     "datetime": 1798506180
+    }
+   ],
+   "note": null,
+   "earnings_date": "2027-01-26",
+   "next_earnings": {
+    "date": "2027-01-26",
+    "hour": ""
+   },
+   "last_earnings": {
+    "date": "2026-09-30",
+    "quarter": 1,
+    "year": 2027,
+    "actual": 4.89,
+    "estimate": 4.82,
+    "beat": true
+   },
+   "week_change_pct": null,
+   "period_returns": {
+    "week": 3.2,
+    "3m": -6.29,
+    "6m": 24.79,
+    "1y": -4.38,
+    "ytd": -3.51
+   },
+   "ath": {
+    "price": 559.15,
+    "date": "2026-11-04"
+   },
+   "analysis": "Microsoft klesl o 0,41 % na 461,84 dolaru v rozpětí 459,31 až 465,30 dolaru a akcie je nyní asi 17 % pod svým listopadovým maximem, což za poslední měsíc znamená ztrátu kolem 5 %, zatímco širší trh (S&P 500) za stejné období posílil o zhruba 3 %. Významnou negativní zprávou je odhad, že náskok cloudové divize Azure před Google Cloud se zúžil na jen 2,5 miliardy dolarů a Microsoft by mohl už v tomto čtvrtletí přijít o druhé místo na trhu cloudových služeb. Citlivě vnímaným momentem bylo i veřejné přiznání CEO Satyi Nadelly, že sám přemýšlí, zda AI nakonec lidem skutečně pomůže, což kontrastuje s enormními investicemi firmy do AI infrastruktury (capex se podle zpráv téměř zpětinásobil). Pozitivní zprávou jsou poslední kvartální výsledky, které překonaly odhady (EPS 4,89 vs. 4,82), což potvrzuje, že firma zatím dokáže své vysoké investice finančně unést. Analytici z Nightview Capital nicméně zdůrazňují, že distribuční výhoda Microsoftu v AI (přes Office, Windows a Azure) je obtížně napodobitelná konkurencí. Rizikem zůstává zpomalující růst cloudové divize vůči agresivně rostoucímu Google Cloud a potenciální zklamání investorů z návratnosti masivních investic do AI. Earnings přijdou 26. ledna 2027 a budou klíčové pro potvrzení, zda vysoké investice do AI infrastruktury přinášejí odpovídající růst tržeb. Krátkodobě je třeba sledovat vývoj podílu na cloudovém trhu a případné další komentáře vedení k návratnosti AI investic.",
+   "outlook": "loss",
+   "sources": [
+    0,
+    6,
+    9,
+    15,
+    8
+   ]
+  },
+  {
+   "symbol": "VUAA",
+   "name": "S&P 500 (přes SPY)",
+   "quote": {
+    "symbol": "SPY",
+    "price": 736.27,
+    "change_pct": -0.31276232770993784,
+    "day_high": 738.67,
+    "day_low": 734.55,
+    "day_open": 737.67,
+    "time": 1798578000
+   },
+   "news": [
+    {
+     "headline": "The S&P 500 Curse? 2026’s New Members Are Down 6% on Average",
+     "summary": "Axiom is about to join the S&P 500, and the index keeps adding stocks right after their biggest runs. Does that timing quietly cost SPY owners, or is the real damage happening somewhere investors rarely look?",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=277b0e87514d654488ca547724603fe03a9b34f0265a491017ac3ce067f6e9b5",
+     "datetime": 1798579952
+    },
+    {
+     "headline": "How Long Can a Comeback Take? $1,000 in Harley-Davidson From 2006 Is Still Worth Less Than $800 After a More Than 50% Rally This Year",
+     "summary": "Harley-Davidson survived a credit crunch, tariff fights and a bankrupt electric spinoff, and its new CEO has the stock roaring. Yet two decades of patient holders still sit underwater while the S&P 500 soared. Can the next chapter finally close the gap?",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=d33cd3d7b69df05d92115fd3419b0e47a154df8bbae439f8376024c46d47cb01",
+     "datetime": 1798572498
+    },
+    {
+     "headline": "Microsoft Turned $1,000 Into More Than $7,300 in 10 Years Before Counting Dividends",
+     "summary": "Microsoft rebuilt itself around the cloud and AI, and long-term holders cashed in. Yet the past year has punished new buyers while a $170 billion spending plan raises a nagging question about who actually profits from it.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b28ff83477a21809b2918305b3d6ea94d3ec26c0153f7bcac88adfebf459c4cb",
+     "datetime": 1798570022
+    },
+    {
+     "headline": "Southwest Airlines Has Gone Nowhere in a Decade. $1,000 Invested in 2016 Is Still Worth About $1,000",
+     "summary": "Grounded jets, a pandemic, a holiday meltdown and an activist investor all hit Southwest, and now a bold new playbook is finally showing up in earnings. One thing could still undo it, and it burns at the pump.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=0b29e8474cbb057dd09a46bca67dd399330e2765b9e67c018bfd88c63ac3eb17",
+     "datetime": 1798569440
+    },
+    {
+     "headline": "S&P 500 Outlook For 2027: Don't Count The Bull Market Out Yet",
+     "summary": "The bull case for the S&P 500: Warshâs appointment is a net positive, while dollar strength and falling gold and Bitcoin suggest confidence in U.S.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=cf5e7c914315d455091846ad8a28d98654134a0bb6076deb3809e134af0ca022",
+     "datetime": 1798565291
+    },
+    {
+     "headline": "Elliott Wanted to Break Up Phillips 66. The Stock Has More Than Doubled Since",
+     "summary": "Elliott's push to dismantle Phillips 66 fell short, yet the stock soared anyway. Record refining margins now fuel huge buybacks, but a single geopolitical development could erase the windfall and test whether the integrated structure Elliott attacked was the smarter bet.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=a3127a0d22aead99dd916b27f64d024f2c79424b70e3b7e8584e6a5949db9cd9",
+     "datetime": 1798562547
+    },
+    {
+     "headline": "Merck's Cancer Drug Loses Its Patent In 2028. Sell?",
+     "summary": "If you own Merck, half of your company's sales come from one cancer drug. It is called Keytruda. Its main US patent ends in December 2028, and Merck says cheaper copies could start then.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=783437a9a195abd6f4572be5e1bedf5f02435e627495925ac928ea3160a890b0",
+     "datetime": 1798562106
+    },
+    {
+     "headline": "MercadoLibre Stock Is 42% Off Its High, and an Insider Is Buying",
+     "summary": "A director put $5 million of his own money into MercadoLibre, then watched it sink underwater within days. Brazil's new tax law, a thinning margin, and a swelling loan book now decide whether his bet pays off.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1315257108fb858cd78126cc0999c4ff442dbfbdeab2b0bd13943408ed10819d",
+     "datetime": 1798560753
+    },
+    {
+     "headline": "Case-Shiller Moderates, and Notes on Export Controls Act",
+     "summary": "Headline on the Case-Shiller 20-city month-over-month report is +0.2%, a decent bounce-back from the -0.5% reported the previous week.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=23cef8dd946af4e4e4ce5a774366a5d241c560d2568b04a748c1b3481a202284",
+     "datetime": 1798554780
+    },
+    {
+     "headline": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
+     "summary": "Money keeps fleeing tech just as a new chip export law lands, while a surprisingly calm VIX hides a deeper shift underneath. Before the final week of 2026 unfolds, find out who is quietly winning and why.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=b75100ee660dee8ac51416fb37349e83dc227a0e4ad3d7f0d232c53ff322e54c",
+     "datetime": 1798554537
+    },
+    {
+     "headline": "VIX Today: What Wall Street’s Fear Gauge Is Telling Investors Before the Opening Bell",
+     "summary": "Fear drained out of Wall Street in just two weeks, and a holiday-thinned market now faces an afternoon Fed release that could test whether the calm is real. Options traders are watching one threshold closely.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=3db3fa15901e26cb5bec30e9fd7e9aeb4cc836a8792d7de013b5e1ef0eddb388",
+     "datetime": 1798554309
+    },
+    {
+     "headline": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
+     "summary": "Nvidia is dragging the indexes into the final week of the year, yet one sector keeps pulling in buyers while the fear gauge sleeps. Find out who is quietly winning as Washington keeps chip stocks guessing.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=1e7b288c5add9edf2083de00e59001a11d2a1c9926fe454efdaba8831e3ec0c1",
+     "datetime": 1798553937
+    },
+    {
+     "headline": "4 S&P 500 Healthcare Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
+     "summary": "The broad market rose in 2026, but several large healthcare dividend stocks fell behind. The S&P 500 returned 8.24% from December 31, 2025, through December 29, 2026. Over the same stretch, Zoetis (NYSE:ZTS) lost 31.84%, Abbott Laboratories (NYSE:ABT) fell 11.9%, The Cigna Group (NYSE:CI) slipped 1.37%, and CVS Health (NYSE:CVS) gained only 3.64%. All four […]",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=77f43e588501ccf8d5a8fe6c660b8c396ef9cc988d151df846e6e2027ab60ff4",
+     "datetime": 1798549512
+    },
+    {
+     "headline": "Wall Street Sees a Fifth Straight Up Year for the S&P 500. The Last Fifth Year Was 2007",
+     "summary": "Strategists see nothing but upside for 2027, yet the last time stocks strung together this many winning years, the celebration ended badly. A rising-rate Fed and two key dates could decide whether history repeats.",
+     "source": "Yahoo",
+     "url": "https://finnhub.io/api/news?id=33cbafceb99c3c16c2d47993138a9d3a1bf0fe6fc48ef425d1af2ce9b9893182",
+     "datetime": 1798545749
+    },
+    {
+     "headline": "Why Jefferies Says the Cuba Strike Is Only the First Signal for Markets",
+     "summary": "Jefferies says the U.S. strike on Cuba keeps the geopolitical premium high, even as SPY barely moved and miner Sherritt soared 92%.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=77fd489250aff3d216ef39ea261e545d03211486ec8e46720f7aa74e499f8375",
+     "datetime": 1798540557
+    },
+    {
+     "headline": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Slip as Trump Faces Backlash on Cuba Attacks — IONQ and SKHY in Focus (UPDATED)",
+     "summary": "U.S. stock futures were lower on Tuesday, as the Dow Jones, S&amp;P 500, and Nasdaq 100 index futures fell, following Monday&#39;s lower close.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=b405c33c221764fc79f20faf877a17430555a3624dfa97c94fc822ea515d7a15",
+     "datetime": 1798537020
+    },
+    {
+     "headline": "2027 S&P 500 Market Outlook: Earnings Growth May Not Be Enough",
+     "summary": "The bear case on the S&P 500: rates could outweigh approximately 13% 2027 earnings growth; Meta spent 86% of nine-month operating cash flow on capex.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=a6cce61e6571eceaceb6d19337824399a5b0e8ec171ce543cd3e97614729ca7a",
+     "datetime": 1798529849
+    },
+    {
+     "headline": "Two AI Software Stocks I'd Own With Treasuries Yielding 5%",
+     "summary": "The bull case for ServiceNow and Adobe: cash generation supports both, with ServiceNow's sticky workflows and Adobe's non-creative growth.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=f59e0ac79186db94d21ca36d8a223a93f94a44d0a76edef7a627e8456595eae2",
+     "datetime": 1798518544
+    },
+    {
+     "headline": "‘Still a Bull Market’: Ryan Detrick Sees These 4 Sectors Beating Tech in 2027, Says Gold Could Get a Surprise Boost on Dollar Weakness",
+     "summary": "Ryan Detrick says the bull market “isn’t over” and sees four sectors collectively outperforming tech over the next two years.",
+     "source": "Benzinga",
+     "url": "https://finnhub.io/api/news?id=df7ebb4e01267ec3d4e187ba7c61ed400d49a2903f679e72b64c253303bac030",
+     "datetime": 1798514926
+    },
+    {
+     "headline": "AI Data Center Mania Blows Out Trade Deficit",
+     "summary": "The trade deficit in goods hit a new all-time worst in November of $163 billion, $71 billion worse than a year ago, according to preliminary data from the Census Bureau.",
+     "source": "SeekingAlpha",
+     "url": "https://finnhub.io/api/news?id=791d3161cfe3f009614e9f6021a9566f6105aa7822b7000f64d6d8b373fc6b7a",
+     "datetime": 1798504200
+    }
+   ],
+   "note": "VUAA je evropský ETF na S&P 500 (LSE/Xetra), Finnhub free tier ale evropské burzy nepodporuje. Cena a novinky jsou proto z amerického ETF SPY, který sleduje stejný index 1:1.",
+   "earnings_date": null,
+   "next_earnings": null,
+   "last_earnings": null,
+   "week_change_pct": null,
+   "period_returns": {
+    "week": 1.77,
+    "3m": -3.51,
+    "6m": 0.91,
+    "1y": 7.22,
+    "ytd": 8.55
+   },
+   "ath": {
+    "price": 781.62,
+    "date": "2026-10-06"
+   },
+   "analysis": "Americký index S&P 500 (jehož vývoj VUAA kopíruje) uzavřel mírným poklesem o 0,31 % na hodnotě 736,27 bodu v rozpětí 734,55 až 738,67, v kontextu širšího oslabení technologických akcií kvůli nejistotě kolem čipových exportů. Analytici od Wall Street nicméně většinově očekávají pátý rok růstu indexu v řadě, i když historická paralela s rokem 2007, kdy podobná série skončila krizí, vybízí k opatrnosti. Index VIX (měřítko nervozity trhu) zůstává překvapivě nízko, což může naznačovat buď skutečný klid, nebo podceňování rizik před klíčovými zprávami od Fedu. Geopolitická rizika spojená s úderem na Kubu zatím trh příliš nerozhýbala, byť podle Jefferies zůstává geopolitická riziková prémie zvýšená. Obchodní deficit USA v listopadu dosáhl rekordních 163 miliard dolarů, částečně kvůli enormním investicím do AI datacenter, což je dlouhodobě sledovaný makroekonomický signál. Zajímavým detailem je, že nově přidané akcie do S&P 500 v roce 2026 v průměru klesly o 6 %, což ukazuje na riziko nákupů „na vrcholu“ při zařazení do indexu. Výhled pro rok 2027 zůstává smíšený - někteří stratégové vidí růst tažený hlavně umělou inteligencí jako riziko koncentrace, zatímco jiní čekají, že se do popředí dostanou jiné sektory než technologie. Pro dlouhodobého držitele ETF jako VUAA je klíčové sledovat, zda se současná koncentrace zisků v AI sektoru nestane zdrojem větší volatility v roce 2027.",
+   "outlook": "neutral",
+   "sources": [
+    0,
+    12,
+    10,
+    18
+   ]
+  }
+ ],
+ "macro_news": [
+  {
+   "headline": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation - Reuters",
+   "summary": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTEd1ZGJyaTBFdUxJMlFyZVBPWE9SNDAxWTAtbHlmdXF0X1FXVE5ZT0VDRllQS2FzXzRGMnFzYmpIdENnazlUSzFJdTg4NW1PQW0wRmNxWm5BaDZNa0tlYTNLQ3dUVVpWZ1JPbmpOMFpGQ0laNkVsc3RLbTRmN0FIbjhzY1lUZlZrOW9Dd3BKRWk0a3RUYnVTaDRjYjdNUDMtUzZYVXBkR3Y?oc=5",
+   "datetime": 1798582443
+  },
+  {
+   "headline": "Two Arizona Air National Guard fighter jets collide on Tucson runway - Reuters",
+   "summary": "Two Arizona Air National Guard fighter jets collide on Tucson runway  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUVFFQndlUXdrenNRcEtrSWtrS1RTTzR6T0dJeWNTX0NiWWFZNWQyVlUwZEVXM1BRX1NPUENDNkkyNHJOWnpIN01xcUVJYUtLTEo4NnlkbGl5ZUdROU9nMHNCeFBxTUxLdjB0V2dXdm9sT2hNNnNySTBIWlJKSVc4X2JRQlVQUUFaZHNCZnZ1SGxsMmQwREpYZ0tVR2p1QkhPWGJ0YVJPT05zcExSVzdvV0xZbFM?oc=5",
+   "datetime": 1798581142
+  },
+  {
+   "headline": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say - Reuters",
+   "summary": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5",
+   "datetime": 1798580623
+  },
+  {
+   "headline": "At least five people killed in Russian strikes on Ukraine's Zaporizhzhia, governor says - Reuters",
+   "summary": "At least five people killed in Russian strikes on Ukraine's Zaporizhzhia, governor says  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMWhUb2ZmcnFxb2VyVFhlaU5JYk1EaGxtQ29IRGJicmltcUlHcm11SVhJQktrX2FqTUk3aENiZ2xSZm5UU3ZsdnA2b05sa0tBMTFyaHlPT0w1Tk0zX01VeWxJV3drSFRUZVlpY2h5VWoxdXJjM3hCMG44cXRXZ0EtWUlzd1JIY1BTeUl4eV9YVzRIUXljOGZYXzdsVmxVUDc2X3Y4anYzSWRuTXh4UnhmZHJUam5nUjV0Um9rdUFaZU12UlE?oc=5",
+   "datetime": 1798580050
+  },
+  {
+   "headline": "Trump faces mounting questions over Cuba strikes as US considers next moves - Reuters",
+   "summary": "Trump faces mounting questions over Cuba strikes as US considers next moves  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHBqYWV3SklKbU53TC10N1R2RU5pYldDVTRHUHpiVl9MSllwRWRSa0Roa190WVA5ZTROQUYySHE0TmxoemVadVhsQ19kWnFteDhmclNtX05mQ3h1a0Z6NUo5N3Y5ZkhJM1VubDZOMWpLR2dXSFowU0paQ3JSMDVFVzNjYmlybVEyX1JiUDRRcVhzOGppRWdzVnV0Sm9Pb1k2M0JKV0h1TlhsLXhrSEtsNHNYek56cEk0NnBoRGF1Zw?oc=5",
+   "datetime": 1798579542
+  },
+  {
+   "headline": "US lawmakers, experts question Trump's claim of \"deadly threat\" from Cuba - Reuters",
+   "summary": "US lawmakers, experts question Trump's claim of \"deadly threat\" from Cuba  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNmo1a2RXU2x3aUo3UHhTYzB4ZVZUeFMxYUVZTDZ6X1NkRnl3TlBId2tkaXZxSVVGWUVWUVk4VHdFRkd5Z1VkQTA2U1BEcGJIYWZJVl9SaGVFYTQ0Y0ZKZ21GWGhkZWFPcnFhSURTeFYxYlZnOHlTb05GQ29xTDRPdHNlWTlncWpxcG51WE1SaHowTlN5WnI1eHJ2cjNBekJja190VlpGUXAza3BZS0NLNWJkdWc?oc=5",
+   "datetime": 1798576725
+  },
+  {
+   "headline": "Canada's New Stratus Energy secures majority stakes in two Venezuela oil contracts - Reuters",
+   "summary": "Canada's New Stratus Energy secures majority stakes in two Venezuela oil contracts  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQOVNjNUg2M0REUmJhdm9VR0FTczVUNW5EelNIZ0V6VHZlcjNBbDFUTXJJdVNuVWFlMk9JdDJuZWFUSTNqUVFLTHc0UVc4TFR2dGwzcFU1SEp1N2NvdjJnZUtuRVFnOGFPN25JRXBPSC10SVF2cEFIQ3dJTV9iTld0NS1kOElXQ2s3cnJEVVl3V2tVaWZjX0JqRTVTQ1hVUWtDWnM5VkxuV0NCd29IcmhrOUR4NVk3WnhlTFVZUmFCVzVJeVRKU2hJWWN3?oc=5",
+   "datetime": 1798574504
+  },
+  {
+   "headline": "Oil prices dip despite Gulf tanker attacks - Reuters",
+   "summary": "Oil prices dip despite Gulf tanker attacks  Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
+   "datetime": 1798574077
+  }
+ ],
+ "macro": [
+  {
+   "time": "23:14",
+   "title": "Šéfové AI firem včetně Muska a Altmana budou čelit Kongresu kvůli regulaci",
+   "body": "Demokraté v americkém Kongresu svolávají slyšení s šéfy předních AI firem, mimo jiné s Elonem Muskem a Samem Altmanem, v rámci snahy o přísnější regulaci umělé inteligence. Slyšení by se mělo odehrát začátkem února 2027 a může ovlivnit regulační prostředí pro celý sektor. Investoři budou sledovat, zda z jednání vzejdou konkrétní legislativní návrhy, které by mohly zasáhnout tempo investic do AI infrastruktury. Téma zapadá do širšího příběhu rostoucí politické pozornosti vůči technologickým gigantům.",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTEd1ZGJyaTBFdUxJMlFyZVBPWE9SNDAxWTAtbHlmdXF0X1FXVE5ZT0VDRllQS2FzXzRGMnFzYmpIdENnazlUSzFJdTg4NW1PQW0wRmNxWm5BaDZNa0tlYTNLQ3dUVVpWZ1JPbmpOMFpGQ0laNkVsc3RLbTRmN0FIbjhzY1lUZlZrOW9Dd3BKRWk0a3RUYnVTaDRjYjdNUDMtUzZYVXBkR3Y?oc=5",
+   "source": "Reuters"
+  },
+  {
+   "time": "22:43",
+   "title": "Trump byl informován o izraelské zpravodajské zprávě o dronové hrozbě z Kuby",
+   "body": "Podle exkluzivní zprávy agentury Reuters byl prezident Trump briefován izraelskou zpravodajskou službou o možné dronové hrozbě vycházející z Kuby. Tato informace přichází v době, kdy americké údery na Kubu vyvolávají otázky o dalších krocích administrativy. Zpráva zvyšuje geopolitické napětí, které zatím trhy vnímají poměrně klidně. Je ale důležitým dílkem skládačky pro pochopení motivace za nedávnými vojenskými akcemi USA.",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5",
+   "source": "Reuters"
+  },
+  {
+   "time": "22:25",
+   "title": "Trump čelí rostoucím otázkám ohledně úderů na Kubu, USA zvažují další kroky",
+   "body": "Prezident Trump čelí sílícímu tlaku ohledně vojenských úderů na Kubu, přičemž americká vláda nyní zvažuje další možné kroky. Americkí zákonodárci a experti zpochybňují tvrzení o „smrtelné hrozbě“ z Kuby, kterým administrativa zásah zdůvodnila. Situace přidává na geopolitické nejistotě, byť trh na ni zatím reaguje jen mírně. Jefferies upozorňuje, že tato rizika budou pravděpodobně přetrvávat i v příštích týdnech.",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHBqYWV3SklKbU53TC10N1R2RU5pYldDVTRHUHpiVl9MSllwRWRSa0Roa190WVA5ZTROQUYySHE0TmxoemVadVhsQ19kWnFteDhmclNtX05mQ3h1a0Z6NUo5N3Y5ZkhJM1VubDZOMWpLR2dXSFowU0paQ3JSMDVFVzNjYmlybVEyX1JiUDRRcVhzOGppRWdzVnV0Sm9Pb1k2M0JKV0h1TlhsLXhrSEtsNHNYek56cEk0NnBoRGF1Zw?oc=5",
+   "source": "Reuters"
+  },
+  {
+   "time": "15:33",
+   "title": "Case-Shiller index bydlení ukázal mírné zlepšení",
+   "body": "Nejnovější údaje z indexu cen bydlení Case-Shiller ve 20 městech ukázaly meziměsíční růst o 0,2 procenta, což je zlepšení oproti předchozímu poklesu o 0,5 procenta. Jde o drobný, ale sledovaný signál pro stav americké ekonomiky a nemovitostního trhu. Takové makroekonomické ukazatele mohou ovlivnit očekávání ohledně budoucích kroků centrální banky. Spolu s dalšími daty pomáhají investorům odhadovat, zda ekonomika míří k měkkému přistání.",
+   "url": null,
+   "source": null
+  }
+ ],
+ "macro_analysis": "",
+ "tips": [
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "tag": "AI čipy alternativa",
+   "reason": "Broadcom těží z trendu, kdy velcí zákazníci hledají alternativy k Nvidii a investují do vlastních AI čipů, na jejichž vývoji se Broadcom podílí. Několik zdrojů jej řadí mezi favority pro rok 2027 v AI sektoru."
+  },
+  {
+   "ticker": "VRT",
+   "name": "Vertiv Holdings Co",
+   "tag": "infrastruktura datacenter",
+   "reason": "Vertiv by mohl profitovat z přechodu Mety a Amazonu na modulární, rychleji stavěné datacentra, což podle analýzy SemiAnalysis činí akcii potenciálně podhodnocenou."
+  },
+  {
+   "ticker": "BE",
+   "name": "Bloom Energy Corporation",
+   "tag": "energetika pro AI",
+   "reason": "Mizuho označilo Bloom Energy za svůj top tip pro rok 2027 jako energetickou alternativu k přímým sázkám na AI hardware, zatímco zároveň snížilo důvěru v Nvidii a Micron."
+  },
+  {
+   "ticker": "PSX",
+   "name": "Phillips 66",
+   "tag": "mimo tech sektor",
+   "reason": "Akcie více než zdvojnásobila svou hodnotu díky rekordním maržím v rafinaci navzdory tomu, že se aktivistickému investoru Elliottovi nepodařilo prosadit rozdělení firmy, což ukazuje sílu mimo technologický sektor."
+  }
+ ],
+ "glossary": {
+  "term": "Capex",
+  "explanation": "Capex (z anglického „capital expenditures“, tedy kapitálové výdaje) jsou peníze, které firma investuje do dlouhodobého majetku, jako jsou továrny, stroje nebo datacentra. Čím víc firma do capexu investuje, tím větší růst zpravidla očekává, ale zároveň to na nějakou dobu snižuje její volnou hotovost."
+ },
+ "weekly_recap": null
+}
