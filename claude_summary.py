@@ -111,6 +111,7 @@ OBECNÉ MAKRO NOVINKY:
 POŽADOVANÝ VÝSTUP - vrať POUZE validní JSON objekt (žádný text před ním ani za ním, žádné ```značky) s těmito klíči:
 
 1. "telegram_message" (string): Zpráva pro Telegram v češtině, formát:
+   - Začni rovnou odstavcem první akcie. Nadpis ani datum na začátek nepiš, doplní je program.
    - Pro každou akcii odstavec: symbol tučně, cena, % změna a denní rozpětí, emoji odhad dopadu (📈 růst / 📉 pokles / ⏸️ neutrálně) a 2-4 věty proč (na základě novinek, jinak pohybu ceny). Pokud známe změnu za ~7 dní, zmiň ji. Pokud se blíží earnings, upozorni na ně (⚠️ + datum + že kolem výsledků bývá zvýšená volatilita).
    - Pokud je u akcie "Poznámka", stručně ji zmiň, nezabíhej do detailu.
    - Odstavec "🌍 <b>Makro</b>": dopad obecných zpráv na trh, 3-5 vět.
@@ -227,6 +228,11 @@ def _is_damaged(text):
     return plain.endswith(" ") or plain.rstrip()[-1] not in '.!?…)“”"'
 
 
+def _strip_heading(text):
+    """Odstraní nadpis "Přehled trhu", kdyby ho Claude přesto přidal (už ho dává main.py)."""
+    return re.sub(r"^\s*[^\n]*Přehled trh[^\n]*\n+", "", text)
+
+
 def _is_telegram_damaged(text, symbols):
     # "Pojem dne" je poslední odstavec - když chybí, zpráva není celá.
     return (
@@ -300,7 +306,9 @@ def _ask_claude(prompt, symbols):
     for block in message.content:
         if block.type == "text":
             try:
-                return json.loads(block.text)
+                output = json.loads(block.text)
+                output["telegram_message"] = _strip_heading(output["telegram_message"])
+                return output
             except json.JSONDecodeError as error:
                 print(f"[claude] Odpověď není platný JSON: {error}")
     return None

@@ -66,10 +66,13 @@ def main():
     print(f"Generuji shrnutí přes Claude API... (týdenní recap: {weekly_recap})")
     ai_output = claude_summary.generate_summary(stocks, macro_news, weekly_recap)
 
-    local_time = datetime.now().strftime("%d.%m.%Y %H:%M")
-    header = f"📊 <b>Přehled trhu — {local_time}</b>\n\n"
-    footer = f'\n\n📎 <a href="{WEB_URL}">Podrobnosti a grafy na webu</a>'
-    message = header + ai_output["telegram_message"] + footer
+    # Servery GitHubu běží v UTC, zpráva má ukazovat český čas.
+    local_time = now.astimezone(claude_summary.PRAGUE).strftime("%d.%m.%Y %H:%M")
+    header = (
+        f"📊 <b>Přehled trhu — {local_time}</b>\n"
+        f'📎 <a href="{WEB_URL}">Podrobnosti a grafy na webu</a>\n\n'
+    )
+    message = header + ai_output["telegram_message"]
     if ai_output.get("weekly_recap"):
         message += "\n\n🗓 <b>Týdenní rekapitulace</b>\n" + ai_output["weekly_recap"]
 
