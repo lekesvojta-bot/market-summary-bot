@@ -156,39 +156,33 @@
   }
 
   /* ---------- Day summary ---------- */
+  /* One line per stock: change on the day and the next earnings */
   .summary-grid{
-    display:grid;
+    padding:var(--space-2) var(--space-3);
     background:var(--color-card);
     border:1px solid var(--color-border);
     border-radius:var(--radius-md);
   }
-  .summary-col{ padding:var(--space-4) var(--space-3); min-width:0; }
-  .summary-col + .summary-col{ border-top:1px solid var(--color-border); }
-  .summary-col h3{ margin-bottom:var(--space-2); }
-  .summary-row{
-    display:flex;
-    justify-content:space-between;
+  .summary-row, .summary-head{
+    display:grid;
+    grid-template-columns:3.75rem 4.25rem 1fr;
     align-items:center;
     gap:var(--space-2);
-    min-height:var(--tap);
-    color:var(--color-text);
-    text-decoration:none;
     white-space:nowrap;
   }
-  .summary-row + .summary-row{ border-top:1px solid var(--color-border); }
-  .summary-row b{ color:var(--color-text-strong); }
+  .summary-row{ min-height:34px; border-top:1px solid var(--color-border); color:var(--color-text); font-size:var(--text-sm); text-decoration:none; }
+  .summary-head{ min-height:28px; color:var(--color-text-muted); font-size:var(--text-xs); }
+  .summary-row > :last-child, .summary-head > :last-child{ text-align:right; }
+  .summary-row b{ color:var(--color-text-strong); font-size:var(--text-base); }
+  .summary-row .none{ color:var(--color-text-muted); }
   a.summary-row:hover b{ color:var(--color-accent); }
-  /* Changes since an earlier run */
-  .changes:not([hidden]){ margin-top:var(--space-5); }
-  .changes h3{ margin-bottom:var(--space-2); }
-  .changes ul{ margin:0; padding:0; list-style:none; }
-  .changes li + li{ border-top:1px solid var(--color-border); }
-  .changes a, .changes .none{ display:block; padding:10px 0; min-height:var(--tap); color:var(--color-text); text-decoration:none; }
-  .changes b{ color:var(--color-text-strong); }
-  .changes a:hover b{ color:var(--color-accent); }
+  .summary-part + .summary-part .summary-head{ display:none; }
+  .summary-part + .summary-part{ border-top:1px solid var(--color-border); }
+  .summary-part + .summary-part .summary-row:nth-child(2){ border-top:none; }
 
   .pct{
-    padding:2px var(--space-2);
+    justify-self:start;
+    padding:1px 6px;
     border-radius:var(--radius-sm);
     color:var(--color-text-strong);
     font-size:var(--text-sm);
@@ -196,6 +190,7 @@
   }
   .pct.up{ background:var(--color-gain-solid); }
   .pct.down{ background:var(--color-loss-solid); }
+  .pct.flat{ background:var(--color-surface); }
 
   /* ---------- Weekly recap ---------- */
   #recapBody p{ max-width:65ch; font-size:1.125rem; line-height:1.6; }
@@ -433,17 +428,15 @@
   .day-runs p{ margin-bottom:var(--space-3); }
 
   /* ---------- Larger screens ---------- */
-  @media (min-width:360px){
-    .summary-grid{ grid-template-columns:1fr 1fr; }
-    .summary-col:nth-child(2){ border-top:none; border-left:1px solid var(--color-border); }
-    .summary-col.wide{ grid-column:1 / -1; }
-  }
   @media (min-width:768px){
     .wrap{ padding:0 var(--space-5); }
     section{ padding:var(--space-6) 0; }
     .masthead{ flex-direction:row; justify-content:space-between; align-items:flex-end; padding:var(--space-7) 0 var(--space-5); }
     .masthead .meta{ text-align:right; white-space:nowrap; }
-    .summary-col{ padding:var(--space-4); }
+    .summary-grid{ display:grid; grid-template-columns:1fr 1fr; column-gap:var(--space-7); padding:var(--space-2) var(--space-4); }
+    .summary-part + .summary-part{ border-top:none; }
+    .summary-part + .summary-part .summary-head{ display:grid; }
+    .summary-part + .summary-part .summary-row:nth-child(2){ border-top:1px solid var(--color-border); }
     .range-all{ display:none; }
     #rangeSwitch{ display:flex; }
     #rangeSwitch button{ padding:0 var(--space-3); font-size:var(--text-sm); }
@@ -468,8 +461,6 @@
     section{ padding:var(--space-7) 0; }
     section.summary{ padding-top:var(--space-5); }
     section > h2, .section-head, .split h2{ margin-bottom:var(--space-5); }
-    .summary-grid{ grid-template-columns:1fr 1fr 1.3fr; }
-    .summary-col.wide{ grid-column:auto; border-top:none; border-left:1px solid var(--color-border); }
     .grid{ grid-template-columns:repeat(3, 1fr); gap:var(--space-5); }
     .split{ grid-template-columns:1.4fr 1fr; gap:var(--space-8); }
     .term{ padding:var(--space-5); }
@@ -516,7 +507,6 @@
       <section class="summary">
         <h2>Souhrn dne</h2>
         <div class="summary-grid" id="summaryGrid"></div>
-        <div class="changes" id="changes" hidden></div>
       </section>
 
       <!-- Weekly recap -->
@@ -1035,7 +1025,6 @@ function setupRangeSwitch() {
 // How the news about the company reads according to Claude. It says nothing
 // about the price, so without Claude's verdict there is no label.
 const NEWS_TONE = { gain: "pozitivní", loss: "negativní", neutral: "neutrální" };
-const NEWS_TONE_ADVERB = { gain: "pozitivně", loss: "negativně", neutral: "neutrálně" };
 
 function newsToneChip(stock) {
   const tone = NEWS_TONE[stock.outlook];
@@ -1185,7 +1174,8 @@ function renderCard(stock, idx, runTime, isLatest) {
 }
 
 // ---------- Day summary ----------
-const SUMMARY_ROWS = 3;
+const EARNINGS_SOON_DAYS = 7; // shown in bold
+
 
 // Calendar days from the day of the run (in Prague) to a "YYYY-MM-DD" date.
 function daysUntil(dateString, runTime) {
@@ -1199,100 +1189,40 @@ function daysText(days) {
   return `za ${days} ${days < 5 ? "dny" : "dní"}`;
 }
 
-function renderSummary(run, runTime) {
-  const moves = run.stocks
-    .filter((stock) => stock.quote)
-    .map((stock) => ({ symbol: stock.symbol, pct: Number(stock.quote.change_pct.toFixed(2)) }))
-    .sort((a, b) => b.pct - a.pct);
-  const up = moves.filter((move) => move.pct > 0).slice(0, SUMMARY_ROWS);
-  const down = moves.filter((move) => move.pct < 0).reverse().slice(0, SUMMARY_ROWS);
-
-  const earnings = run.stocks
-    .map((stock) => ({
-      symbol: stock.symbol,
-      date: stock.next_earnings ? stock.next_earnings.date : stock.earnings_date,
-    }))
-    .filter((item) => item.date)
-    .map((item) => ({ ...item, days: daysUntil(item.date, runTime) }))
-    .filter((item) => item.days >= 0)
-    .sort((a, b) => a.days - b.days)
-    .slice(0, SUMMARY_ROWS);
-
-  const row = (symbol, rest) =>
-    `<a class="summary-row" href="#card-${esc(symbol)}"><b>${esc(symbol)}</b>${rest}</a>`;
-  const column = (title, rows, empty, cls = "") => `<div class="summary-col ${cls}">
-    <h3>${title}</h3>
-    ${rows.length ? rows.join("") : `<div class="summary-row">${empty}</div>`}
-  </div>`;
-
-  document.getElementById("summaryGrid").innerHTML =
-    column("Nejvíc rostlo", up.map((m) => row(m.symbol, `<span class="pct up">${esc(fmtPct(m.pct))}</span>`)), "nic") +
-    column("Nejvíc klesalo", down.map((m) => row(m.symbol, `<span class="pct down">${esc(fmtPct(m.pct))}</span>`)), "nic") +
-    column("Nejbližší výsledky", earnings.map((e) =>
-      row(e.symbol, `<span>${esc(fmtCzDate(e.date))} · ${esc(daysText(e.days))}</span>`)), "žádné známé datum", "wide");
+function earningsCell(stock, runTime) {
+  const date = stock.next_earnings ? stock.next_earnings.date : stock.earnings_date;
+  const days = date ? daysUntil(date, runTime) : -1;
+  if (days < 0) {
+    // A fund has no earnings at all, a company only no announced date.
+    return `<span class="none">${stock.last_earnings ? "termín neznámý" : "nemá výsledky"}</span>`;
+  }
+  const text = `${fmtDay(Date.parse(date))} · ${daysText(days)}`;
+  return `<span>${days <= EARNINGS_SOON_DAYS ? `<b>${esc(text)}</b>` : esc(text)}</span>`;
 }
 
-// ---------- Changes since an earlier run ----------
-// Runs closer than this belong to the same day, e.g. one started by hand.
-const COMPARE_MIN_MS = 12 * 3600000;
-const EARNINGS_SOON_DAYS = 7;
+// The whole watchlist from the best change to the worst, no price last.
+function renderSummary(run, runTime) {
+  const rows = run.stocks
+    .map((stock) => ({ stock, pct: stock.quote ? Number(stock.quote.change_pct.toFixed(2)) : null }))
+    .sort((a, b) => (b.pct ?? -Infinity) - (a.pct ?? -Infinity))
+    .map(({ stock, pct }) => {
+      const direction = pct > 0 ? "up" : pct < 0 ? "down" : "flat";
+      return `<a class="summary-row" href="#card-${esc(stock.symbol)}"><b>${esc(stock.symbol)}</b>
+        <span class="pct ${direction}">${pct == null ? "—" : esc(fmtPct(pct))}</span>${earningsCell(stock, runTime)}</a>`;
+    });
+  const half = Math.ceil(rows.length / 2); // side by side on a wide screen
+  const part = (items) => `<div class="summary-part">
+      <div class="summary-head"><span>Akcie</span><span>Den</span><span>Příští výsledky</span></div>${items.join("")}
+    </div>`;
+  document.getElementById("summaryGrid").innerHTML = part(rows.slice(0, half)) + part(rows.slice(half));
+}
 
 let archiveNames = []; // newest first
-let shownRun = null;
 
 // "2026-07-13-1717.json" -> time of the run in ms
 function runTimeOf(fileName) {
   const [, y, mo, d, h, mi] = fileName.match(/^(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})/).map(Number);
   return Date.UTC(y, mo - 1, d, h, mi);
-}
-
-function listChanges(run, previous) {
-  const runTime = Date.parse(run.timestamp);
-  const items = [];
-  for (const stock of run.stocks) {
-    const before = previous.stocks.find((other) => other.symbol === stock.symbol);
-    const add = (text) => items.push({ symbol: stock.symbol, text });
-    if (!before) continue;
-    if (stock.ath && stock.quote && stock.ath.date >= previous.timestamp.slice(0, 10) &&
-        (!before.ath || stock.ath.price > before.ath.price)) {
-      add(`nové historické maximum ${fmtMoney(stock.ath.price)}`);
-    }
-    const last = stock.last_earnings, lastBefore = before.last_earnings;
-    if (last && lastBefore && last.date !== lastBefore.date) {
-      add(`zveřejněné výsledky, zisk na akcii ${last.beat ? "nad odhadem" : "pod odhadem"}`);
-    }
-    // Damaged analyses (empty or filler) come with a random tone.
-    const reliable = [stock, before].every((s) => (s.analysis || "").length > 40 && NEWS_TONE[s.outlook]);
-    if (reliable && stock.outlook !== before.outlook) {
-      add(`zprávy vyznívají ${NEWS_TONE_ADVERB[stock.outlook]}, předtím ${NEWS_TONE_ADVERB[before.outlook]}`);
-    }
-    if (stock.next_earnings) {
-      const days = daysUntil(stock.next_earnings.date, runTime);
-      if (days >= 0 && days <= EARNINGS_SOON_DAYS) add(`výsledky ${daysText(days)}`);
-    }
-  }
-  return items;
-}
-
-async function renderChanges(run) {
-  const box = document.getElementById("changes");
-  box.hidden = true;
-  const runTime = Date.parse(run.timestamp);
-  const name = archiveNames.find((other) => runTimeOf(other) <= runTime - COMPARE_MIN_MS);
-  if (!name) return;
-  let previous;
-  try {
-    previous = await loadJson("data/archive/" + name);
-  } catch (error) {
-    return; // offline, the rest of the page works without it
-  }
-  if (shownRun !== run) return; // another run was opened meanwhile
-  const items = listChanges(run, previous);
-  box.innerHTML = `<h3>Co se změnilo od ${esc(fmtPragueDateTime(previous.timestamp))}</h3>
-    ${items.length ? `<ul>${items.map((item) =>
-      `<li><a href="#card-${esc(item.symbol)}"><b>${esc(item.symbol)}</b> ${esc(item.text)}</a></li>`).join("")}</ul>`
-      : `<p class="none">Žádná důležitá změna.</p>`}`;
-  box.hidden = false;
 }
 
 function renderMacro(run) {
@@ -1368,7 +1298,6 @@ function renderTips(run) {
 }
 
 function renderRun(run) {
-  shownRun = run;
   document.getElementById("updatedAt").textContent =
     "aktualizováno " + fmtPragueDateTime(run.timestamp);
   const pricesNote = document.getElementById("pricesNote");
@@ -1397,7 +1326,6 @@ function renderRun(run) {
   const runTime = Date.parse(run.timestamp);
   const isLatest = run.timestamp >= loadedTimestamp;
   renderSummary(run, runTime);
-  renderChanges(run);
   document.getElementById("archiveNote").hidden = isLatest;
   document.getElementById("archiveNoteText").textContent =
     "Prohlížíš starší přehled z " + fmtPragueDateTime(run.timestamp) + ".";
