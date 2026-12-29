@@ -224,6 +224,7 @@
   .card-top .name{ font-size:var(--text-sm); color:var(--color-text-muted); }
   .card-top .price{ text-align:right; white-space:nowrap; }
   .card-top .p{ display:block; font-size:var(--text-lg); font-weight:700; line-height:1.2; color:var(--color-text-strong); }
+  .change .period{ color:var(--color-text-muted); font-size:var(--text-sm); }
   .up-text{ color:var(--color-gain); }
   .down-text{ color:var(--color-loss); }
 
@@ -251,6 +252,13 @@
     position:absolute; width:8px; height:8px; margin:-4px 0 0 -4px;
     border-radius:50%; box-shadow:0 0 0 2px var(--color-bg); pointer-events:none;
   }
+  /* TradingView chart. A frame is transparent only when its color scheme matches
+     the page inside it, which declares none, hence "light" on a dark page. */
+  .tv-chart{ height:180px; color-scheme:light; }
+  .tv-chart > div{ height:100%; }
+  .tv-credit{ font-size:var(--text-xs); color:var(--color-text-muted); }
+  .tv-credit a{ color:var(--color-accent); text-decoration:none; }
+
   .readout{
     display:flex; justify-content:space-between; gap:var(--space-2);
     margin-top:var(--space-2);
@@ -259,6 +267,14 @@
     white-space:nowrap;
   }
   .readout b{ color:var(--color-text-strong); }
+  .readout[hidden]{ display:none; }
+  .readout{ min-height:1.5em; }
+
+  /* All-time high and the distance from it */
+  .ath{ display:grid; grid-template-columns:1fr auto; gap:0 var(--space-4); margin-bottom:var(--space-4); font-size:var(--text-sm); }
+  .ath > :nth-child(2n){ text-align:right; }
+  .ath .lbl{ color:var(--color-text-muted); }
+  .ath b{ color:var(--color-text-strong); }
 
   .chips{ display:flex; flex-wrap:wrap; gap:var(--space-2); }
   .chip{
@@ -370,6 +386,7 @@
     #rangeSwitch{ display:flex; width:auto; }
     #rangeSwitch button{ padding:0 var(--space-3); }
     .grid{ grid-template-columns:1fr 1fr; }
+    .card-top{ min-height:64px; } /* a two-line company name must not shift the chart */
     .tip-card{ grid-template-columns:96px 1fr; }
     .macro-item{ grid-template-columns:72px 1fr; }
     .macro-item .time{ padding-top:3px; }
@@ -382,7 +399,6 @@
     .summary-grid{ grid-template-columns:1fr 1fr 1.3fr; }
     .summary-col.wide{ grid-column:auto; border-top:none; border-left:1px solid var(--color-border); }
     .grid{ grid-template-columns:repeat(3, 1fr); gap:var(--space-5); }
-    .card-top{ min-height:64px; } /* a two-line company name must not shift the chart */
     .split{ grid-template-columns:1.4fr 1fr; gap:var(--space-8); }
     .term{ padding:var(--space-5); }
   }
@@ -554,16 +570,35 @@ function fmtCzDate(dateString) {
 const DAY_MS = 86400000;
 const RANGE_DAYS = { week: 7, month: 30 };
 const RANGE_MONTHS = { "3m": 3, "6m": 6, "1y": 12 };
-// Labels for changes taken from Finnhub, see periodChange().
-const FINNHUB_LABELS = {
-  "6m": "za 6 měsíců (Finnhub)",
-  "1y": "za rok (Finnhub)",
-  ytd: "od začátku roku (Finnhub)",
+// Shown next to the change under the price. "All" has none in a TradingView chart.
+const RANGE_LABELS = {
+  day: "den", week: "týden", month: "měsíc", "3m": "3 měs.", "6m": "6 měs.", "1y": "1 rok", ytd: "YTD", all: "vše",
 };
 // A longer pause between runs is an outage. A single day without a run happens
 // because of delays on GitHub and does not count.
 const OUTAGE_MS = 3 * DAY_MS;
+// How far from the start of a period a price may be to still measure all of it.
+const BASE_TOLERANCE_MS = 2.5 * DAY_MS;
 const PLOT_H = 112, PLOT_PAD = 8;
+
+// TradingView charts cover the whole price history, which the bot does not have.
+// They always end today, so archived runs keep the bot's own chart, and so does
+// everyone who cannot load them (offline, blocked).
+const TV_SCRIPT = "https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js";
+const TV_SYMBOLS = {
+  NVDA: "NASDAQ:NVDA",
+  AMD: "NASDAQ:AMD",
+  GOOGL: "NASDAQ:GOOGL",
+  META: "NASDAQ:META",
+  AAPL: "NASDAQ:AAPL",
+  MSFT: "NASDAQ:MSFT",
+  VUAA: "AMEX:SPY",
+};
+const TV_FRAMES = {
+  day: "1D", week: "5D", month: "1M", "3m": "3M", "6m": "6M", "1y": "12M", ytd: "YTD", all: "ALL",
+};
+// The embed only accepts periods listed here, each with the size of one point.
+const TV_RANGES = ["1d|1", "5d|15", "1m|60", "3m|1D", "6m|1D", "12m|1D", "ytd|1D", "all|1M"];
 
 let chartRange = "day";
 let charts = []; // redraw functions, called when the period changes
@@ -634,7 +669,8 @@ function dayWindow(quote) {
   return { start: 0, end: points.length - 1, points, gaps: [] };
 }
 
-function buildChart(symbol, endMs, quote, periodReturns) {
+// `onChange` gets the % change over the chosen period, null when unknown.
+function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
   const all = pricePoints(symbol, endMs);
   if (all.length < 2) return null;
 
@@ -660,10 +696,64 @@ function buildChart(symbol, endMs, quote, periodReturns) {
   const area = root.querySelector(".area");
   const cross = root.querySelector(".cross");
   const marker = root.querySelector(".marker");
-  const [left, right] = root.querySelector(".readout").children;
+  const readout = root.querySelector(".readout");
+  const [left, right] = readout.children;
   plot.setAttribute("aria-label", `Vývoj ceny ${symbol}, šipkami procházíš jednotlivé hodnoty`);
 
   let view, x, y, active = -1;
+  let tvChart = null, tvVisible = false;
+
+  // The embed cannot change its period, so each period is a separate frame that
+  // stays loaded for the next time. Only cards near the screen load anything.
+  function showTradingView() {
+    if (!tvChart) {
+      tvChart = document.createElement("div");
+      tvChart.innerHTML = `<div class="tv-chart"></div>
+        <div class="tv-credit"><a href="https://www.tradingview.com/symbols/${TV_SYMBOLS[symbol].replace(":", "-")}/" target="_blank" rel="noopener nofollow">Graf ${TV_SYMBOLS[symbol].split(":")[1]}</a> od TradingView</div>`;
+      plot.before(tvChart);
+      plot.hidden = true;
+      new IntersectionObserver((entries) => {
+        tvVisible = entries[entries.length - 1].isIntersecting;
+        if (tvVisible && tvChart) loadPeriod();
+      }, { rootMargin: "200px" }).observe(tvChart);
+    } else if (tvVisible) {
+      loadPeriod();
+    }
+  }
+
+  function loadPeriod() {
+    const box = tvChart.firstElementChild;
+    for (const frame of box.children) frame.hidden = frame.dataset.range !== chartRange;
+    if (box.querySelector(`[data-range="${chartRange}"]`)) return;
+
+    const frame = document.createElement("div");
+    frame.dataset.range = chartRange;
+    frame.innerHTML = `<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>`;
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = TV_SCRIPT;
+    script.textContent = JSON.stringify({
+      symbols: [[`${TV_SYMBOLS[symbol]}|${TV_FRAMES[chartRange]}`]],
+      dateRanges: TV_RANGES, hideDateRanges: true, // the page has its own switch
+      width: "100%", height: "100%", autosize: true, locale: "en",
+      colorTheme: "dark", isTransparent: true, chartOnly: true, noTimeScale: false,
+      chartType: "area", lineWidth: 2, scalePosition: "right",
+      showVolume: false, showMA: false,
+      valuesTracking: "1", // price and date next to the pointer
+      fontFamily: "Trebuchet MS, Roboto, Ubuntu, sans-serif", fontSize: "12",
+    });
+    script.addEventListener("error", () => {
+      // Offline or blocked: go back to the bot's own chart.
+      if (!tvChart) return;
+      tvChart.remove();
+      tvChart = null;
+      isLatest = false;
+      plot.hidden = false;
+      draw();
+    });
+    frame.firstElementChild.append(script);
+    box.append(frame);
+  }
 
   function clearActive() {
     active = -1;
@@ -678,27 +768,35 @@ function buildChart(symbol, endMs, quote, periodReturns) {
     marker.style.top = y(point.price) + "px";
   }
 
-  // Change over the period with a label saying what exactly it covers.
+  // % change over the chosen period. The bot's own prices are used only when one
+  // is close enough to the start; after an outage a "week" could be three days.
   function periodChange() {
-    const first = view.points[0], last = view.points[view.points.length - 1];
-    if (view.points.length < 2) return null;
-    if (chartRange === "day") return { label: "oproti předchozímu dni", pct: quote.change_pct };
+    if (!quote) return null;
+    if (chartRange === "day") return quote.change_pct;
+    if (chartRange === "all" && tvChart) return null; // decades, not known here
+    const start = rangeStart(all, chartRange, endMs);
+    const distance = (point) => Math.abs(point.t - start);
+    const base = all.reduce((best, point) => (distance(point) < distance(best) ? point : best));
+    if (distance(base) <= BASE_TOLERANCE_MS) return (quote.price - base.price) / base.price * 100;
     const known = periodReturns && periodReturns[chartRange];
-    if (view.short && known != null) return { label: FINNHUB_LABELS[chartRange], pct: known };
-    const withYear = new Date(first.t).getFullYear() !== new Date(last.t).getFullYear();
-    return {
-      label: `${fmtDay(first.t, withYear)} – ${fmtDay(last.t, withYear)}`,
-      pct: (last.price - first.price) / first.price * 100,
-    };
+    return known == null ? null : known;
   }
 
+  // Idle state of the bot's own chart: only the dates it covers.
   function showSummary() {
     clearActive();
-    const change = periodChange();
-    left.textContent = change ? change.label : "málo dat pro toto období";
-    right.textContent = change ? fmtPct(change.pct) : "";
+    const first = view.points[0], last = view.points[view.points.length - 1];
+    if (view.points.length < 2) {
+      left.textContent = "málo dat pro toto období";
+    } else if (chartRange === "day") {
+      left.textContent = "";
+    } else {
+      const withYear = new Date(first.t).getFullYear() !== new Date(last.t).getFullYear();
+      left.textContent = `${fmtDay(first.t, withYear)} – ${fmtDay(last.t, withYear)}`;
+    }
+    right.textContent = "";
     plot.setAttribute("aria-valuenow", view.points.length - 1);
-    plot.setAttribute("aria-valuetext", `${left.textContent} ${right.textContent}`);
+    plot.setAttribute("aria-valuetext", left.textContent || "celý den");
   }
 
   function showPoint(index) {
@@ -740,6 +838,7 @@ function buildChart(symbol, endMs, quote, periodReturns) {
   }
 
   function draw() {
+    if (isLatest && TV_SYMBOLS[symbol] && (tvChart || navigator.onLine)) showTradingView();
     if (view) for (const gap of view.gaps) gap.el.remove();
     view = chartRange === "day" ? dayWindow(quote) : chartWindow(all, chartRange, endMs);
     const { points, start, end } = view;
@@ -762,7 +861,10 @@ function buildChart(symbol, endMs, quote, periodReturns) {
     area.setAttribute("d", parts.map((part) =>
       `${outline(part)}V${PLOT_H}H${part[0][0]}Z`).join(""));
     const change = periodChange();
-    const color = change && change.pct < 0 ? "var(--color-loss)" : "var(--color-gain)";
+    onChange(change);
+    readout.hidden = Boolean(tvChart);
+    const falling = change != null ? change < 0 : prices[prices.length - 1] < prices[0];
+    const color = falling ? "var(--color-loss)" : "var(--color-gain)";
     svg.style.color = marker.style.background = color;
     marker.hidden = !points.length;
 
@@ -814,16 +916,13 @@ function setupRangeSwitch() {
   mark();
 }
 
-// Expected impact: prefer the field from Claude, else derive it from the daily change.
-function outlookOf(stock) {
-  const known = { gain: "Růst", loss: "Pokles", neutral: "Neutrální" };
-  if (stock.outlook && known[stock.outlook]) {
-    return { cls: stock.outlook, label: known[stock.outlook] };
-  }
-  const chg = stock.quote ? stock.quote.change_pct : 0;
-  if (chg > 0.15) return { cls: "gain", label: "Růst" };
-  if (chg < -0.15) return { cls: "loss", label: "Pokles" };
-  return { cls: "neutral", label: "Neutrální" };
+// How the news about the company reads according to Claude. It says nothing
+// about the price, so without Claude's verdict there is no label.
+const NEWS_TONE = { gain: "pozitivní", loss: "negativní", neutral: "neutrální" };
+
+function newsToneChip(stock) {
+  const tone = NEWS_TONE[stock.outlook];
+  return tone ? `<span class="chip ${stock.outlook}">Zprávy: ${tone}</span>` : "";
 }
 
 function nextEarningsText(stock) {
@@ -841,13 +940,22 @@ function lastEarningsLabel(last) {
     (last.quarter && last.year ? ` (${last.quarter}. fiskální čtvrtletí ${last.year})` : "");
 }
 
-function renderCard(stock, idx, runTime) {
+function athHtml(stock) {
+  const { ath, quote } = stock;
+  if (!ath || !quote) return ""; // older runs
+  const pct = (quote.price - ath.price) / ath.price * 100;
+  return `<div class="ath">
+      <span class="lbl">Historické maximum (ATH)</span><span class="lbl">Od maxima</span>
+      <span><b>${esc(fmtMoney(ath.price))}</b> · ${esc(fmtCzDate(ath.date))}</span>
+      <span class="${pct < 0 ? "down-text" : "up-text"}">${esc(fmtPct(Math.min(pct, 0)))}</span>
+    </div>`;
+}
+
+function renderCard(stock, idx, runTime, isLatest) {
   const card = document.createElement("div");
   card.className = "card";
   card.id = "card-" + stock.symbol;
   const quote = stock.quote;
-  const direction = quote && quote.change_pct < 0 ? "down-text" : "up-text";
-  const outlook = outlookOf(stock);
   const name = stock.name || COMPANY_NAMES[stock.symbol] || "";
 
   const nextEarnings = nextEarningsText(stock);
@@ -885,11 +993,12 @@ function renderCard(stock, idx, runTime) {
       </div>
       <div class="price">
         <span class="p">${quote ? esc(fmtMoney(quote.price)) : "—"}</span>
-        <span class="${quote ? direction : ""}">${quote ? esc(fmtPct(quote.change_pct)) : "cena nedostupná"}</span>
+        <span class="change">cena nedostupná</span>
       </div>
     </div>
+    ${athHtml(stock)}
     <div class="chips">
-      <span class="chip ${outlook.cls}">${outlook.label}</span>
+      ${newsToneChip(stock)}
       ${stock.week_change_pct != null ? `<span class="chip">7 dní: ${esc(fmtPct(stock.week_change_pct))}</span>` : ""}
     </div>
     ${earningsHtml}
@@ -899,7 +1008,15 @@ function renderCard(stock, idx, runTime) {
     ${newsLinks}
   `;
 
-  const chart = buildChart(stock.symbol, runTime, quote, stock.period_returns);
+  const changeEl = card.querySelector(".change");
+  const showChange = (pct, range = chartRange) => {
+    if (!quote) return;
+    const direction = pct == null ? "" : pct < 0 ? "down-text" : "up-text";
+    changeEl.innerHTML = `<span class="period">${RANGE_LABELS[range]}</span>
+      <span class="${direction}">${pct == null ? "—" : esc(fmtPct(pct))}</span>`;
+  };
+  if (quote) showChange(quote.change_pct, "day");
+  const chart = buildChart(stock.symbol, runTime, quote, stock.period_returns, isLatest, showChange);
   if (chart) card.querySelector(".card-top").after(chart);
 
   const note = card.querySelector(`#note-${idx}`);
@@ -1060,8 +1177,9 @@ function renderRun(run) {
   grid.replaceChildren();
   charts = [];
   const runTime = Date.parse(run.timestamp);
+  const isLatest = run.timestamp >= loadedTimestamp;
   renderSummary(run, runTime);
-  run.stocks.forEach((stock, idx) => grid.appendChild(renderCard(stock, idx, runTime)));
+  run.stocks.forEach((stock, idx) => grid.appendChild(renderCard(stock, idx, runTime, isLatest)));
 
   renderMacro(run);
   renderTips(run);

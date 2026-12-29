@@ -21,7 +21,10 @@ def collect_stock_data(history):
         news = finnhub_client.get_company_news(finnhub_symbol, config.NEWS_LOOKBACK_HOURS)
         next_earnings = finnhub_client.get_next_earnings(finnhub_symbol)
         last_earnings = finnhub_client.get_last_earnings(finnhub_symbol)
-        period_returns = finnhub_client.get_period_returns(finnhub_symbol)
+        metrics = finnhub_client.get_price_metrics(finnhub_symbol)
+        ath = storage.get_all_time_high(
+            symbol, metrics["year_high"], quote, ticker.get("ath")
+        )
         week_change = storage.get_week_change(
             history, symbol, quote["price"] if quote else None
         )
@@ -37,7 +40,8 @@ def collect_stock_data(history):
                 "next_earnings": next_earnings,
                 "last_earnings": last_earnings,
                 "week_change_pct": week_change,
-                "period_returns": period_returns,
+                "period_returns": metrics["period_returns"],
+                "ath": ath,
             }
         )
     return stocks
@@ -72,7 +76,8 @@ def main():
     local_time = now.astimezone(claude_summary.PRAGUE).strftime("%d.%m.%Y %H:%M")
     header = (
         f"📊 <b>Přehled trhu — {local_time}</b>\n"
-        f'📎 <a href="{WEB_URL}">Podrobnosti a grafy na webu</a>\n\n'
+        f'📎 <a href="{WEB_URL}">Podrobnosti a grafy na webu</a>\n'
+        "<i>Zprávy o firmě vyznívají: 📈 pozitivně, 📉 negativně, ⏸️ neutrálně</i>\n\n"
     )
     message = header + ai_output["telegram_message"]
     if ai_output.get("weekly_recap"):

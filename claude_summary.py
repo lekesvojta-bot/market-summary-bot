@@ -112,7 +112,7 @@ POŽADOVANÝ VÝSTUP - vrať POUZE validní JSON objekt (žádný text před ní
 
 1. "telegram_message" (string): Zpráva pro Telegram v češtině, formát:
    - Začni rovnou odstavcem první akcie. Nadpis ani datum na začátek nepiš, doplní je program.
-   - Pro každou akcii odstavec: symbol tučně, cena, % změna a denní rozpětí, emoji odhad dopadu (📈 růst / 📉 pokles / ⏸️ neutrálně) a 2-4 věty proč (na základě novinek, jinak pohybu ceny). Pokud známe změnu za ~7 dní, zmiň ji. Pokud se blíží earnings, upozorni na ně (⚠️ + datum + že kolem výsledků bývá zvýšená volatilita).
+   - Pro každou akcii odstavec: symbol tučně, cena, % změna a denní rozpětí, emoji podle toho, jak pro firmu vyznívají aktuální zprávy (📈 pozitivně / 📉 negativně / ⏸️ neutrálně; ne podle pohybu ceny, stejně jako "outlook" níže) a 2-4 věty proč (na základě novinek, jinak pohybu ceny). Pokud známe změnu za ~7 dní, zmiň ji. Pokud se blíží earnings, upozorni na ně (⚠️ + datum + že kolem výsledků bývá zvýšená volatilita).
    - Pokud je u akcie "Poznámka", stručně ji zmiň, nezabíhej do detailu.
    - Odstavec "🌍 <b>Makro</b>": dopad obecných zpráv na trh, 3-5 vět.
    - Odstavec "💡 <b>Tip na zajímavé akcie</b>": stejné tipy jako v klíči "tips" níže, u každého jedna věta. Jasně uveď, že jde jen o nápad k vlastnímu prozkoumání, NE investiční doporučení.
@@ -122,7 +122,7 @@ POŽADOVANÝ VÝSTUP - vrať POUZE validní JSON objekt (žádný text před ní
 2. "stocks" (objekt): pro každý ze symbolů {tickers} klíč s objektem:
    {{"analysis": "...", "outlook": "gain|loss|neutral"}}
    - "analysis": podrobná analýza pro web, 8-12 vět prostého textu bez HTML. Piš ve stylu: co konkrétně se stalo, proč na tom trhu záleží, jak to zapadá do širšího příběhu firmy, jaká jsou rizika a na co si dát pozor v příštích dnech/týdnech. Zohledni i poslední výsledky (beat/miss) a blížící se earnings, pokud jsou v datech.
-   - "outlook": tvůj odhad dopadu na akcii - "gain" (růst), "loss" (pokles), nebo "neutral". Nemusí kopírovat dnešní pohyb ceny; jde o tvůj úsudek z novinek a kontextu.
+   - "outlook": jak pro firmu vyznívají aktuální zprávy - "gain" (pozitivně), "loss" (negativně), nebo "neutral" (nepřevažuje nic nebo si odporují). Hodnoť obsah zpráv, ne dnešní pohyb ceny. Není to předpověď ceny a ani v textech ji tak nepodávej.
 
 3. "macro" (pole 2-4 objektů): nejdůležitější makro témata dne jako zpravodajský feed, každé:
    {{"time": "HH:MM", "title": "novinový titulek česky", "body": "3-5 vět česky", "url": "...", "source": "..."}}
@@ -275,7 +275,7 @@ def _drop_damaged(output, problems, stocks):
         output["telegram_message"] = _prices_message(stocks)
     for symbol, stock in output["stocks"].items():
         if symbol in problems:
-            # Bez "outlook" si web odvodí odhad z denní změny ceny.
+            # Bez "outlook" web štítek o vyznění zpráv nezobrazí.
             stock["analysis"] = ""
             stock["outlook"] = None
     output["macro"] = [item for item in output["macro"] if not _is_damaged(item["body"])]

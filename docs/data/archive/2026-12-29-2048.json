@@ -170,12 +170,18 @@
    },
    "week_change_pct": null,
    "period_returns": {
+    "week": 0.43,
+    "3m": -36.85,
     "6m": -29.1,
     "1y": -24.8,
     "ytd": -23.95
    },
    "analysis": "Akcie Nvidie dnes klesla o 1,42 % na 139,84 dolaru a pohybuje se poblíž spodní hranice svého nedávného rozpětí. Hlavním tématem je sílící konkurence - Broadcom získává zákazníky díky vlastním AI čipům a Google podle analytičky Beth Kindig může v roce 2027 dodat až 10 milionů TPU čipů oproti 8,8 milionu Nvidia Rubin GPU, což by znamenalo, že by Google mohl Nvidii v objemu dodávek dokonce překonat. Zároveň se blíží platnost nových amerických pravidel omezujících vývoz pokročilých AI čipů do Číny od 1. ledna, což dopadá na zhruba 10 % tržeb firmy. Pozitivní protiváhou je očekávání, že celkové výdaje velkých technologických firem do AI infrastruktury (capex) dosáhnou v roce 2027 až 1,5 bilionu dolarů, což by mělo udržet poptávku po čipech Nvidie vysokou. Firma také plánuje dokončit zpětný odkup akcií za 227 miliard dolarů během příštích pěti čtvrtletí, což trh vnímá jako silný signál důvěry vedení ve vlastní akcie. Poslední čtvrtletní výsledky překonaly odhady (EPS 2,68 oproti 2,53), což je dobré znamení, ale trh se teď více zaměřuje na budoucí konkurenční tlak než na minulá čísla. Dalším rizikem je politické dění kolem šéfa Jensena Huanga a jeho krátkodobý odchod, který vyvolal nejistotu ve Washingtonu. Investoři by měli sledovat vývoj kolem čínských exportních pravidel a zda zákazníci jako Google a Amazon budou skutečně přecházet na vlastní čipy ve větším měřítku. Do výsledků 23. února 2027 lze čekat zvýšenou citlivost akcie na jakékoli zprávy o konkurenci nebo regulaci. Celkově je obraz smíšený - silný dlouhodobý příběh AI poptávky narušuje krátkodobý tlak z konkurence a politiky.",
-   "outlook": "neutral"
+   "outlook": "neutral",
+   "ath": {
+    "price": 243.37,
+    "date": "2026-10-06"
+   }
   },
   {
    "symbol": "AMD",
@@ -346,12 +352,18 @@
    },
    "week_change_pct": null,
    "period_returns": {
+    "week": -6.19,
+    "3m": -23.55,
     "6m": -7.45,
     "1y": 123.73,
     "ytd": 124.65
    },
    "analysis": "AMD dnes oslabilo o 1,47 % na 477,02 dolaru, ale za celý rok 2026 akcie vzrostla o pozoruhodných 122 %, zatímco konkurenční Nvidia klesla o čtvrtinu. Firma profituje z toho, že velcí zákazníci jako Google aktivně hledají alternativy k čipům Nvidie uprostřed politických turbulencí kolem šéfa Nvidie Jensena Huanga. Nová omezení vývozu AI čipů do Číny, platná od 1. ledna, podle vyjádření samotného AMD téměř neovlivní výsledky firmy, protože čínské tržby jsou „nemateriální“ (zanedbatelné). Poslední čtvrtletní výsledky překonaly odhady (EPS 2,09 oproti 1,97) díky silnému růstu datacentrového segmentu o 44,7 % a 97% růstu v oblasti AI serverů. Firma navíc nedávno oznámila spolupráci s Deloitte na zavádění AI do velkých podniků, což rozšiřuje její obchodní příběh za hranice pouhých čipů. Rizikem zůstává zpráva, že OpenAI mohlo minout vlastní interní cíle ve čtvrtém čtvrtletí, což testuje odolnost velkého kontraktu AMD s OpenAI na dodávky kapacity až 6 gigawattů. Analytici z Evercore varují, že rally v sektoru polovodičů by mohla do poloviny roku 2027 ztratit dech, i když jiný analytik toto tvrzení ostře odmítá. Do výsledků 1. února 2027 lze čekat zvýšenou volatilitu, protože trh bude hledat potvrzení, že růstový příběh pokračuje i v roce 2027. Celkově AMD těží z pozice „druhého v řadě“, který profituje z obav kolem Nvidie, ale musí prokázat, že dokáže udržet tempo růstu.",
-   "outlook": "gain"
+   "outlook": "gain",
+   "ath": {
+    "price": 658.52,
+    "date": "2026-10-06"
+   }
   },
   {
    "symbol": "GOOGL",
@@ -522,12 +534,18 @@
    },
    "week_change_pct": null,
    "period_returns": {
+    "week": 3.69,
+    "3m": -14.44,
     "6m": -15.38,
     "1y": -6.74,
     "ytd": -6.42
    },
    "analysis": "Alphabet dnes klesl o 1,35 % na 286,25 dolaru, což navazuje na slabší náladu kolem technologických akcií. Pozitivní zprávou je, že firma podle odhadů analytičky Beth Kindig může v roce 2027 svými TPU čipy konkurovat Nvidii v objemu dodávek AI čipů, což posiluje narativ o Alphabetu jako o vážném hráči v AI infrastruktuře. Negativní zprávou je, že hacker ukradl kód dvou AI modelů Gemini, což firma musela oznámit v regulatorním podání - taková bezpečnostní incidenty mohou poškodit důvěru zákazníků v cloudové produkty. Trh také sleduje rostoucí náklady na pojištění proti riziku nesplácení dluhu (CDS) u velkých technologických firem včetně Alphabetu, což signalizuje zvýšenou opatrnost věřitelů ohledně obřích AI investic. Poslední čtvrtletní výsledky byly pod odhady analytiků (EPS 2,67 oproti 3,11), což je jasný neúspěch a zvyšuje tlak na příští čtvrtletí. Pozitivní je rychlý růst Google Cloud, který se za poslední čtvrtletí více než zdvojnásobil, přesto akcie zůstává za celý rok v mínusu. Investoři by měli sledovat, zda bezpečnostní incident s Gemini nebude mít širší dopad na zákazníky, a jak firma zvládne vysoké investiční výdaje bez dalšího zklamání v ziscích. Do výsledků 2. února 2027 bude klíčové, zda firma dokáže napravit dojem z minulého čtvrtletí. Celkově jde o smíšený obraz mezi silným technologickým potenciálem a opatrností kvůli minulému zklamání.",
-   "outlook": "neutral"
+   "outlook": "neutral",
+   "ath": {
+    "price": 408.61,
+    "date": "2026-05-18"
+   }
   },
   {
    "symbol": "META",
@@ -698,12 +716,18 @@
    },
    "week_change_pct": null,
    "period_returns": {
+    "week": 3.43,
+    "3m": -5.23,
     "6m": 31.07,
     "1y": 10.39,
     "ytd": 11.63
    },
    "analysis": "Meta dnes oslabila o 1 % na 721,83 dolaru, což je mírná korekce po silném růstu zhruba o 30 % od 20. listopadu. Firma čelí kritice kvůli zápornému volnému peněžnímu toku ve výši 2,1 miliardy dolarů za třetí čtvrtletí, což souvisí s obřími investičními výdaji do AI infrastruktury v rozmezí 135 až 145 miliard dolarů na rok 2026. Bývalý předseda poradců prezidenta Jared Bernstein označil celý AI obchod za „nápadně bublinovitý“, což zvyšuje opatrnost mezi investory i věřiteli firmy. Na druhou stranu poslední čtvrtletní výsledky jasně překonaly odhady (EPS 7,40 oproti 6,87), což dává firmě určitý kredit u investorů navzdory vysokým výdajům. Meta se také pouští do nových oblastí jako chytré brýle, které by podle jednoho z názorů mohly dlouhodobě konkurovat ekosystému Applu. Firma je řazena mezi takzvaný „gigawattový klub“ hyperscalerů, kteří podle analytiků vyhrávají tak jako tak bez ohledu na to, jak se bude AI trh vyvíjet. Rizikem zůstává, jak dlouho budou investoři tolerovat záporný cash flow a zda se obří investice promítnou do budoucích zisků. Do výsledků 26. ledna 2027 bude klíčové ukázat, kolik z očekávaného růstu tržeb v roce 2027 se promítne i do růstu zisku. Celkově jde o firmu se silným momentem, ale zvýšeným rizikem zklamání kvůli vysokým očekáváním trhu.",
-   "outlook": "neutral"
+   "outlook": "neutral",
+   "ath": {
+    "price": 796.25,
+    "date": "2025-08-15"
+   }
   },
   {
    "symbol": "AAPL",
@@ -874,12 +898,18 @@
    },
    "week_change_pct": null,
    "period_returns": {
+    "week": 2.34,
+    "3m": 2.9,
     "6m": 17.45,
     "1y": 26.24,
     "ytd": 27.15
    },
    "analysis": "Apple si dnes udržel téměř beze změny cenu 343,56 dolaru, což odráží stabilitu akcie uprostřed volatility ostatních technologických firem. Firma byla podle dostupných dat nejlepším titulem mezi velkou sedmičkou technologických firem za celý rok 2026. Pozitivní zprávou je, že americké ministerstvo obrany vyřadilo čínského výrobce pamětí CXMT ze seznamu firem spojených s čínskou armádou, což by mohlo Applu usnadnit přístup k levnějším čipům pro zařízení prodávaná v Číně. Analytici z Monness Crespi Hardt zdůrazňují, že budoucí výkonnost akcie v roce 2027 bude záviset hlavně na tom, jak se podaří vylepšit AI asistenta Siri, který zatím zaostává za konkurencí. Technická analýza ukazuje, že prolomení hranice 348 dolarů by posílilo růstový scénář, zatímco pád pod 338,15 dolaru by naznačoval slabost. Poslední čtvrtletní výsledky překonaly odhady (EPS 2,10 oproti 2,03), což potvrzuje silnou pozici firmy i přes náročné prostředí v sektoru. Rizikem zůstává celkově napjatá situace kolem obchodních vztahů s Čínou a zpomalení poptávky po nových telefonech, pokud se neukáže jasný pokrok v oblasti AI funkcí. Do výsledků 27. ledna 2027 budou investoři sledovat zejména prodeje iPhonů o vánočních svátcích a jakékoli novinky ohledně Siri. Celkově Apple působí jako relativně bezpečná volba v nejistém sektoru, i když s omezeným prostorem pro překvapivý růst.",
-   "outlook": "neutral"
+   "outlook": "neutral",
+   "ath": {
+    "price": 360.83,
+    "date": "2026-11-13"
+   }
   },
   {
    "symbol": "MSFT",
@@ -1050,12 +1080,18 @@
    },
    "week_change_pct": null,
    "period_returns": {
+    "week": 3.2,
+    "3m": -6.29,
     "6m": 24.79,
     "1y": -4.38,
     "ytd": -3.51
    },
    "analysis": "Microsoft dnes klesl o 0,38 % na 461,99 dolaru a nachází se zhruba 17 % pod svým listopadovým vrcholem, přičemž za poslední měsíc ztratil asi 5 %, zatímco širší trh naopak posílil o 3 %. Šéf firmy Satya Nadella veřejně přiznal, že si klade otázku, zda AI nakonec lidem skutečně pomůže, což v kombinaci s obřím plánem investic ve výši 170 miliard dolarů zvyšuje nejistotu, zda se tyto výdaje firmě vrátí. Capex Microsoftu se podle zpráv téměř zpětinásobil, což staví na stůl otázku návratnosti investic do AI infrastruktury. Pozitivní zprávou je, že firma je součástí tzv. gigawattového klubu hyperscalerů spolu s Alphabetem a Metou, kteří podle analytiků z Futurum Group vyhrávají v AI éře bez ohledu na to, který dodavatel čipů nakonec zvítězí. Poslední čtvrtletní výsledky mírně překonaly odhady (EPS 4,89 oproti 4,82), což naznačuje, že firma zatím zvládá vysoké investice bez výrazného poklesu ziskovosti. Rizikem zůstává, že trh může být stále citlivější na jakékoli signály zpomalení růstu cloudových služeb Azure nebo na další výroky vedení zpochybňující návratnost AI investic. Investoři by měli sledovat vývoj vztahu mezi Microsoftem a OpenAI a zda nedojde k dalším zprávám o zpomalení poptávky po AI službách. Do výsledků 26. ledna 2027 lze čekat zvýšenou pozornost na komentáře vedení ohledně capexu na rok 2027. Celkově akcie čelí tlaku kvůli obavám z přehnaných investic, i když základní byznys zůstává silný.",
-   "outlook": "loss"
+   "outlook": "loss",
+   "ath": {
+    "price": 559.15,
+    "date": "2026-11-04"
+   }
   },
   {
    "symbol": "VUAA",
@@ -1216,12 +1252,18 @@
    "last_earnings": null,
    "week_change_pct": null,
    "period_returns": {
+    "week": 1.77,
+    "3m": -3.51,
     "6m": 0.91,
     "1y": 7.22,
     "ytd": 8.55
    },
    "analysis": "ETF VUAA sledující index S&P 500 dnes klesl o 0,31 % na 736,31 dolaru, což odráží širší opatrnost na trhu po sérii smíšených zpráv. Vzhledem k tomu, že Finnhub nepodporuje evropské burzy, jsou data čerpána z amerického protějšku SPY, který sleduje stejný index v poměru 1:1, takže vývoj by měl být téměř totožný. Trh je pod tlakem kvůli odlivu peněz z technologických akcií současně s platností nových pravidel omezujících vývoz AI čipů do Číny od 1. ledna. Analytici upozorňují, že vyšší reálné výnosy dluhopisů (real yields, tedy výnosy očištěné o inflaci) mohou v roce 2027 tlačit na ocenění akcií, protože dluhopisy se stávají atraktivnější alternativou. Na druhou stranu Mark Newton z Fundstrat vidí index jako „neuvěřitelně levný“ a čeká růst až o 17 % v roce 2027, což je výrazně optimističtější pohled. Rekordní obchodní deficit v listopadu (163 miliard dolarů) ukazuje, jak moc americké firmy nakupují AI infrastrukturu v zahraničí, což může mít dlouhodobé makroekonomické dopady. Geopolitické napětí kolem úderu USA na Kubu zatím trh výrazně nerozhodilo, ale zůstává zdrojem nejistoty. Investoři by měli sledovat vývoj výnosů dluhopisů a další signály ohledně inflace, které budou klíčové pro směr indexu v příštích týdnech. Celkově jde o směs opatrnosti v krátkodobém horizontu a optimismu v dlouhodobém výhledu analytiků.",
-   "outlook": "neutral"
+   "outlook": "neutral",
+   "ath": {
+    "price": 781.62,
+    "date": "2026-10-06"
+   }
   }
  ],
  "macro_news": [],

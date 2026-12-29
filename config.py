@@ -19,7 +19,13 @@ TICKERS = [
     {"symbol": "NVDA", "name": "NVIDIA Corp."},
     {"symbol": "AMD", "name": "Advanced Micro Devices"},
     {"symbol": "GOOGL", "name": "Alphabet Inc."},
-    {"symbol": "META", "name": "Meta Platforms"},
+    {
+        "symbol": "META",
+        "name": "Meta Platforms",
+        # Historické maximum starší než rok, Finnhub zná jen 52 týdnů. U nové
+        # akcie ho sem doplň, pokud ho neměla v posledním roce.
+        "ath": {"price": 796.25, "date": "2025-08-15"},
+    },
     {"symbol": "AAPL", "name": "Apple Inc."},
     {"symbol": "MSFT", "name": "Microsoft Corp."},
     {

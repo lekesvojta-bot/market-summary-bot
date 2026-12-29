@@ -163,27 +163,35 @@ def get_last_earnings(symbol):
         return None
 
 
-def get_period_returns(symbol):
-    """Vrátí % změnu ceny za delší období {"6m", "1y", "ytd"}, nebo None.
+def get_price_metrics(symbol):
+    """Vrátí {"period_returns", "year_high"}, při chybě obojí None.
 
-    Web je použije, dokud bot nemá vlastní ceny tak daleko zpátky. Finnhub je
-    počítá ze závěrečných cen a může být o den či dva pozadu.
+    period_returns: % změna ceny za {"week", "3m", "6m", "1y", "ytd"}. Web ji
+    použije, když bot nemá vlastní cenu ze začátku období (kratší historie nebo
+    výpadek). Finnhub ji počítá ze závěrečných cen a může být o den či dva pozadu.
+    year_high: nejvyšší cena za 52 týdnů jako {"price", "date"}.
     """
     try:
         metric = _get("/stock/metric", {"symbol": symbol, "metric": "all"})["metric"]
         fields = {
+            "week": "5DayPriceReturnDaily",
+            "3m": "13WeekPriceReturnDaily",
             "6m": "26WeekPriceReturnDaily",
             "1y": "52WeekPriceReturnDaily",
             "ytd": "yearToDatePriceReturnDaily",
         }
-        return {
+        returns = {
             period: round(metric[field], 2)
             for period, field in fields.items()
             if metric.get(field) is not None
         }
+        year_high = None
+        if metric.get("52WeekHigh") and metric.get("52WeekHighDate"):
+            year_high = {"price": metric["52WeekHigh"], "date": metric["52WeekHighDate"]}
+        return {"period_returns": returns, "year_high": year_high}
     except Exception as error:
-        print(f"[finnhub] Nepodařilo se stáhnout dlouhodobé změny pro {symbol}: {error}")
-        return None
+        print(f"[finnhub] Nepodařilo se stáhnout dlouhodobé údaje pro {symbol}: {error}")
+        return {"period_returns": None, "year_high": None}
 
 
 def get_general_market_news(hours):

@@ -9,7 +9,7 @@ Soubory:
 
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data")
 ARCHIVE_DIR = os.path.join(DATA_DIR, "archive")
@@ -75,6 +75,32 @@ def get_week_change(history, symbol, current_price):
     return (current_price - old_price) / old_price * 100
 
 
+def get_all_time_high(symbol, year_high, quote, baseline=None):
+    """Historické maximum jako {"price", "date"}, nebo None.
+
+    Finnhub zná jen 52 týdnů, starší rekord si proto bot přenáší z minulého běhu
+    (poprvé z config.py). Rekordy z posledního roku bere vždy znovu z Finnhubu,
+    ten je po rozdělení akcií (splitu) přepočítá. Starší by se musel opravit ručně.
+    """
+    now = datetime.now(timezone.utc)
+    previous = None
+    for stock in _read_json(os.path.join(DATA_DIR, "latest.json"), {}).get("stocks", []):
+        if stock["symbol"] == symbol:
+            previous = stock.get("ath")
+
+    def is_needed(record):
+        # Týden rezerva: včerejší rekord ještě ve Finnhubu být nemusí.
+        age = now - datetime.fromisoformat(record["date"]).replace(tzinfo=timezone.utc)
+        return not year_high or age > timedelta(days=360) or age < timedelta(days=7)
+
+    candidates = [record for record in (baseline, previous) if record and is_needed(record)]
+    if year_high:
+        candidates.append(year_high)
+    if quote and quote.get("day_high"):
+        candidates.append({"price": quote["day_high"], "date": now.strftime("%Y-%m-%d")})
+    return max(candidates, key=lambda record: record["price"], default=None)
+
+
 def _stock_entry(stock, ai_output):
     # Claude vrací pro akcii objekt {"analysis", "outlook"}; starší verze
     # promptu vracela jen string - obojí umíme zpracovat.
@@ -96,6 +122,7 @@ def _stock_entry(stock, ai_output):
         "last_earnings": stock.get("last_earnings"),
         "week_change_pct": stock.get("week_change_pct"),
         "period_returns": stock.get("period_returns"),
+        "ath": stock.get("ath"),
         "analysis": analysis,
         "outlook": outlook,
     }
