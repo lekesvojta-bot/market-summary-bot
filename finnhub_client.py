@@ -45,6 +45,7 @@ def get_quote(symbol):
             "day_high": data.get("h"),
             "day_low": data.get("l"),
             "day_open": data.get("o"),
+            "time": data.get("t"),  # čas posledního obchodu (unix)
         }
     except Exception as error:
         print(f"[finnhub] Nepodařilo se stáhnout cenu pro {symbol}: {error}")
@@ -101,7 +102,7 @@ def get_company_news(symbol, hours):
     cutoff_timestamp = time.time() - hours * 3600
     # from/to bere Finnhub jen jako datum (ne čas), takže bereme o den víc
     # dozadu, aby se do výběru vešly i novinky těsně po půlnoci.
-    date_from = (datetime.utcnow() - timedelta(days=2)).strftime("%Y-%m-%d")
+    date_from = (datetime.utcnow() - timedelta(hours=hours + 24)).strftime("%Y-%m-%d")
     date_to = datetime.utcnow().strftime("%Y-%m-%d")
     try:
         news = _get("/company-news", {"symbol": symbol, "from": date_from, "to": date_to})

@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data")
 ARCHIVE_DIR = os.path.join(DATA_DIR, "archive")
 HISTORY_FILE = os.path.join(DATA_DIR, "history.json")
-ARCHIVE_LIMIT = 90
+ARCHIVE_LIMIT = 200  # asi 4 měsíce při dvou přehledech za pracovní den
 
 
 def _read_json(path, default):
@@ -48,6 +48,13 @@ def append_history(stocks, timestamp):
     history.append({"timestamp": timestamp, "prices": prices})
     _write_json(HISTORY_FILE, history)
     return history
+
+
+def hours_since_last_run(history, now):
+    """Kolik hodin uplynulo od posledního přehledu, None u úplně prvního."""
+    if not history:
+        return None
+    return (now - datetime.fromisoformat(history[-1]["timestamp"])).total_seconds() / 3600
 
 
 def get_week_change(history, symbol, current_price):
@@ -146,13 +153,14 @@ def _stock_entry(stock, ai_output):
     }
 
 
-def save_run(stocks, macro_news, ai_output, timestamp):
+def save_run(stocks, macro_news, ai_output, timestamp, prices_note=None):
     """Uloží kompletní data běhu pro web: latest.json + kopii do archivu."""
     # "macro" je nově pole položek pro feed; kdyby přišel string (stará
     # verze), uloží se do macro_analysis, se kterým web také umí pracovat.
     macro_value = ai_output.get("macro", "")
     run_data = {
         "timestamp": timestamp,
+        "prices_note": prices_note,
         "stocks": [_stock_entry(stock, ai_output) for stock in stocks],
         "macro_news": macro_news,
         "macro": macro_value if isinstance(macro_value, list) else None,

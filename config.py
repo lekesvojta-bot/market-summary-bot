@@ -40,8 +40,9 @@ TICKERS = [
     },
 ]
 
-# Kolik hodin zpátky brát novinky. Bot běží jednou denně a GitHub ho může
-# spustit se zpožděním, 30 hodin je rezerva, aby nevznikla mezera bez pokrytí.
-NEWS_LOOKBACK_HOURS = 30
+# Kolik hodin zpátky brát novinky: od posledního přehledu, ale vždy aspoň za
+# celý den a nejvýš za tolik, aby pondělní přehled pokryl i víkend.
+NEWS_MIN_HOURS = 24
+NEWS_MAX_HOURS = 72
 
 CLAUDE_MODEL = "claude-sonnet-5"

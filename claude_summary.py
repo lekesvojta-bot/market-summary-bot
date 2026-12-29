@@ -50,7 +50,7 @@ def _build_stock_section(stock):
     quote = stock["quote"]
     if quote:
         price_line = (
-            f"Cena: {quote['price']} USD, změna oproti včerejšku: {quote['change_pct']:+.2f} %, "
+            f"Cena: {quote['price']} USD, změna oproti předchozímu obchodnímu dni: {quote['change_pct']:+.2f} %, "
             f"denní rozpětí: {quote['day_low']}–{quote['day_high']} USD (otevřeno na {quote['day_open']} USD)"
         )
     else:
@@ -82,7 +82,7 @@ def _build_stock_section(stock):
     return f"### {stock['symbol']}\n{price_line}\n{extra_block}Novinky:\n{_format_news(stock['news'])}"
 
 
-def build_prompt(stocks, macro_news, weekly_recap):
+def build_prompt(stocks, macro_news, weekly_recap, prices_note=""):
     """`stocks` je seznam slovníků - viz main.py. `weekly_recap`: True na konci obchodního týdne."""
     stocks_block = "\n\n".join(_build_stock_section(stock) for stock in stocks)
     macro_block = _format_news(macro_news, with_meta=True)
@@ -101,6 +101,7 @@ def build_prompt(stocks, macro_news, weekly_recap):
     return f"""Jsi finanční analytik píšící pro laika, který chce rozumět dění na trhu. Na základě dat níže vytvoř výstup PŘESNĚ ve formátu JSON popsaném na konci.
 
 AKTUÁLNÍ ČAS: {current_time} (všechny časy jsou pražské)
+CENY: {prices_note or "aktuální"} (pokud nejsou z dnešního dne, nepiš o nich jako o dnešním vývoji a uveď, ze kterého dne jsou)
 U novinek k akciím je v hranaté závorce číslo novinky a v kulaté datum a čas vydání. Čísla novinek piš jen do "sources", nikdy do textů. Starší zprávy nepodávej jako čerstvé, a pokud si zprávy odporují, dej přednost novější.
 
 DATA PRO JEDNOTLIVÉ AKCIE:
@@ -318,13 +319,13 @@ def _ask_claude(prompt, symbols):
     return None
 
 
-def generate_summary(stocks, macro_news, weekly_recap=False):
+def generate_summary(stocks, macro_news, weekly_recap=False, prices_note=""):
     """Vrátí slovník s klíči telegram_message, stocks, macro, tips, glossary, weekly_recap.
 
     Poškozenou odpověď zkusí vygenerovat znovu. Když se to nepovede ani na
     MAX_ATTEMPTS pokusů, vezme nejlepší z nich a poškozené texty vynechá.
     """
-    prompt = build_prompt(stocks, macro_news, weekly_recap)
+    prompt = build_prompt(stocks, macro_news, weekly_recap, prices_note)
     symbols = [stock["symbol"] for stock in stocks]
     best = None  # (poškozené části, odpověď)
     for attempt in range(1, MAX_ATTEMPTS + 1):

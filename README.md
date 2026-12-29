@@ -1,6 +1,6 @@
 # Tržní notifikační bot
 
-Python bot, který jednou denně večer stáhne ceny a novinky pro NVDA, AMD, GOOGL,
+Python bot, který ve všední dny v 15:00 a 22:30 stáhne ceny a novinky pro NVDA, AMD, GOOGL,
 META, AAPL, MSFT a VUAA (přes SPY) z Finnhub API, nechá Claude API vygenerovat
 české shrnutí s odhadem dopadu a pošle ho na Telegram. Běží automaticky přes
 GitHub Actions.
@@ -61,9 +61,15 @@ Když jakýkoliv běh selže, bot pošle na Telegram upozornění s odkazem na l
 
 ## 5. Automatický běh
 
-Jakmile ruční test projde, není potřeba nic dalšího dělat — workflow poběží
-sám jednou denně večer podle rozvrhu v `.github/workflows/market-summary.yml`
-(cca 20:05 českého letního času; v zimě o hodinu později, viz komentář v souboru).
+Přehled vychází ve všední dny ve dvou časech (české pásmo):
+
+- **15:00** před otevřením amerických burz: nové zprávy, ceny z předchozího dne,
+- **22:30** po jejich zavření: konečné ceny dne.
+
+Přesně na čas bota spouští externí časovač, nastavení popisuje
+[CASOVAC.md](CASOVAC.md). Rozvrh v `.github/workflows/market-summary.yml` je
+záloha, protože GitHub běhy spouští i o několik hodin později. Když už přehled
+vyšel, záložní běh nic neudělá (`schedule_guard.py`).
 
 ## Struktura projektu
 
@@ -72,4 +78,5 @@ sám jednou denně večer podle rozvrhu v `.github/workflows/market-summary.yml`
 - `claude_summary.py` — sestavení promptu a volání Claude API
 - `telegram_sender.py` — odeslání zprávy přes Telegram Bot API
 - `main.py` — propojení všeho dohromady
+- `schedule_guard.py` — kontrola, jestli je záložní běh z rozvrhu potřeba
 - `.github/workflows/market-summary.yml` — plánované spouštění přes GitHub Actions

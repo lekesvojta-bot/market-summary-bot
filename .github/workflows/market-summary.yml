@@ -1,18 +1,15 @@
 name: Market Summary
 
 on:
+  # Na čas (po-pá 15:00 a 22:30) bota spouští externí časovač přes
+  # workflow_dispatch, návod je v CASOVAC.md. Rozvrh níže je jen záloha: GitHub
+  # ho spouští i o několik hodin později. Když už přehled vyšel, nic neudělá
+  # (schedule_guard.py).
   schedule:
-    # Časy jsou v UTC a GitHub cron neřeší letní/zimní čas.
-    # 18:05 UTC = cca 20:05 SELČ (letní čas, CEST, UTC+2).
-    # V zimě (CET, UTC+1) tak přijde zpráva o hodinu později (21:05).
-    # Pokud to vadí, dvakrát ročně tu číslo uprav o 1.
-    #
-    # Minuta je schválně 5, ne 0: GitHub Actions varuje, že spouštění přesně
-    # na celou hodinu je nejvytíženější čas a naplánovaný běh se pak může
-    # zpozdit nebo úplně přeskočit (přesně to se stalo ranní zprávě 10.7.).
-    #
-    # Jednou denně večer (dřív to bylo 3x denně - ráno/odpoledne/večer).
-    - cron: "5 18 * * *"
+    - cron: "10 15 * * 1-5"
+      timezone: "Europe/Prague"
+    - cron: "40 22 * * 1-5"
+      timezone: "Europe/Prague"
   workflow_dispatch: {}
 
 # Workflow potřebuje právo zapisovat do repa, protože po každém běhu
@@ -20,22 +17,36 @@ on:
 permissions:
   contents: write
 
+# Dva běhy najednou by si přepsaly data, druhý proto počká na první.
+concurrency:
+  group: market-summary
+
 jobs:
   send-market-summary:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repozitáře
         uses: actions/checkout@v4
+        with:
+          # Aktuální stav, ne ten z doby spuštění: běh mohl čekat na předchozí.
+          ref: master
 
       - name: Nastavit Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      - name: Zjistit, jestli přehled už nevyšel
+        id: guard
+        if: github.event_name == 'schedule'
+        run: python schedule_guard.py
+
       - name: Nainstalovat závislosti
+        if: steps.guard.outputs.run != 'false'
         run: pip install -r requirements.txt
 
       - name: Spustit bota
+        if: steps.guard.outputs.run != 'false'
         run: python main.py
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
@@ -44,6 +55,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
       - name: Commitnout data pro web
+        if: steps.guard.outputs.run != 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

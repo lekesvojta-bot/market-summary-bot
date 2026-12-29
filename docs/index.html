@@ -494,7 +494,8 @@
       </div>
       <div class="meta">
         <div class="updated"><span class="dot" id="statusDot"></span><span id="updatedAt">načítám data…</span></div>
-        <div>data: Finnhub · grafy: TradingView · analýza: Claude · 1× denně</div>
+        <div id="pricesNote" hidden></div>
+        <div>data: Finnhub · grafy: TradingView · analýza: Claude</div>
       </div>
     </header>
 
@@ -577,7 +578,7 @@
     </main>
 
     <footer>
-      <div>Data: Finnhub · Grafy: TradingView · Analýzy: Claude · Aktualizace 1× denně</div>
+      <div>Data: Finnhub · Grafy: TradingView · Analýzy: Claude · Aktualizace po–pá v 15:00 a 22:30</div>
       <a class="action" href="https://github.com/lekesvojta-bot/market-summary-bot">GitHub repozitář
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </footer>
@@ -1366,6 +1367,9 @@ function renderRun(run) {
   shownRun = run;
   document.getElementById("updatedAt").textContent =
     "aktualizováno " + fmtPragueDateTime(run.timestamp);
+  const pricesNote = document.getElementById("pricesNote");
+  pricesNote.hidden = !run.prices_note; // older runs
+  pricesNote.textContent = "ceny: " + run.prices_note;
   document.getElementById("subline").textContent =
     "Denní čtení pro watchlist " + run.stocks.map((s) => s.symbol).join(" · ");
 
