@@ -1,14 +1,20 @@
 import json
+import re
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-from anthropic import Anthropic
+from anthropic import Anthropic, APIError
 
 from config import ANTHROPIC_API_KEY, CLAUDE_MODEL
 
 client = Anthropic(api_key=ANTHROPIC_API_KEY)
 
 PRAGUE = ZoneInfo("Europe/Prague")
+
+# Kolikrát nejvýš se Claude zeptat, když vrátí poškozené texty (viz _find_problems).
+MAX_ATTEMPTS = 3
+# Kratší text je jen výplň typu "placeholder" nebo "x".
+MIN_TEXT_LENGTH = 40
 
 
 def _fmt_news_time(unix_timestamp, time_format="%H:%M"):
@@ -131,7 +137,9 @@ POŽADOVANÝ VÝSTUP - vrať POUZE validní JSON objekt (žádný text před ní
 
 6. "weekly_recap" (string nebo null): {recap_instruction}
 
-Piš vše česky. Neopakuj tyto pokyny ve výstupu.
+UVOZOVKY: uvnitř textů NIKDY nepoužívej znak " (ani zpětné lomítko před ním), předčasně by ukončil text. Názvy a citace piš výhradně do českých uvozovek „ a “.
+
+Každý text dokonči celou větou. Piš vše česky. Neopakuj tyto pokyny ve výstupu.
 """
 
 
@@ -204,10 +212,75 @@ def _output_schema(symbols):
     }
 
 
-def generate_summary(stocks, macro_news, weekly_recap=False):
-    """Vrátí slovník s klíči telegram_message, stocks, macro, tips, glossary, weekly_recap."""
-    prompt = build_prompt(stocks, macro_news, weekly_recap)
-    symbols = [stock["symbol"] for stock in stocks]
+def _is_damaged(text):
+    """Pozná výplň, prázdný text a text useknutý uprostřed věty.
+
+    Když Claude uvnitř textu napíše obyčejnou uvozovku, JSON tím text ukončí.
+    Odpověď je pak formálně v pořádku a API žádnou chybu nehlásí.
+    """
+    if not text or len(text.strip()) < MIN_TEXT_LENGTH:
+        return True
+    plain = re.sub(r"<[^>]+>", "", text)
+    # Mezera na konci = text skončil těsně před slovem v uvozovkách.
+    return plain.endswith(" ") or plain.rstrip()[-1] not in '.!?…)“”"'
+
+
+def _is_telegram_damaged(text, symbols):
+    # "Pojem dne" je poslední odstavec - když chybí, zpráva není celá.
+    return (
+        _is_damaged(text)
+        or "Pojem dne" not in text
+        or any(symbol not in text for symbol in symbols)
+    )
+
+
+def _find_problems(output, symbols, weekly_recap):
+    """Vrátí seznam poškozených částí odpovědi (prázdný = vše v pořádku)."""
+    problems = []
+    if _is_telegram_damaged(output["telegram_message"], symbols):
+        problems.append("telegram_message")
+    problems += [s for s in symbols if _is_damaged(output["stocks"][s]["analysis"])]
+    if not output["macro"] or any(_is_damaged(item["body"]) for item in output["macro"]):
+        problems.append("macro")
+    if not output["tips"] or any(_is_damaged(tip["reason"]) for tip in output["tips"]):
+        problems.append("tips")
+    if _is_damaged(output["glossary"]["explanation"]):
+        problems.append("glossary")
+    if weekly_recap and _is_damaged(output["weekly_recap"]):
+        problems.append("weekly_recap")
+    return problems
+
+
+def _prices_message(stocks):
+    """Náhradní zpráva pro Telegram, když se shrnutí nepodaří vygenerovat."""
+    lines = ["⚠️ Dnešní shrnutí se nepodařilo vygenerovat, posílám aspoň ceny."]
+    for stock in stocks:
+        quote = stock["quote"]
+        price = f"{quote['price']} USD ({quote['change_pct']:+.2f} %)" if quote else "cena nedostupná"
+        lines.append(f"<b>{stock['symbol']}</b>: {price}")
+    return "\n".join(lines)
+
+
+def _drop_damaged(output, problems, stocks):
+    """Odstraní poškozené texty. Web u prázdné analýzy napíše, že není k dispozici."""
+    if "telegram_message" in problems:
+        output["telegram_message"] = _prices_message(stocks)
+    for symbol, stock in output["stocks"].items():
+        if symbol in problems:
+            # Bez "outlook" si web odvodí odhad z denní změny ceny.
+            stock["analysis"] = ""
+            stock["outlook"] = None
+    output["macro"] = [item for item in output["macro"] if not _is_damaged(item["body"])]
+    output["tips"] = [tip for tip in output["tips"] if not _is_damaged(tip["reason"])]
+    if "glossary" in problems:
+        output["glossary"] = None
+    if "weekly_recap" in problems:
+        output["weekly_recap"] = None
+    return output
+
+
+def _ask_claude(prompt, symbols):
+    """Jeden dotaz na Claude. Vrátí slovník, nebo None, když odpověď není celá."""
     message = client.messages.create(
         model=CLAUDE_MODEL,
         max_tokens=16384,
@@ -216,7 +289,48 @@ def generate_summary(stocks, macro_news, weekly_recap=False):
         output_config={"format": {"type": "json_schema", "schema": _output_schema(symbols)}},
         messages=[{"role": "user", "content": prompt}],
     )
+    usage = message.usage
+    print(f"[claude] Tokeny: {usage.input_tokens} vstup, {usage.output_tokens} výstup")
+    # Jen "end_turn" znamená dokončenou odpověď (ne limit tokenů nebo odmítnutí).
+    if message.stop_reason != "end_turn":
+        print(f"[claude] Nedokončená odpověď: {message.stop_reason}")
+        return None
     for block in message.content:
         if block.type == "text":
-            return json.loads(block.text)
-    raise ValueError("Odpověď od Claude neobsahuje žádný textový blok.")
+            try:
+                return json.loads(block.text)
+            except json.JSONDecodeError as error:
+                print(f"[claude] Odpověď není platný JSON: {error}")
+    return None
+
+
+def generate_summary(stocks, macro_news, weekly_recap=False):
+    """Vrátí slovník s klíči telegram_message, stocks, macro, tips, glossary, weekly_recap.
+
+    Poškozenou odpověď zkusí vygenerovat znovu. Když se to nepovede ani na
+    MAX_ATTEMPTS pokusů, vezme nejlepší z nich a poškozené texty vynechá.
+    """
+    prompt = build_prompt(stocks, macro_news, weekly_recap)
+    symbols = [stock["symbol"] for stock in stocks]
+    best = None  # (poškozené části, odpověď)
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            output = _ask_claude(prompt, symbols)
+        except APIError as error:
+            # Máme-li už použitelnou odpověď, výpadek API ji nesmí zahodit.
+            if best is None:
+                raise
+            print(f"[claude] Pokus {attempt}/{MAX_ATTEMPTS} selhal: {error}")
+            break
+        if output is None:
+            continue
+        problems = _find_problems(output, symbols, weekly_recap)
+        if not problems:
+            return output
+        print(f"[claude] Pokus {attempt}/{MAX_ATTEMPTS}, poškozené texty: {', '.join(problems)}")
+        if best is None or len(problems) < len(best[0]):
+            best = (problems, output)
+    if best is None:
+        raise ValueError("Claude nevrátil žádnou dokončenou odpověď.")
+    problems, output = best
+    return _drop_damaged(output, problems, stocks)
