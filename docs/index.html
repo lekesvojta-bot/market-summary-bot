@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f0f0f">
 <title>Přehled trhu</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
   /* ---------- Tokens ---------- */
   :root{
@@ -142,6 +145,12 @@
     background:var(--color-gain); margin-right:var(--space-2);
   }
   .masthead .dot.err{ background:var(--color-loss); }
+
+  .offline-note{
+    padding:var(--space-3) var(--space-4);
+    background:var(--color-surface);
+    border-radius:var(--radius-sm);
+  }
 
   /* ---------- Day summary ---------- */
   .summary-grid{
@@ -398,6 +407,8 @@
         <div>data: Finnhub · analýza: Claude · 1× denně</div>
       </div>
     </header>
+
+    <p class="offline-note" id="offlineNote" role="status" hidden>Bez připojení. Vidíš poslední uložený přehled, starší běhy z archivu teď nejdou otevřít.</p>
 
     <main id="main">
 
@@ -1012,6 +1023,8 @@ function archiveLabel(fileName) {
 async function loadJson(path) {
   const response = await fetch(path, { cache: "no-store" });
   if (!response.ok) throw new Error(`Nelze načíst ${path} (HTTP ${response.status})`);
+  // Set by sw.js when the network failed and a saved copy was used.
+  document.getElementById("offlineNote").hidden = !response.headers.has("X-From-Cache");
   return response.json();
 }
 
@@ -1065,6 +1078,20 @@ function buildArchive(archiveIndex) {
   rebuild();
 }
 
+let loadedTimestamp = null;
+
+// An installed app stays open in the background for days, so look for a newer
+// run whenever the reader comes back to it or the connection returns.
+async function refreshIfNew() {
+  if (document.visibilityState !== "visible") return;
+  try {
+    const latest = await loadJson("data/latest.json");
+    if (latest.timestamp !== loadedTimestamp) location.reload();
+  } catch (error) {
+    // Still offline: keep what is on the screen.
+  }
+}
+
 async function init() {
   try {
     const [latest, hist, archiveIndex] = await Promise.all([
@@ -1073,6 +1100,7 @@ async function init() {
       loadJson("data/archive/index.json").catch(() => []),
     ]);
     history = hist;
+    loadedTimestamp = latest.timestamp;
     setupRangeSwitch();
     renderRun(latest);
     buildArchive(archiveIndex);
@@ -1084,6 +1112,9 @@ async function init() {
 }
 
 init();
+document.addEventListener("visibilitychange", refreshIfNew);
+window.addEventListener("online", refreshIfNew);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
 </body>
 </html>
