@@ -191,7 +191,57 @@
   .card-top .price .p{font-size:16px; font-weight:600;}
   .card-top .price .chg{display:block; font-size:12px; margin-top:2px;}
 
-  .spark{ width:100%; height:36px; display:block; margin:12px 0; }
+  /* ---------- Price chart ---------- */
+  .chart{ margin:12px 0; }
+  .plot{
+    position:relative;
+    height:52px;
+    cursor:crosshair;
+    touch-action:pan-y; /* svislý posun stránky funguje i s prstem na grafu */
+    outline:none;
+  }
+  .plot:focus-visible{ outline:1px solid var(--amber); outline-offset:4px; }
+  .plot svg{ width:100%; height:100%; display:block; overflow:visible; }
+  .plot path{ fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+  .plot .gap{
+    position:absolute; top:0; bottom:0;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; white-space:nowrap;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    color:var(--text-dim);
+    background:repeating-linear-gradient(135deg, rgba(139,150,165,0.13) 0 2px, transparent 2px 7px);
+  }
+  .plot .gap.active{ background-color:rgba(139,150,165,0.14); }
+  .plot .cross{ position:absolute; top:0; bottom:0; width:1px; background:var(--text-faint); pointer-events:none; }
+  .plot .marker{
+    position:absolute; width:8px; height:8px; margin:-4px 0 0 -4px;
+    border-radius:50%; box-shadow:0 0 0 2px var(--bg-elevated); pointer-events:none;
+  }
+  .readout{
+    display:flex; justify-content:space-between; gap:8px;
+    margin-top:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--text-dim);
+    white-space:nowrap;
+  }
+  .readout b{ color:var(--text); font-weight:600; }
+
+  .section-head{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 12px; margin-bottom:18px; }
+  .section-head .eyebrow{ flex:1; margin:0; white-space:nowrap; }
+  .range{ display:flex; gap:6px; }
+  .range button{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--text-dim);
+    background:none;
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:6px 10px;
+    cursor:pointer;
+  }
+  .range button:hover, .range button[aria-pressed="true"]{ border-color:var(--amber); color:var(--amber); }
 
   .badge{
     display:inline-block;
@@ -473,7 +523,14 @@
 
     <!-- Watchlist -->
     <section>
-      <div class="eyebrow">Sledované tickery</div>
+      <div class="section-head">
+        <div class="eyebrow">Sledované tickery</div>
+        <div class="range" id="rangeSwitch" role="group" aria-label="Období grafů">
+          <button type="button" data-range="week">Týden</button>
+          <button type="button" data-range="month">Měsíc</button>
+          <button type="button" data-range="all">Vše</button>
+        </div>
+      </div>
       <div class="grid" id="tickerGrid"></div>
     </section>
 
@@ -517,7 +574,7 @@
 <script>
 // Dashboard čte skutečná data generovaná botem (main.py -> storage.py):
 //   data/latest.json          poslední běh
-//   data/history.json         vývoj cen pro sparkline grafy
+//   data/history.json         vývoj cen pro grafy na kartách
 //   data/archive/index.json   seznam starších běhů
 // Kód počítá se současnou strukturou dat a zároveň umí využít bohatší
 // pole (outlook, macro jako seznam, earnings s časem...), až je bude
@@ -569,14 +626,191 @@ function fmtCzDate(dateString) {
   });
 }
 
-function sparkPath(vals) {
-  const w = 100, h = 32, min = Math.min(...vals), max = Math.max(...vals);
-  const range = (max - min) || 1;
-  return vals.map((v, i) => {
-    const x = (i / (vals.length - 1)) * w;
-    const y = h - ((v - min) / range) * h;
-    return (i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1);
-  }).join(" ");
+// ---------- Grafy cen ----------
+const DAY_MS = 86400000;
+const RANGE_DAYS = { week: 7, month: 30, all: Infinity };
+// Delší pauza mezi běhy je výpadek. Den bez běhu se kvůli zpoždění na GitHubu
+// občas stane, to ještě výpadek není.
+const OUTAGE_MS = 3 * DAY_MS;
+const PLOT_H = 52, PLOT_PAD = 5;
+
+let chartRange = "month";
+let charts = []; // funkce, které překreslí grafy na kartách po změně období
+
+function fmtDay(ms, withYear) {
+  return new Date(ms).toLocaleDateString("cs-CZ", {
+    timeZone: "Europe/Prague", day: "numeric", month: "numeric",
+    ...(withYear ? { year: "numeric" } : {}),
+  });
+}
+
+// Ceny akcie do zobrazeného běhu (u archivu tedy graf končí dnem toho běhu).
+function pricePoints(symbol, untilMs) {
+  return history
+    .filter((rec) => rec.prices[symbol])
+    .map((rec) => ({ t: Date.parse(rec.timestamp), price: rec.prices[symbol].price }))
+    .filter((point) => point.t <= untilMs)
+    .sort((a, b) => a.t - b.t);
+}
+
+// Vybere body ve zvoleném období a najde výpadky (oříznuté na jeho začátek).
+function chartWindow(all, range, endMs) {
+  const start = Math.max(all[0].t, endMs - RANGE_DAYS[range] * DAY_MS);
+  const gaps = [];
+  for (let i = 1; i < all.length; i++) {
+    const from = all[i - 1].t, to = all[i].t;
+    if (to - from > OUTAGE_MS && to > start) {
+      gaps.push({ from, to, drawFrom: Math.max(from, start) });
+    }
+  }
+  return { start, end: endMs, points: all.filter((point) => point.t >= start), gaps };
+}
+
+function buildChart(symbol, endMs) {
+  const all = pricePoints(symbol, endMs);
+  if (all.length < 2) return null;
+
+  const root = document.createElement("div");
+  root.className = "chart";
+  root.innerHTML = `
+    <div class="plot" tabindex="0" role="slider" aria-valuemin="0">
+      <svg viewBox="0 0 100 ${PLOT_H}" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+      <div class="cross" hidden></div>
+      <div class="marker" hidden></div>
+    </div>
+    <div class="readout"><span></span><b></b></div>`;
+  const plot = root.querySelector(".plot");
+  const path = root.querySelector("path");
+  const cross = root.querySelector(".cross");
+  const marker = root.querySelector(".marker");
+  const [left, right] = root.querySelector(".readout").children;
+  plot.setAttribute("aria-label", `Vývoj ceny ${symbol}, šipkami procházíš jednotlivé dny`);
+
+  let view, x, y, active = -1;
+
+  function clearActive() {
+    active = -1;
+    cross.hidden = marker.hidden = true;
+    for (const gap of view.gaps) gap.el.classList.remove("active");
+  }
+
+  // Klidový stav: skutečné rozmezí dat a změna mezi prvním a posledním bodem.
+  function showSummary() {
+    clearActive();
+    const first = view.points[0], last = view.points[view.points.length - 1];
+    if (view.points.length < 2) {
+      left.textContent = "málo dat pro toto období";
+      right.textContent = "";
+    } else {
+      left.textContent = `${fmtDay(first.t)} – ${fmtDay(last.t)}`;
+      right.textContent = fmtPct((last.price - first.price) / first.price * 100);
+    }
+    plot.setAttribute("aria-valuenow", view.points.length - 1);
+    plot.setAttribute("aria-valuetext", `${left.textContent} ${right.textContent}`);
+  }
+
+  function showPoint(index) {
+    clearActive();
+    active = index;
+    const point = view.points[index];
+    cross.style.left = marker.style.left = x(point.t) + "%";
+    marker.style.top = y(point.price) + "px";
+    cross.hidden = marker.hidden = false;
+    left.textContent = fmtDay(point.t, true);
+    right.textContent = fmtMoney(point.price);
+    plot.setAttribute("aria-valuenow", index);
+    plot.setAttribute("aria-valuetext", `${left.textContent} ${right.textContent}`);
+  }
+
+  function showGap(gap) {
+    clearActive();
+    gap.el.classList.add("active");
+    left.textContent = `výpadek ${fmtDay(gap.from)} – ${fmtDay(gap.to)}`;
+    right.textContent = "bez dat";
+  }
+
+  function onPointer(event) {
+    if (!view.points.length) return;
+    const box = plot.getBoundingClientRect();
+    const px = event.clientX - box.left;
+    const toPx = (t) => x(t) / 100 * box.width;
+    // U krajů výpadku mají přednost body, jinak by se na ně nedalo trefit.
+    const gap = view.gaps.find((g) => px > toPx(g.drawFrom) + (g.drawFrom === g.from ? 6 : -1) && px < toPx(g.to) - 6);
+    if (gap) return showGap(gap);
+    let nearest = 0;
+    view.points.forEach((point, i) => {
+      if (Math.abs(toPx(point.t) - px) < Math.abs(toPx(view.points[nearest].t) - px)) nearest = i;
+    });
+    showPoint(nearest);
+  }
+
+  function draw() {
+    if (view) for (const gap of view.gaps) gap.el.remove();
+    view = chartWindow(all, chartRange, endMs);
+    const { points, start, end } = view;
+    const prices = points.map((point) => point.price);
+    const min = Math.min(...prices), max = Math.max(...prices);
+    x = (t) => (end > start ? (t - start) / (end - start) * 100 : 50);
+    y = (price) => (max > min
+      ? PLOT_H - PLOT_PAD - (price - min) / (max - min) * (PLOT_H - 2 * PLOT_PAD)
+      : PLOT_H / 2);
+
+    // Přes výpadek se čára nevede, začne se nový úsek (L na stejné místo
+    // vykreslí i osamocený bod jako tečku).
+    path.setAttribute("d", points.map((point, i) => {
+      const pos = x(point.t).toFixed(2) + "," + y(point.price).toFixed(2);
+      const newPart = i === 0 || point.t - points[i - 1].t > OUTAGE_MS;
+      return newPart ? `M${pos}L${pos}` : `L${pos}`;
+    }).join(""));
+    const color = prices[prices.length - 1] < prices[0] ? "var(--loss)" : "var(--gain)";
+    path.style.stroke = marker.style.background = color;
+
+    for (const gap of view.gaps) {
+      const width = x(gap.to) - x(gap.drawFrom);
+      gap.el = document.createElement("div");
+      gap.el.className = "gap";
+      gap.el.style.left = x(gap.drawFrom) + "%";
+      gap.el.style.width = width + "%";
+      if (width > 25) gap.el.textContent = "bez dat";
+      plot.prepend(gap.el);
+    }
+    plot.setAttribute("aria-valuemax", points.length - 1);
+    showSummary();
+  }
+
+  plot.addEventListener("pointermove", onPointer);
+  plot.addEventListener("pointerdown", onPointer);
+  // Po klepnutí prstem hodnota zůstane, zmizí až klepnutím jinam (blur).
+  plot.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") showSummary(); });
+  plot.addEventListener("blur", showSummary);
+  plot.addEventListener("keydown", (event) => {
+    const last = view.points.length - 1;
+    const from = active < 0 ? last : active;
+    const target = {
+      ArrowLeft: active < 0 ? last : from - 1, ArrowDown: active < 0 ? last : from - 1,
+      ArrowRight: from + 1, ArrowUp: from + 1, Home: 0, End: last,
+    }[event.key];
+    if (event.key === "Escape") return showSummary();
+    if (target === undefined || last < 0) return;
+    event.preventDefault();
+    showPoint(Math.max(0, Math.min(last, target)));
+  });
+
+  charts.push(draw);
+  draw();
+  return root;
+}
+
+function setupRangeSwitch() {
+  const buttons = document.querySelectorAll("#rangeSwitch button");
+  const mark = () => buttons.forEach((button) =>
+    button.setAttribute("aria-pressed", button.dataset.range === chartRange));
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    chartRange = button.dataset.range;
+    mark();
+    charts.forEach((draw) => draw());
+  }));
+  mark();
 }
 
 // Odhad dopadu: preferuj strukturované pole od Claude (až bude backend
@@ -607,19 +841,13 @@ function lastEarningsLabel(last) {
     (last.quarter && last.year ? ` (${last.quarter}. fiskální čtvrtletí ${last.year})` : "");
 }
 
-function renderCard(stock, idx) {
+function renderCard(stock, idx, runTime) {
   const card = document.createElement("div");
   card.className = "card";
   const quote = stock.quote;
   const color = quote && quote.change_pct < 0 ? "var(--loss)" : "var(--gain)";
   const outlook = outlookOf(stock);
   const name = stock.name || COMPANY_NAMES[stock.symbol] || "";
-
-  const points = history
-    .map((rec) => rec.prices[stock.symbol])
-    .filter(Boolean)
-    .map((entry) => entry.price)
-    .slice(-30);
 
   const nextEarnings = nextEarningsText(stock);
   const last = stock.last_earnings; // zatím backend negeneruje, viz návrh
@@ -658,9 +886,6 @@ function renderCard(stock, idx) {
         <span class="chg" style="color:${color}">${quote ? esc(fmtPct(quote.change_pct)) : "cena nedostupná"}</span>
       </div>
     </div>
-    ${points.length >= 2 ? `<svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none">
-      <path d="${sparkPath(points)}" fill="none" stroke="${color}" stroke-width="1.6"/>
-    </svg>` : ""}
     <span class="badge ${outlook.cls}">${outlook.label}</span>
     ${stock.week_change_pct != null ? `<span class="badge week">7 dní: ${esc(fmtPct(stock.week_change_pct))}</span>` : ""}
     ${earningsHtml}
@@ -669,6 +894,9 @@ function renderCard(stock, idx) {
     <button class="note-toggle" id="toggle-${idx}">Zobrazit více ↓</button>
     ${newsLinks}
   `;
+
+  const chart = buildChart(stock.symbol, runTime);
+  if (chart) card.querySelector(".card-top").after(chart);
 
   const note = card.querySelector(`#note-${idx}`);
   const toggle = card.querySelector(`#toggle-${idx}`);
@@ -783,7 +1011,9 @@ function renderRun(run) {
 
   const grid = document.getElementById("tickerGrid");
   grid.replaceChildren();
-  run.stocks.forEach((stock, idx) => grid.appendChild(renderCard(stock, idx)));
+  charts = [];
+  const runTime = Date.parse(run.timestamp);
+  run.stocks.forEach((stock, idx) => grid.appendChild(renderCard(stock, idx, runTime)));
 
   renderMacro(run);
   renderTips(run);
@@ -868,6 +1098,7 @@ async function init() {
       loadJson("data/archive/index.json").catch(() => []),
     ]);
     history = hist;
+    setupRangeSwitch();
     renderRun(latest);
     buildArchive(archiveIndex);
   } catch (error) {
