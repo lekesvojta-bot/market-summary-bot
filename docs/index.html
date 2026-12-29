@@ -80,6 +80,7 @@
   a, button, summary{ transition:color var(--duration) var(--ease-in-out), background-color var(--duration) var(--ease-in-out); }
   :focus-visible{ outline:2px solid var(--color-accent); outline-offset:2px; border-radius:var(--radius-sm); }
   .hidden{ display:none; }
+  .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   .icon{ width:16px; height:16px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
   .skip-link{
@@ -207,7 +208,9 @@
     gap:var(--space-3);
     margin-bottom:var(--space-4);
   }
-  /* Eight periods: a menu on a phone, buttons where there is room for them */
+  /* Period of all cards: a menu on a phone, buttons where there is room for them.
+     Every card has its own menu as well. */
+  .range-label{ color:var(--color-text-muted); }
   #rangeSwitch{ display:none; }
   .range-menu{ position:relative; }
   .range-menu select{
@@ -246,7 +249,21 @@
   .card-top .name{ font-size:var(--text-sm); color:var(--color-text-muted); }
   .card-top .price{ text-align:right; white-space:nowrap; }
   .card-top .p{ display:block; font-size:var(--text-lg); font-weight:700; line-height:1.2; color:var(--color-text-strong); }
-  .change .period{ color:var(--color-text-muted); font-size:var(--text-sm); }
+  .card-range{ display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); margin-top:var(--space-2); }
+  /* Looks small, but the invisible select around it keeps a 44px tap area */
+  .card-range .range-menu{ height:28px; background:var(--color-surface); border-radius:var(--radius-sm); }
+  .card-range .range-menu:hover{ background:var(--color-surface-hover); }
+  .card-range select{
+    height:var(--tap);
+    margin:-8px 0;
+    padding:0 28px 0 var(--space-2);
+    background:transparent;
+    font-size:var(--text-sm);
+  }
+  .card-range select:focus-visible{ outline:none; }
+  .card-range .range-menu:has(:focus-visible){ outline:2px solid var(--color-accent); outline-offset:2px; }
+  .card-range option{ background:var(--color-surface); }
+  .change{ font-size:var(--text-lg); font-weight:700; white-space:nowrap; }
   .up-text{ color:var(--color-gain); }
   .down-text{ color:var(--color-loss); }
 
@@ -423,7 +440,7 @@
     .masthead{ flex-direction:row; justify-content:space-between; align-items:flex-end; padding:var(--space-7) 0 var(--space-5); }
     .masthead .meta{ text-align:right; white-space:nowrap; }
     .summary-col{ padding:var(--space-4); }
-    .range-menu{ display:none; }
+    .range-all{ display:none; }
     #rangeSwitch{ display:flex; }
     #rangeSwitch button{ padding:0 var(--space-3); font-size:var(--text-sm); }
     .grid{ grid-template-columns:1fr 1fr; }
@@ -506,12 +523,13 @@
       <!-- Watchlist -->
       <section>
         <div class="section-head">
-          <h2>Sledované tickery</h2>
-          <div class="range-menu">
-            <select id="rangeMenu" aria-label="Období grafů"></select>
+          <h2 class="visually-hidden">Akcie</h2>
+          <span class="range-label" id="rangeLabel">Období pro všechny akcie</span>
+          <div class="range-menu range-all">
+            <select id="rangeMenu" aria-labelledby="rangeLabel"></select>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </div>
-          <div class="options" id="rangeSwitch" role="group" aria-label="Období grafů">
+          <div class="options" id="rangeSwitch" role="group" aria-labelledby="rangeLabel">
             <button type="button" data-range="day" aria-pressed="true">Den</button>
             <button type="button" data-range="week" aria-pressed="false">Týden</button>
             <button type="button" data-range="month" aria-pressed="false">Měsíc</button>
@@ -643,10 +661,6 @@ function fmtCzDate(dateString) {
 const DAY_MS = 86400000;
 const RANGE_DAYS = { week: 7, month: 30 };
 const RANGE_MONTHS = { "3m": 3, "6m": 6, "1y": 12 };
-// Shown next to the change under the price. "All" has none in a TradingView chart.
-const RANGE_LABELS = {
-  day: "den", week: "týden", month: "měsíc", "3m": "3 měs.", "6m": "6 měs.", "1y": "1 rok", ytd: "YTD", all: "vše",
-};
 // A longer pause between runs is an outage. A single day without a run happens
 // because of delays on GitHub and does not count.
 const OUTAGE_MS = 3 * DAY_MS;
@@ -673,8 +687,8 @@ const TV_FRAMES = {
 // The embed only accepts periods listed here, each with the size of one point.
 const TV_RANGES = ["1d|1", "5d|15", "1m|60", "3m|1D", "6m|1D", "12m|1D", "ytd|1D", "all|1M"];
 
-let chartRange = "day";
-let charts = []; // redraw functions, called when the period changes
+let chartRange = "day"; // period of all cards, each can be switched on its own
+let charts = []; // {getRange, setRange} of every card
 
 function fmtDay(ms, withYear) {
   return new Date(ms).toLocaleDateString("cs-CZ", {
@@ -742,7 +756,7 @@ function dayWindow(quote) {
   return { start: 0, end: points.length - 1, points, gaps: [] };
 }
 
-// `onChange` gets the % change over the chosen period, null when unknown.
+// `onChange` gets the % change (null when unknown) and the period it covers.
 function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
   const all = pricePoints(symbol, endMs);
   if (all.length < 2) return null;
@@ -773,6 +787,7 @@ function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
   const [left, right] = readout.children;
   plot.setAttribute("aria-label", `Vývoj ceny ${symbol}, šipkami procházíš jednotlivé hodnoty`);
 
+  let range = chartRange;
   let view, x, y, active = -1;
   let tvChart = null, tvVisible = false;
 
@@ -796,17 +811,17 @@ function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
 
   function loadPeriod() {
     const box = tvChart.firstElementChild;
-    for (const frame of box.children) frame.hidden = frame.dataset.range !== chartRange;
-    if (box.querySelector(`[data-range="${chartRange}"]`)) return;
+    for (const frame of box.children) frame.hidden = frame.dataset.range !== range;
+    if (box.querySelector(`[data-range="${range}"]`)) return;
 
     const frame = document.createElement("div");
-    frame.dataset.range = chartRange;
+    frame.dataset.range = range;
     frame.innerHTML = `<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>`;
     const script = document.createElement("script");
     script.async = true;
     script.src = TV_SCRIPT;
     script.textContent = JSON.stringify({
-      symbols: [[`${TV_SYMBOLS[symbol]}|${TV_FRAMES[chartRange]}`]],
+      symbols: [[`${TV_SYMBOLS[symbol]}|${TV_FRAMES[range]}`]],
       dateRanges: TV_RANGES, hideDateRanges: true, // the page has its own switch
       width: "100%", height: "100%", autosize: true, locale: "en",
       colorTheme: "dark", isTransparent: true, chartOnly: true, noTimeScale: false,
@@ -845,13 +860,13 @@ function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
   // is close enough to the start; after an outage a "week" could be three days.
   function periodChange() {
     if (!quote) return null;
-    if (chartRange === "day") return quote.change_pct;
-    if (chartRange === "all" && tvChart) return null; // decades, not known here
-    const start = rangeStart(all, chartRange, endMs);
+    if (range === "day") return quote.change_pct;
+    if (range === "all" && tvChart) return null; // decades, not known here
+    const start = rangeStart(all, range, endMs);
     const distance = (point) => Math.abs(point.t - start);
     const base = all.reduce((best, point) => (distance(point) < distance(best) ? point : best));
     if (distance(base) <= BASE_TOLERANCE_MS) return (quote.price - base.price) / base.price * 100;
-    const known = periodReturns && periodReturns[chartRange];
+    const known = periodReturns && periodReturns[range];
     return known == null ? null : known;
   }
 
@@ -861,7 +876,7 @@ function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
     const first = view.points[0], last = view.points[view.points.length - 1];
     if (view.points.length < 2) {
       left.textContent = "málo dat pro toto období";
-    } else if (chartRange === "day") {
+    } else if (range === "day") {
       left.textContent = "";
     } else {
       const withYear = new Date(first.t).getFullYear() !== new Date(last.t).getFullYear();
@@ -913,7 +928,7 @@ function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
   function draw() {
     if (isLatest && TV_SYMBOLS[symbol] && (tvChart || navigator.onLine)) showTradingView();
     if (view) for (const gap of view.gaps) gap.el.remove();
-    view = chartRange === "day" ? dayWindow(quote) : chartWindow(all, chartRange, endMs);
+    view = range === "day" ? dayWindow(quote) : chartWindow(all, range, endMs);
     const { points, start, end } = view;
     const prices = points.map((point) => point.price);
     const min = Math.min(...prices), max = Math.max(...prices);
@@ -934,7 +949,7 @@ function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
     area.setAttribute("d", parts.map((part) =>
       `${outline(part)}V${PLOT_H}H${part[0][0]}Z`).join(""));
     const change = periodChange();
-    onChange(change);
+    onChange(change, range);
     readout.hidden = Boolean(tvChart);
     const falling = change != null ? change < 0 : prices[prices.length - 1] < prices[0];
     const color = falling ? "var(--color-loss)" : "var(--color-gain)";
@@ -972,28 +987,44 @@ function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
     showPoint(Math.max(0, Math.min(last, target)));
   });
 
-  charts.push(draw);
+  charts.push({
+    getRange: () => range,
+    setRange: (next) => { range = next; draw(); },
+  });
   draw();
   return root;
 }
 
-// The phone menu gets its options from the buttons, so both offer the same periods.
-function setupRangeSwitch() {
-  const buttons = [...document.querySelectorAll("#rangeSwitch button")];
+function rangeOptions() {
+  return [...document.querySelectorAll("#rangeSwitch button")]
+    .map((button) => new Option(button.textContent, button.dataset.range));
+}
+
+// Shows the common period. When a card has its own, nothing is selected, so that
+// choosing any period, even the previous one, applies it to all cards again.
+function markRange() {
+  const mixed = charts.some((chart) => chart.getRange() !== chartRange);
   const menu = document.getElementById("rangeMenu");
-  menu.replaceChildren(...buttons.map((button) => new Option(button.textContent, button.dataset.range)));
-  const mark = () => {
-    menu.value = chartRange;
-    buttons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.range === chartRange));
-  };
+  menu.options[0].hidden = !mixed;
+  menu.value = mixed ? "" : chartRange;
+  document.querySelectorAll("#rangeSwitch button").forEach((button) =>
+    button.setAttribute("aria-pressed", !mixed && button.dataset.range === chartRange));
+}
+
+function setupRangeSwitch() {
+  const menu = document.getElementById("rangeMenu");
+  const various = new Option("Různá", "");
+  various.disabled = true;
+  menu.replaceChildren(various, ...rangeOptions());
   const choose = (range) => {
     chartRange = range;
-    mark();
-    charts.forEach((draw) => draw());
+    charts.forEach((chart) => chart.setRange(range));
+    markRange();
   };
-  buttons.forEach((button) => button.addEventListener("click", () => choose(button.dataset.range)));
   menu.addEventListener("change", () => choose(menu.value));
-  mark();
+  document.querySelectorAll("#rangeSwitch button").forEach((button) =>
+    button.addEventListener("click", () => choose(button.dataset.range)));
+  markRange();
 }
 
 // How the news about the company reads according to Claude. It says nothing
@@ -1078,8 +1109,14 @@ function renderCard(stock, idx, runTime, isLatest) {
       </div>
       <div class="price">
         <span class="p">${quote ? esc(fmtMoney(quote.price)) : "—"}</span>
-        <span class="change">cena nedostupná</span>
       </div>
+    </div>
+    <div class="card-range">
+      <div class="range-menu">
+        <select aria-label="Období pro ${esc(stock.symbol)}"></select>
+        ${icon("down")}
+      </div>
+      <span class="change">cena nedostupná</span>
     </div>
     ${athHtml(stock)}
     <div class="chips">${newsToneChip(stock)}</div>
@@ -1095,15 +1132,23 @@ function renderCard(stock, idx, runTime, isLatest) {
   `;
 
   const changeEl = card.querySelector(".change");
-  const showChange = (pct, range = chartRange) => {
+  const menu = card.querySelector(".card-range select");
+  menu.replaceChildren(...rangeOptions());
+  const showChange = (pct, range) => {
+    menu.value = range;
     if (!quote) return;
-    const direction = pct == null ? "" : pct < 0 ? "down-text" : "up-text";
-    changeEl.innerHTML = `<span class="period">${RANGE_LABELS[range]}</span>
-      <span class="${direction}">${pct == null ? "—" : esc(fmtPct(pct))}</span>`;
+    changeEl.className = "change " + (pct == null ? "" : pct < 0 ? "down-text" : "up-text");
+    changeEl.textContent = pct == null ? "—" : fmtPct(pct);
   };
-  if (quote) showChange(quote.change_pct, "day");
+  showChange(quote ? quote.change_pct : null, "day");
   const chart = buildChart(stock.symbol, runTime, quote, stock.period_returns, isLatest, showChange);
-  if (chart) card.querySelector(".card-top").after(chart);
+  if (chart) {
+    const control = charts[charts.length - 1];
+    menu.addEventListener("change", () => { control.setRange(menu.value); markRange(); });
+    card.querySelector(".card-range").after(chart);
+  } else {
+    menu.parentElement.remove(); // too little history for a chart
+  }
 
   const detailsToggle = card.querySelector(".details-toggle");
   const toggleDetails = () => {
@@ -1349,6 +1394,7 @@ function renderRun(run) {
   document.getElementById("archiveNoteText").textContent =
     "Prohlížíš starší přehled z " + fmtPragueDateTime(run.timestamp) + ".";
   run.stocks.forEach((stock, idx) => grid.appendChild(renderCard(stock, idx, runTime, isLatest)));
+  markRange();
 
   renderMacro(run);
   renderTips(run);
