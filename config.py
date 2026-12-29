@@ -34,8 +34,8 @@ TICKERS = [
     },
 ]
 
-# Kolik hodin zpátky brát novinky. Bot běží zhruba každých 5-7 hodin,
-# 8 hodin je bezpečná rezerva, aby nevznikla mezera bez pokrytí.
-NEWS_LOOKBACK_HOURS = 8
+# Kolik hodin zpátky brát novinky. Bot běží jednou denně a GitHub ho může
+# spustit se zpožděním, 30 hodin je rezerva, aby nevznikla mezera bez pokrytí.
+NEWS_LOOKBACK_HOURS = 30
 
 CLAUDE_MODEL = "claude-sonnet-5"

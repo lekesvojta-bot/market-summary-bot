@@ -7,6 +7,10 @@ from config import FINNHUB_API_KEY
 
 BASE_URL = "https://finnhub.io/api/v1"
 
+# Kolik novinek nejvýš použít. Více novinek = delší prompt a dražší volání Claude.
+STOCK_NEWS_LIMIT = 20
+MACRO_NEWS_LIMIT = 8
+
 
 def _get(endpoint, params):
     params = {**params, "token": FINNHUB_API_KEY}
@@ -48,8 +52,38 @@ def get_quote(symbol):
 
 
 def _filter_recent(news_items, cutoff_timestamp):
+    """Vrátí novinky novější než cutoff, seřazené od nejnovější."""
     recent = [item for item in news_items if item.get("datetime", 0) >= cutoff_timestamp]
     recent.sort(key=lambda item: item["datetime"], reverse=True)
+    return recent
+
+
+def _spread_over_time(recent, cutoff_timestamp, limit):
+    """Vybere až `limit` novinek rovnoměrně z celého období (vstup od nejnovější).
+
+    Období se rozdělí na `limit` stejně dlouhých úseků a z každého se vezme
+    nejnovější novinka. Místa po prázdných úsecích doplní nejnovější zbylé.
+    """
+    if len(recent) <= limit:
+        return recent
+    slot_length = (time.time() - cutoff_timestamp) / limit
+    used_slots = set()
+    picked = []
+    rest = []
+    for item in recent:
+        slot = min(int((item["datetime"] - cutoff_timestamp) / slot_length), limit - 1)
+        if slot in used_slots:
+            rest.append(item)
+        else:
+            used_slots.add(slot)
+            picked.append(item)
+    picked += rest[: limit - len(picked)]
+    picked.sort(key=lambda item: item["datetime"], reverse=True)
+    return picked
+
+
+def _simplify(news_items):
+    """Nechá z novinek jen pole, která bot a web používají."""
     return [
         {
             "headline": item.get("headline", ""),
@@ -58,12 +92,12 @@ def _filter_recent(news_items, cutoff_timestamp):
             "url": item.get("url", ""),
             "datetime": item.get("datetime"),
         }
-        for item in recent[:8]
+        for item in news_items
     ]
 
 
 def get_company_news(symbol, hours):
-    """Vrátí novinky pro danou akcii za posledních `hours` hodin."""
+    """Vrátí až STOCK_NEWS_LIMIT novinek rovnoměrně z posledních `hours` hodin."""
     cutoff_timestamp = time.time() - hours * 3600
     # from/to bere Finnhub jen jako datum (ne čas), takže bereme o den víc
     # dozadu, aby se do výběru vešly i novinky těsně po půlnoci.
@@ -71,7 +105,8 @@ def get_company_news(symbol, hours):
     date_to = datetime.utcnow().strftime("%Y-%m-%d")
     try:
         news = _get("/company-news", {"symbol": symbol, "from": date_from, "to": date_to})
-        return _filter_recent(news, cutoff_timestamp)
+        recent = _filter_recent(news, cutoff_timestamp)
+        return _simplify(_spread_over_time(recent, cutoff_timestamp, STOCK_NEWS_LIMIT))
     except Exception as error:
         print(f"[finnhub] Nepodařilo se stáhnout novinky pro {symbol}: {error}")
         return []
@@ -125,11 +160,11 @@ def get_last_earnings(symbol):
 
 
 def get_general_market_news(hours):
-    """Vrátí obecné makro/tržní novinky za posledních `hours` hodin."""
+    """Vrátí MACRO_NEWS_LIMIT nejnovějších makro novinek za posledních `hours` hodin."""
     cutoff_timestamp = time.time() - hours * 3600
     try:
         news = _get("/news", {"category": "general"})
-        return _filter_recent(news, cutoff_timestamp)
+        return _simplify(_filter_recent(news, cutoff_timestamp)[:MACRO_NEWS_LIMIT])
     except Exception as error:
         print(f"[finnhub] Nepodařilo se stáhnout makro novinky: {error}")
         return []
