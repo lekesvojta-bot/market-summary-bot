@@ -59,8 +59,11 @@ def _build_stock_section(stock):
     last = stock.get("last_earnings")
     if last:
         verdict = "nad odhadem" if last["beat"] else "pod odhadem"
+        period = ""
+        if last.get("quarter") and last.get("year"):
+            period = f" ({last['quarter']}. fiskální čtvrtletí {last['year']})"
         extra_lines.append(
-            f"Poslední výsledky ({last['date']}): EPS {last['actual']} vs odhad "
+            f"Poslední výsledky{period}: EPS {last['actual']} vs odhad "
             f"{last['estimate']} ({verdict})"
         )
     if stock.get("note"):

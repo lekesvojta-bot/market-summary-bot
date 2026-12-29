@@ -136,8 +136,10 @@ def get_next_earnings(symbol):
 def get_last_earnings(symbol):
     """Vrátí poslední zveřejněné kvartální výsledky, nebo None (např. u ETF).
 
-    Formát: {"date", "actual", "estimate", "beat"} - beat=True znamená
-    zisk na akcii (EPS) nad odhadem analytiků.
+    Formát: {"date", "quarter", "year", "actual", "estimate", "beat"} - beat=True
+    znamená zisk na akcii (EPS) nad odhadem analytiků. "quarter" a "year" jsou
+    fiskální. "date" NENÍ den zveřejnění, ale konec čtvrtletí zaokrouhlený
+    Finnhubem na kalendářní - může být i v budoucnosti, proto ho nezobrazujeme.
     """
     try:
         data = _get("/stock/earnings", {"symbol": symbol})
@@ -150,6 +152,8 @@ def get_last_earnings(symbol):
             return None
         return {
             "date": latest["period"],
+            "quarter": latest.get("quarter"),
+            "year": latest.get("year"),
             "actual": round(actual, 2),
             "estimate": round(estimate, 2),
             "beat": actual >= estimate,

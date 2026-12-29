@@ -51,9 +51,9 @@ def append_history(stocks, timestamp):
 
 
 def get_week_change(history, symbol, current_price):
-    """% změna ceny oproti záznamu starému ~7 dní (nejstaršímu v okně 6-8 dní,
-    případně nejstaršímu dostupnému, pokud historie zatím tak dlouhá není).
-    Vrátí None, dokud není s čím srovnávat."""
+    """% změna ceny oproti záznamu starému ~7 dní (nejbližšímu 7 dnům v okně
+    6-8 dní). Vrátí None, když v okně žádný záznam není, např. po výpadku bota -
+    kratší období by se jinak na webu tvářilo jako týdenní změna."""
     if not history or not current_price:
         return None
     now = datetime.now(timezone.utc)
@@ -64,12 +64,12 @@ def get_week_change(history, symbol, current_price):
             continue
         recorded_at = datetime.fromisoformat(record["timestamp"])
         age_days = (now - recorded_at).total_seconds() / 86400
-        if age_days > 8:
+        if not 6 <= age_days <= 8:
             continue
-        if best is None or age_days > best[0]:
-            best = (age_days, entry["price"])
-    # Srovnání má smysl až od ~2 dnů historie, jinak je to jen denní změna.
-    if best is None or best[0] < 2:
+        distance = abs(age_days - 7)
+        if best is None or distance < best[0]:
+            best = (distance, entry["price"])
+    if best is None:
         return None
     old_price = best[1]
     return (current_price - old_price) / old_price * 100
