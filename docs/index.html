@@ -3,589 +3,474 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f0f0f">
 <title>Přehled trhu</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* ---------- Tokens ---------- */
   :root{
-    --bg:#0f1620;
-    --bg-elevated:#161f2c;
-    --bg-elevated-2:#1c2634;
-    --text:#e9e6de;
-    --text-dim:#8b96a5;
-    --text-faint:#5a6576;
-    --line:#26313f;
-    --gain:#4fd1a5;
-    --gain-bg:rgba(79,209,165,0.1);
-    --loss:#e2694b;
-    --loss-bg:rgba(226,105,75,0.1);
-    --amber:#d9a441;
-    --amber-bg:rgba(217,164,65,0.1);
+    color-scheme:dark;
+
+    --color-bg:#0f0f0f;
+    --color-surface:#2e2e2e;
+    --color-surface-hover:#3d3d3d;
+    --color-text:#dbdbdb;
+    --color-text-strong:#ffffff;
+    --color-text-muted:#a0a0a0;
+    --color-border:#2e2e2e;
+    --color-accent:#5b9cf6;
+    --color-inverse:#f2f2f2;
+    --color-on-inverse:#0f0f0f;
+
+    /* Price direction: text and line, solid badge, tinted chip */
+    --color-gain:#22ab94;
+    --color-gain-solid:#06806b;
+    --color-gain-tint:#10302b;
+    --color-gain-on-tint:#42bda8;
+    --color-loss:#f7525f;
+    --color-loss-solid:#cc2f3c;
+    --color-loss-tint:#3d1a1e;
+    --color-loss-on-tint:#f98088;
+
+    --space-1:4px;
+    --space-2:8px;
+    --space-3:12px;
+    --space-4:16px;
+    --space-5:24px;
+    --space-6:32px;
+    --space-7:48px;
+    --space-8:64px;
+    --space-9:96px;
+
+    --radius-sm:6px;
+    --radius-md:12px;
+
+    --font:'Trebuchet MS', Roboto, Ubuntu, system-ui, sans-serif;
+    --text-xs:0.8125rem;
+    --text-sm:0.875rem;
+    --text-base:1rem;
+    --text-lg:1.25rem;
+    --text-h2:clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem);
+    --text-h1:clamp(2rem, 1.7rem + 1.3vw, 2.75rem);
+
+    --tap:44px;
+    --ease-in-out:cubic-bezier(0.65, 0, 0.35, 1);
+    --duration:150ms;
   }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+
+  /* ---------- Base ---------- */
+  *{ box-sizing:border-box; }
   body{
     margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Source Serif 4', serif;
+    background:var(--color-bg);
+    color:var(--color-text);
+    font-family:var(--font);
+    font-size:var(--text-base);
     line-height:1.5;
-    -webkit-font-smoothing:antialiased;
+    overflow-wrap:break-word;
   }
-  .mono{font-family:'IBM Plex Mono', monospace;}
-  a{color:inherit;}
+  h1, h2, h3, h4, p{ margin:0; }
+  h1, h2, h3{ color:var(--color-text-strong); line-height:1.2; }
+  h2{ font-size:var(--text-h2); letter-spacing:-0.01em; }
+  h3{ font-size:var(--text-base); }
+  button{ font:inherit; }
+  a, button, summary{ transition:color var(--duration) var(--ease-in-out), background-color var(--duration) var(--ease-in-out); }
+  :focus-visible{ outline:2px solid var(--color-accent); outline-offset:2px; border-radius:var(--radius-sm); }
+  .hidden{ display:none; }
+  .icon{ width:16px; height:16px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+  .skip-link{
+    position:absolute; left:var(--space-4); top:var(--space-2); z-index:1;
+    padding:var(--space-3) var(--space-4);
+    background:var(--color-inverse); color:var(--color-on-inverse);
+    border-radius:var(--radius-sm);
+    transform:translateY(-200%);
+  }
+  .skip-link:focus{ transform:none; }
+
+  .wrap{ max-width:1280px; margin:0 auto; padding:0 var(--space-4); }
+  section{ padding:var(--space-5) 0; }
+  section > h2{ margin-bottom:var(--space-4); }
+
+  /* Plain text action in the accent color, with a comfortable tap area */
+  .action{
+    display:inline-flex;
+    align-items:center;
+    gap:var(--space-1);
+    min-height:var(--tap);
+    padding:0;
+    background:none;
+    border:none;
+    color:var(--color-accent);
+    font-size:var(--text-base);
+    font-weight:700;
+    text-decoration:none;
+    cursor:pointer;
+  }
+  .action:hover{ color:var(--color-text-strong); }
+
+  /* Selectable buttons: chart period and archive */
+  .options{ display:flex; flex-wrap:wrap; gap:var(--space-2); }
+  .options button{
+    min-height:var(--tap);
+    min-width:var(--tap);
+    padding:0 var(--space-4);
+    background:var(--color-surface);
+    color:var(--color-text);
+    border:none;
+    border-radius:var(--radius-sm);
+    cursor:pointer;
+  }
+  .options button:hover{ background:var(--color-surface-hover); }
+  .options button[aria-pressed="true"]{ background:var(--color-inverse); color:var(--color-on-inverse); font-weight:700; }
+  .options .action{ background:none; color:var(--color-accent); padding:0 var(--space-2); }
+  .options .action:hover{ background:none; color:var(--color-text-strong); }
 
   /* ---------- Masthead ---------- */
-  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
-  header.masthead{
-    padding:44px 0 30px;
-    border-bottom:1px solid var(--line);
+  .masthead{
     display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    flex-wrap:wrap;
-    gap:16px;
+    flex-direction:column;
+    gap:var(--space-4);
+    padding:var(--space-6) 0 var(--space-4);
   }
-  .masthead h1{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-size:38px;
-    letter-spacing:-0.01em;
-    margin:0 0 6px;
+  .masthead h1{ font-size:var(--text-h1); line-height:1.1; letter-spacing:-0.02em; margin-bottom:var(--space-2); }
+  .masthead .sub{ color:var(--color-text-muted); }
+  .masthead .meta{ font-size:var(--text-sm); color:var(--color-text-muted); }
+  .masthead .updated{ color:var(--color-text); }
+  .masthead .dot{
+    display:inline-block; width:8px; height:8px; border-radius:50%;
+    background:var(--color-gain); margin-right:var(--space-2);
   }
-  .masthead .sub{
-    color:var(--text-dim);
-    font-size:15px;
-    font-style:italic;
-  }
-  .masthead .meta{
-    text-align:right;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--text-faint);
-    line-height:1.7;
-  }
-  .masthead .meta .dot{
-    display:inline-block; width:6px; height:6px; border-radius:50%;
-    background:var(--gain); margin-right:6px;
-    box-shadow:0 0 6px var(--gain);
-  }
-  .masthead .meta .dot.err{ background:var(--loss); box-shadow:0 0 6px var(--loss); }
-
-  /* ---------- Section labels ---------- */
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:18px;
-  }
-  .eyebrow::after{
-    content:"";
-    flex:1;
-    height:1px;
-    background:var(--line);
-  }
-
-  section{padding:46px 0;}
-  section + section{border-top:1px solid var(--line);}
-  .hidden{display:none;}
+  .masthead .dot.err{ background:var(--color-loss); }
 
   /* ---------- Day summary ---------- */
-  .summary{ padding:34px 0; }
   .summary-grid{
     display:grid;
-    grid-template-columns:1fr 1fr 1.3fr;
-    background:var(--bg-elevated);
-    border:1px solid var(--line);
-    border-radius:3px;
+    border:1px solid var(--color-border);
+    border-radius:var(--radius-md);
   }
-  .summary-col{ padding:16px 20px; min-width:0; }
-  .summary-col + .summary-col{ border-left:1px solid var(--line); }
-  .summary-col h2{
-    font-family:'IBM Plex Mono', monospace;
-    font-weight:400;
-    font-size:11px;
-    letter-spacing:0.04em;
-    color:var(--text-dim);
-    margin:0 0 6px;
-  }
+  .summary-col{ padding:var(--space-4) var(--space-3); min-width:0; }
+  .summary-col + .summary-col{ border-top:1px solid var(--color-border); }
+  .summary-col h3{ margin-bottom:var(--space-2); }
   .summary-row{
     display:flex;
     justify-content:space-between;
-    gap:10px;
-    padding:4px 0;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:13px;
-    color:var(--text-dim);
+    align-items:center;
+    gap:var(--space-2);
+    min-height:var(--tap);
+    color:var(--color-text);
     text-decoration:none;
     white-space:nowrap;
   }
-  .summary-row b{ color:var(--text); font-weight:600; }
-  a.summary-row:hover b{ color:var(--amber); }
-  .summary-row .up{ color:var(--gain); }
-  .summary-row .down{ color:var(--loss); }
-  @media (max-width:760px){
-    .summary-grid{ grid-template-columns:1fr 1fr; }
-    .summary-col{ padding:14px; }
-    .summary-col.wide{ grid-column:1 / -1; border-left:none; border-top:1px solid var(--line); }
-    .summary-row{ padding:6px 0; }
+  .summary-row + .summary-row{ border-top:1px solid var(--color-border); }
+  .summary-row b{ color:var(--color-text-strong); }
+  a.summary-row:hover b{ color:var(--color-accent); }
+  .pct{
+    padding:2px var(--space-2);
+    border-radius:var(--radius-sm);
+    color:var(--color-text-strong);
+    font-size:var(--text-sm);
+    font-weight:700;
   }
+  .pct.up{ background:var(--color-gain-solid); }
+  .pct.down{ background:var(--color-loss-solid); }
 
-  /* ---------- Weekly recap (editorial) ---------- */
-  .recap p{
-    font-size:18px;
-    line-height:1.75;
-    color:#d8d4ca;
-    max-width:760px;
-  }
-  .recap p:first-of-type::first-letter{
-    font-family:'Fraunces', serif;
-    font-size:56px;
-    font-weight:600;
-    float:left;
-    line-height:0.8;
-    padding:6px 8px 0 0;
-    color:var(--amber);
-  }
+  /* ---------- Weekly recap ---------- */
+  #recapBody p{ max-width:65ch; font-size:1.125rem; line-height:1.6; }
+  #recapBody p + p{ margin-top:var(--space-4); }
 
-  /* ---------- Ticker grid ---------- */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:14px;
-  }
-  @media (max-width:760px){ .grid{grid-template-columns:1fr;} }
-
-  .card{
-    background:var(--bg-elevated);
-    border:1px solid var(--line);
-    border-radius:3px;
-    padding:20px;
-    scroll-margin-top:16px; /* odkazy ze souhrnu dne */
-    transition:border-color 0.15s ease, transform 0.15s ease;
-  }
-  .card:hover{ border-color:#37455a; transform:translateY(-1px); }
-
-  .card-top{
+  /* ---------- Stock cards ---------- */
+  .section-head{
     display:flex;
     justify-content:space-between;
-    align-items:flex-start;
-    margin-bottom:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:var(--space-3);
+    margin-bottom:var(--space-4);
   }
-  .card-top .sym{
-    font-family:'IBM Plex Mono', monospace;
-    font-weight:600;
-    font-size:16px;
-    letter-spacing:0.01em;
+  .grid{ display:grid; gap:var(--space-4); }
+  .card{
+    min-width:0;
+    padding:var(--space-4);
+    border:1px solid var(--color-border);
+    border-radius:var(--radius-md);
+    scroll-margin-top:var(--space-4);
   }
-  .card-top .name{
-    display:block;
-    font-family:'Source Serif 4', serif;
-    font-size:12.5px;
-    color:var(--text-faint);
-    margin-top:2px;
+  .card-top{ display:flex; align-items:center; gap:var(--space-3); }
+  .avatar{
+    flex:none;
+    display:grid; place-items:center;
+    width:40px; height:40px;
+    border-radius:50%;
+    background:var(--color-surface);
+    color:var(--color-text-strong);
+    font-size:var(--text-base);
+    font-weight:700;
   }
-  .card-top .price{
-    text-align:right;
-    font-family:'IBM Plex Mono', monospace;
-  }
-  .card-top .price .p{font-size:16px; font-weight:600;}
-  .card-top .price .chg{display:block; font-size:12px; margin-top:2px;}
+  .card-top .id{ flex:1; min-width:0; }
+  .card-top .name{ font-size:var(--text-sm); color:var(--color-text-muted); }
+  .card-top .price{ text-align:right; white-space:nowrap; }
+  .card-top .p{ display:block; font-size:var(--text-lg); font-weight:700; line-height:1.2; color:var(--color-text-strong); }
+  .up-text{ color:var(--color-gain); }
+  .down-text{ color:var(--color-loss); }
 
   /* ---------- Price chart ---------- */
-  .chart{ margin:12px 0; }
+  .chart{ margin:var(--space-4) 0; }
   .plot{
     position:relative;
-    height:52px;
+    height:112px;
     cursor:crosshair;
-    touch-action:pan-y; /* svislý posun stránky funguje i s prstem na grafu */
-    outline:none;
+    touch-action:pan-y; /* keeps vertical page scrolling when a finger is on the chart */
   }
-  .plot:focus-visible{ outline:1px solid var(--amber); outline-offset:4px; }
   .plot svg{ width:100%; height:100%; display:block; overflow:visible; }
-  .plot path{ fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+  .plot .line{ fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
   .plot .gap{
     position:absolute; top:0; bottom:0;
-    display:flex; align-items:center; justify-content:center;
+    display:grid; place-items:center;
     overflow:hidden; white-space:nowrap;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10px;
-    color:var(--text-dim);
-    background:repeating-linear-gradient(135deg, rgba(139,150,165,0.13) 0 2px, transparent 2px 7px);
+    background:#1a1a1a;
+    color:var(--color-text-muted);
+    font-size:var(--text-xs);
   }
-  .plot .gap.active{ background-color:rgba(139,150,165,0.14); }
-  .plot .cross{ position:absolute; top:0; bottom:0; width:1px; background:var(--text-faint); pointer-events:none; }
+  .plot .gap.active{ background:var(--color-surface); color:var(--color-text); }
+  .plot .cross{ position:absolute; top:0; bottom:0; width:1px; background:var(--color-text-muted); pointer-events:none; }
   .plot .marker{
     position:absolute; width:8px; height:8px; margin:-4px 0 0 -4px;
-    border-radius:50%; box-shadow:0 0 0 2px var(--bg-elevated); pointer-events:none;
+    border-radius:50%; box-shadow:0 0 0 2px var(--color-bg); pointer-events:none;
   }
   .readout{
-    display:flex; justify-content:space-between; gap:8px;
-    margin-top:8px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    color:var(--text-dim);
+    display:flex; justify-content:space-between; gap:var(--space-2);
+    margin-top:var(--space-2);
+    font-size:var(--text-sm);
+    color:var(--color-text-muted);
     white-space:nowrap;
   }
-  .readout b{ color:var(--text); font-weight:600; }
+  .readout b{ color:var(--color-text-strong); }
 
-  .section-head{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 12px; margin-bottom:18px; }
-  .section-head .eyebrow{ flex:1; margin:0; white-space:nowrap; }
-  .range{ display:flex; gap:6px; }
-  .range button{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    color:var(--text-dim);
-    background:none;
-    border:1px solid var(--line);
-    border-radius:2px;
-    padding:6px 10px;
-    cursor:pointer;
+  .chips{ display:flex; flex-wrap:wrap; gap:var(--space-2); }
+  .chip{
+    padding:2px var(--space-2);
+    border-radius:var(--radius-sm);
+    background:var(--color-surface);
+    color:var(--color-text);
+    font-size:var(--text-xs);
+    font-weight:700;
   }
-  .range button:hover, .range button[aria-pressed="true"]{ border-color:var(--amber); color:var(--amber); }
+  .chip.gain{ background:var(--color-gain-tint); color:var(--color-gain-on-tint); }
+  .chip.loss{ background:var(--color-loss-tint); color:var(--color-loss-on-tint); }
 
-  .badge{
-    display:inline-block;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10.5px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    padding:3px 8px;
-    border-radius:2px;
-    margin-bottom:10px;
-  }
-  .badge.gain{ color:var(--gain); background:var(--gain-bg); }
-  .badge.loss{ color:var(--loss); background:var(--loss-bg); }
-  .badge.neutral{ color:var(--text-dim); background:rgba(139,150,165,0.1); }
-  .badge.week{ color:var(--text-dim); background:rgba(139,150,165,0.1); margin-left:6px; }
-
-  .card .note-label{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-    margin:0 0 6px;
-  }
   .earnings{
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    background:var(--bg-elevated-2);
-    border:1px solid var(--line);
-    border-radius:2px;
-    padding:10px 12px;
-    margin:0 0 14px;
-    font-family:'IBM Plex Mono', monospace;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:var(--space-4);
+    margin-top:var(--space-4);
+    padding:var(--space-4) 0;
+    border-top:1px solid var(--color-border);
+    border-bottom:1px solid var(--color-border);
+    font-size:var(--text-sm);
   }
-  .earnings .col{ flex:1; min-width:0; }
-  .earnings .lbl{
-    font-size:9.5px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-    display:block;
-    margin-bottom:4px;
-  }
-  .earnings .val{
-    font-size:12.5px;
-    color:var(--text);
-  }
-  .earnings .col + .col{
-    border-left:1px solid var(--line);
-    padding-left:12px;
-  }
-  .earnings .beat{ color:var(--gain); }
-  .earnings .miss{ color:var(--loss); }
-  .card .note{
-    font-size:14px;
-    color:#c7c3ba;
-    line-height:1.6;
-    margin:0 0 8px;
-  }
-  .card .note.collapsed{
+  .earnings .lbl{ display:block; margin-bottom:var(--space-1); color:var(--color-text-muted); }
+
+  .card h4{ margin:var(--space-4) 0 var(--space-1); font-size:var(--text-base); color:var(--color-text-strong); }
+  .note.collapsed{
     display:-webkit-box;
     -webkit-line-clamp:3;
     -webkit-box-orient:vertical;
     overflow:hidden;
   }
-  .note-toggle{
-    background:none;
-    border:none;
-    padding:0;
-    cursor:pointer;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.04em;
-    color:var(--amber);
-    margin:0 0 14px;
+  .action[aria-expanded="true"] .icon, details[open] > .action .icon{ transform:rotate(180deg); }
+
+  .sources{ border-top:1px solid var(--color-border); margin-top:var(--space-2); padding-top:var(--space-2); }
+  .sources summary{ list-style:none; }
+  .sources summary::-webkit-details-marker{ display:none; }
+  .news{
     display:block;
-  }
-  .note-toggle:hover{ text-decoration:underline; }
-  .card .sources{
-    border-top:1px solid var(--line);
-    padding-top:10px;
-  }
-  .card .sources summary{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.04em;
-    color:var(--text-faint);
-    cursor:pointer;
-    list-style:none;
-  }
-  .card .sources summary::-webkit-details-marker{ display:none; }
-  .card .sources summary:hover{ color:var(--amber); }
-  .card .sources[open] summary{ margin-bottom:8px; }
-  .card .news{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
-    color:var(--text-faint);
-    display:block;
+    padding:var(--space-3) 0;
+    color:var(--color-text);
     text-decoration:none;
-    padding:3px 0;
   }
-  .card .news:hover{ color:var(--text-dim); }
+  .news + .news{ border-top:1px solid var(--color-border); }
+  .news span{ display:block; font-size:var(--text-sm); color:var(--color-text-muted); }
+  .news:hover{ color:var(--color-accent); }
 
   /* ---------- Macro ---------- */
   .macro-item{
-    display:flex;
-    gap:16px;
-    padding:16px 0;
-    border-bottom:1px solid var(--line);
-  }
-  .macro-item:last-child{border-bottom:none;}
-  .macro-item .time{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--text-faint);
-    white-space:nowrap;
-    padding-top:2px;
-    min-width:44px;
-  }
-  .macro-item .body h3{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-size:17px;
-    margin:0 0 6px;
-  }
-  .macro-item .body p{
-    font-size:14.5px;
-    color:#c7c3ba;
-    margin:0 0 6px;
-    line-height:1.6;
-  }
-  .macro-item .body a{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
-    color:var(--text-faint);
-    text-decoration:none;
-  }
-  .macro-item .body a:hover{ color:var(--amber); }
-
-  /* ---------- Two-col: tips + term ---------- */
-  .split{
     display:grid;
-    grid-template-columns:1.4fr 1fr;
-    gap:22px;
+    gap:var(--space-1) var(--space-5);
+    padding:var(--space-4) 0;
+    border-top:1px solid var(--color-border);
   }
-  @media (max-width:760px){ .split{grid-template-columns:1fr;} }
+  .macro-item:first-child{ border-top:none; padding-top:0; }
+  .macro-item .time{ font-size:var(--text-sm); color:var(--color-text-muted); }
+  .macro-item h3{ font-size:var(--text-lg); margin-bottom:var(--space-2); }
+  .macro-item p{ max-width:75ch; }
 
-  .tips-list{
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-  }
+  /* ---------- Tips and term of the day ---------- */
+  .split{ display:grid; gap:var(--space-7); }
+  .split > *{ min-width:0; }
+  .split h2{ margin-bottom:var(--space-4); }
   .tip-card{
-    display:flex;
-    gap:14px;
-    align-items:flex-start;
-    padding:14px 0;
-    border-bottom:1px solid var(--line);
+    display:grid;
+    gap:var(--space-2) var(--space-3);
+    padding:var(--space-4) 0;
+    border-top:1px solid var(--color-border);
   }
-  .tip-card:last-child{border-bottom:none;}
-  .tip-card .tip-sym{
-    font-family:'IBM Plex Mono', monospace;
-    font-weight:600;
-    font-size:14px;
-    min-width:58px;
-    flex-shrink:0;
-    padding-top:1px;
-  }
-  .tip-card .tip-body h4{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-size:15px;
-    margin:0 0 4px;
-  }
-  .tip-card .tip-body p{
-    font-size:13.5px;
-    color:#c7c3ba;
-    margin:0;
-    line-height:1.55;
-  }
-  .tip-card .tip-tag{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-    display:block;
-    margin-top:5px;
-  }
-  .disclaimer{
-    font-size:12px;
-    color:var(--text-faint);
-    font-style:italic;
-    margin-top:14px;
-  }
-
+  .tip-card:first-child{ border-top:none; padding-top:0; }
+  .tip-card .chip{ justify-self:start; align-self:start; }
+  .tip-card h3{ margin-bottom:var(--space-1); }
+  .tip-tag{ display:block; margin-top:var(--space-1); font-size:var(--text-sm); color:var(--color-text-muted); }
+  .disclaimer{ max-width:65ch; margin-top:var(--space-3); font-size:var(--text-sm); color:var(--color-text-muted); }
   .term{
-    background:var(--bg-elevated);
-    border:1px solid var(--line);
-    border-left:2px solid var(--amber);
-    padding:20px;
-    border-radius:2px;
+    align-self:start;
+    padding:var(--space-5) var(--space-4);
+    border:1px solid var(--color-border);
+    border-radius:var(--radius-md);
   }
-  .term .eyebrow{margin-bottom:12px;}
-  .term h3{
-    font-family:'Fraunces', serif;
-    font-size:20px;
-    margin:0 0 8px;
-    color:var(--amber);
-  }
-  .term p{ font-size:14.5px; color:#c7c3ba; margin:0; line-height:1.6;}
+  .term h3{ font-size:var(--text-lg); margin-bottom:var(--space-2); }
 
-  /* ---------- Archive ---------- */
-  .archive{
+  footer{
     display:flex;
     justify-content:space-between;
     align-items:center;
     flex-wrap:wrap;
-    gap:12px;
+    gap:var(--space-2) var(--space-5);
+    margin-top:var(--space-5);
+    padding:var(--space-4) 0 var(--space-6);
+    border-top:1px solid var(--color-border);
+    font-size:var(--text-sm);
+    color:var(--color-text-muted);
   }
-  .archive-list{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-  }
-  .archive-list a{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--text-dim);
-    text-decoration:none;
-    border:1px solid var(--line);
-    padding:6px 12px;
-    border-radius:2px;
-    cursor:pointer;
-  }
-  .archive-list a:hover{ border-color:var(--amber); color:var(--amber); }
-  .archive-list a.active{ border-color:var(--amber); color:var(--amber); }
+  footer .action{ font-size:var(--text-sm); }
 
-  footer{
-    padding:30px 0 50px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
-    color:var(--text-faint);
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:10px;
+  /* ---------- Larger screens ---------- */
+  @media (min-width:360px){
+    .summary-grid{ grid-template-columns:1fr 1fr; }
+    .summary-col:nth-child(2){ border-top:none; border-left:1px solid var(--color-border); }
+    .summary-col.wide{ grid-column:1 / -1; }
   }
-  footer a{ color:var(--text-dim); text-decoration:none; }
-  footer a:hover{ color:var(--amber); }
+  @media (min-width:768px){
+    .wrap{ padding:0 var(--space-5); }
+    section{ padding:var(--space-6) 0; }
+    .masthead{ flex-direction:row; justify-content:space-between; align-items:flex-end; padding:var(--space-7) 0 var(--space-5); }
+    .masthead .meta{ text-align:right; white-space:nowrap; }
+    .summary-col{ padding:var(--space-4); }
+    .grid{ grid-template-columns:1fr 1fr; }
+    .tip-card{ grid-template-columns:96px 1fr; }
+    .macro-item{ grid-template-columns:72px 1fr; }
+    .macro-item .time{ padding-top:3px; }
+  }
+  @media (min-width:1024px){
+    .wrap{ padding:0 var(--space-6); }
+    section{ padding:var(--space-7) 0; }
+    section.summary{ padding-top:var(--space-5); }
+    section > h2, .section-head, .split h2{ margin-bottom:var(--space-5); }
+    .summary-grid{ grid-template-columns:1fr 1fr 1.3fr; }
+    .summary-col.wide{ grid-column:auto; border-top:none; border-left:1px solid var(--color-border); }
+    .grid{ grid-template-columns:repeat(3, 1fr); gap:var(--space-5); }
+    .card-top{ min-height:64px; } /* a two-line company name must not shift the chart */
+    .split{ grid-template-columns:1.4fr 1fr; gap:var(--space-8); }
+    .term{ padding:var(--space-5); }
+  }
+  @media (min-width:1200px){
+    .card-top{ min-height:0; }
+  }
+  @media (prefers-reduced-motion:no-preference){
+    html{ scroll-behavior:smooth; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    a, button, summary{ transition:none; }
+  }
 </style>
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Přeskočit na obsah</a>
 
   <div class="wrap">
 
     <header class="masthead">
       <div>
         <h1>Přehled trhu</h1>
-        <div class="sub" id="subline">Denní čtení pro watchlist</div>
+        <p class="sub" id="subline">Denní čtení pro watchlist</p>
       </div>
       <div class="meta">
-        <div><span class="dot" id="statusDot"></span><span id="updatedAt">načítám data…</span></div>
+        <div class="updated"><span class="dot" id="statusDot"></span><span id="updatedAt">načítám data…</span></div>
         <div>data: Finnhub · analýza: Claude · 1× denně</div>
       </div>
     </header>
 
-    <!-- Day summary -->
-    <section class="summary">
-      <div class="eyebrow">Souhrn dne</div>
-      <div class="summary-grid" id="summaryGrid"></div>
-    </section>
+    <main id="main">
 
-    <!-- Weekly recap -->
-    <section class="recap hidden" id="recapSection">
-      <div class="eyebrow">Týdenní rekapitulace</div>
-      <div id="recapBody"></div>
-    </section>
+      <!-- Day summary -->
+      <section class="summary">
+        <h2>Souhrn dne</h2>
+        <div class="summary-grid" id="summaryGrid"></div>
+      </section>
 
-    <!-- Watchlist -->
-    <section>
-      <div class="section-head">
-        <div class="eyebrow">Sledované tickery</div>
-        <div class="range" id="rangeSwitch" role="group" aria-label="Období grafů">
-          <button type="button" data-range="week">Týden</button>
-          <button type="button" data-range="month">Měsíc</button>
-          <button type="button" data-range="all">Vše</button>
+      <!-- Weekly recap -->
+      <section class="recap hidden" id="recapSection">
+        <h2>Týdenní rekapitulace</h2>
+        <div id="recapBody"></div>
+      </section>
+
+      <!-- Watchlist -->
+      <section>
+        <div class="section-head">
+          <h2>Sledované tickery</h2>
+          <div class="options" id="rangeSwitch" role="group" aria-label="Období grafů">
+            <button type="button" data-range="week" aria-pressed="false">Týden</button>
+            <button type="button" data-range="month" aria-pressed="true">Měsíc</button>
+            <button type="button" data-range="all" aria-pressed="false">Vše</button>
+          </div>
         </div>
-      </div>
-      <div class="grid" id="tickerGrid"></div>
-    </section>
+        <div class="grid" id="tickerGrid"></div>
+      </section>
 
-    <!-- Macro -->
-    <section>
-      <div class="eyebrow">Makro</div>
-      <div id="macroList"></div>
-    </section>
+      <!-- Macro -->
+      <section>
+        <h2>Makro</h2>
+        <div id="macroList"></div>
+      </section>
 
-    <!-- Tips + term of the day -->
-    <section>
-      <div class="split">
-        <div class="tips">
-          <div class="eyebrow">Tipy k prozkoumání</div>
-          <div class="tips-list" id="tipsList"></div>
-          <div class="disclaimer">Jen nápady k vlastnímu průzkumu založené na obecných tržních trendech — NEJDE o investiční doporučení. Než cokoliv koupíš, udělej si vlastní analýzu.</div>
+      <!-- Tips and term of the day -->
+      <section>
+        <div class="split">
+          <div class="tips">
+            <h2>Tipy k prozkoumání</h2>
+            <div id="tipsList"></div>
+            <p class="disclaimer">Jen nápady k vlastnímu průzkumu založené na obecných tržních trendech — NEJDE o investiční doporučení. Než cokoliv koupíš, udělej si vlastní analýzu.</p>
+          </div>
+          <div class="term hidden" id="termBox">
+            <h2>Pojem dne</h2>
+            <h3 id="termName"></h3>
+            <p id="termText"></p>
+          </div>
         </div>
-        <div class="term hidden" id="termBox">
-          <div class="eyebrow">Pojem dne</div>
-          <h3 id="termName"></h3>
-          <p id="termText"></p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Archive -->
-    <section>
-      <div class="archive">
-        <div class="eyebrow" style="margin:0; flex:none;">Archiv běhů</div>
-        <div class="archive-list" id="archiveList"></div>
-      </div>
-    </section>
+      <!-- Archive -->
+      <section>
+        <h2>Archiv běhů</h2>
+        <div class="options" id="archiveList"></div>
+      </section>
+
+    </main>
 
     <footer>
       <div>Data: Finnhub · Analýzy: Claude · Aktualizace 1× denně</div>
-      <div><a href="https://github.com/lekesvojta-bot/market-summary-bot">GitHub repozitář ↗</a></div>
+      <a class="action" href="https://github.com/lekesvojta-bot/market-summary-bot">GitHub repozitář
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </footer>
 
   </div>
 
 <script>
-// Dashboard čte skutečná data generovaná botem (main.py -> storage.py):
-//   data/latest.json          poslední běh
-//   data/history.json         vývoj cen pro grafy na kartách
-//   data/archive/index.json   seznam starších běhů
-// Kód počítá se současnou strukturou dat a zároveň umí využít bohatší
-// pole (outlook, macro jako seznam, earnings s časem...), až je bude
-// backend generovat.
+// The page reads data written by the bot (main.py -> storage.py):
+//   data/latest.json          latest run
+//   data/history.json         prices for the charts on the cards
+//   data/archive/index.json   list of older runs
+// Older archived runs lack some fields (outlook, macro as a list, earnings
+// time...), so every renderer has a fallback for them.
 
 const COMPANY_NAMES = {
   NVDA: "NVIDIA Corp.",
@@ -603,7 +488,17 @@ const EARNINGS_HOUR = {
   dmh: "během obchodování",
 };
 
+// Lucide icons
+const ICONS = {
+  down: "m6 9 6 6 6-6",
+  external: "M7 17 17 7M8 7h9v9",
+};
+
 let history = [];
+
+function icon(name) {
+  return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+}
 
 function esc(value) {
   const div = document.createElement("div");
@@ -616,7 +511,7 @@ function fmtMoney(value) {
 }
 
 function fmtPct(value) {
-  return (value >= 0 ? "+" : "") + Number(value).toFixed(2) + "%";
+  return (value >= 0 ? "+" : "") + Number(value).toFixed(2).replace("-", "\u2212") + "%";
 }
 
 function fmtPragueDateTime(isoString) {
@@ -633,16 +528,16 @@ function fmtCzDate(dateString) {
   });
 }
 
-// ---------- Grafy cen ----------
+// ---------- Price charts ----------
 const DAY_MS = 86400000;
 const RANGE_DAYS = { week: 7, month: 30, all: Infinity };
-// Delší pauza mezi běhy je výpadek. Den bez běhu se kvůli zpoždění na GitHubu
-// občas stane, to ještě výpadek není.
+// A longer pause between runs is an outage. A single day without a run happens
+// because of delays on GitHub and does not count.
 const OUTAGE_MS = 3 * DAY_MS;
-const PLOT_H = 52, PLOT_PAD = 5;
+const PLOT_H = 112, PLOT_PAD = 8;
 
 let chartRange = "month";
-let charts = []; // funkce, které překreslí grafy na kartách po změně období
+let charts = []; // redraw functions, called when the period changes
 
 function fmtDay(ms, withYear) {
   return new Date(ms).toLocaleDateString("cs-CZ", {
@@ -651,7 +546,7 @@ function fmtDay(ms, withYear) {
   });
 }
 
-// Ceny akcie do zobrazeného běhu (u archivu tedy graf končí dnem toho běhu).
+// Prices up to the displayed run, so charts of archived runs end on their day.
 function pricePoints(symbol, untilMs) {
   return history
     .filter((rec) => rec.prices[symbol])
@@ -660,7 +555,7 @@ function pricePoints(symbol, untilMs) {
     .sort((a, b) => a.t - b.t);
 }
 
-// Vybere body ve zvoleném období a najde výpadky (oříznuté na jeho začátek).
+// Points inside the chosen period plus outages, clipped to its start.
 function chartWindow(all, range, endMs) {
   const start = Math.max(all[0].t, endMs - RANGE_DAYS[range] * DAY_MS);
   const gaps = [];
@@ -681,13 +576,22 @@ function buildChart(symbol, endMs) {
   root.className = "chart";
   root.innerHTML = `
     <div class="plot" tabindex="0" role="slider" aria-valuemin="0">
-      <svg viewBox="0 0 100 ${PLOT_H}" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+      <svg viewBox="0 0 100 ${PLOT_H}" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="fill-${esc(symbol)}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0.28"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+        </linearGradient></defs>
+        <path class="area" fill="url(#fill-${esc(symbol)})"/>
+        <path class="line"/>
+      </svg>
       <div class="cross" hidden></div>
-      <div class="marker" hidden></div>
+      <div class="marker"></div>
     </div>
     <div class="readout"><span></span><b></b></div>`;
   const plot = root.querySelector(".plot");
-  const path = root.querySelector("path");
+  const svg = root.querySelector("svg");
+  const line = root.querySelector(".line");
+  const area = root.querySelector(".area");
   const cross = root.querySelector(".cross");
   const marker = root.querySelector(".marker");
   const [left, right] = root.querySelector(".readout").children;
@@ -697,11 +601,18 @@ function buildChart(symbol, endMs) {
 
   function clearActive() {
     active = -1;
-    cross.hidden = marker.hidden = true;
+    cross.hidden = true;
     for (const gap of view.gaps) gap.el.classList.remove("active");
+    if (view.points.length) placeMarker(view.points[view.points.length - 1]);
   }
 
-  // Klidový stav: skutečné rozmezí dat a změna mezi prvním a posledním bodem.
+  // The dot sits on the last point and moves to the one being read.
+  function placeMarker(point) {
+    marker.style.left = x(point.t) + "%";
+    marker.style.top = y(point.price) + "px";
+  }
+
+  // Idle state: the real date span and the change between its first and last point.
   function showSummary() {
     clearActive();
     const first = view.points[0], last = view.points[view.points.length - 1];
@@ -720,9 +631,9 @@ function buildChart(symbol, endMs) {
     clearActive();
     active = index;
     const point = view.points[index];
-    cross.style.left = marker.style.left = x(point.t) + "%";
-    marker.style.top = y(point.price) + "px";
-    cross.hidden = marker.hidden = false;
+    placeMarker(point);
+    cross.style.left = x(point.t) + "%";
+    cross.hidden = false;
     left.textContent = fmtDay(point.t, true);
     right.textContent = fmtMoney(point.price);
     plot.setAttribute("aria-valuenow", index);
@@ -741,7 +652,7 @@ function buildChart(symbol, endMs) {
     const box = plot.getBoundingClientRect();
     const px = event.clientX - box.left;
     const toPx = (t) => x(t) / 100 * box.width;
-    // U krajů výpadku mají přednost body, jinak by se na ně nedalo trefit.
+    // Near the edges of an outage points win, otherwise they could not be hit.
     const gap = view.gaps.find((g) => px > toPx(g.drawFrom) + (g.drawFrom === g.from ? 6 : -1) && px < toPx(g.to) - 6);
     if (gap) return showGap(gap);
     let nearest = 0;
@@ -762,15 +673,20 @@ function buildChart(symbol, endMs) {
       ? PLOT_H - PLOT_PAD - (price - min) / (max - min) * (PLOT_H - 2 * PLOT_PAD)
       : PLOT_H / 2);
 
-    // Přes výpadek se čára nevede, začne se nový úsek (L na stejné místo
-    // vykreslí i osamocený bod jako tečku).
-    path.setAttribute("d", points.map((point, i) => {
-      const pos = x(point.t).toFixed(2) + "," + y(point.price).toFixed(2);
-      const newPart = i === 0 || point.t - points[i - 1].t > OUTAGE_MS;
-      return newPart ? `M${pos}L${pos}` : `L${pos}`;
-    }).join(""));
-    const color = prices[prices.length - 1] < prices[0] ? "var(--loss)" : "var(--gain)";
-    path.style.stroke = marker.style.background = color;
+    // The line is not drawn across an outage, a new part starts after it.
+    // A part always has an L command, so a lone point still shows as a dot.
+    const parts = [];
+    points.forEach((point, i) => {
+      if (i === 0 || point.t - points[i - 1].t > OUTAGE_MS) parts.push([]);
+      parts[parts.length - 1].push([x(point.t).toFixed(2), y(point.price).toFixed(2)]);
+    });
+    const outline = (part) => `M${part[0]}` + part.map((pos) => `L${pos}`).join("");
+    line.setAttribute("d", parts.map(outline).join(""));
+    area.setAttribute("d", parts.map((part) =>
+      `${outline(part)}V${PLOT_H}H${part[0][0]}Z`).join(""));
+    const color = prices[prices.length - 1] < prices[0] ? "var(--color-loss)" : "var(--color-gain)";
+    svg.style.color = marker.style.background = color;
+    marker.hidden = !points.length;
 
     for (const gap of view.gaps) {
       const width = x(gap.to) - x(gap.drawFrom);
@@ -787,7 +703,7 @@ function buildChart(symbol, endMs) {
 
   plot.addEventListener("pointermove", onPointer);
   plot.addEventListener("pointerdown", onPointer);
-  // Po klepnutí prstem hodnota zůstane, zmizí až klepnutím jinam (blur).
+  // After a tap the value stays until the user taps elsewhere (blur).
   plot.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") showSummary(); });
   plot.addEventListener("blur", showSummary);
   plot.addEventListener("keydown", (event) => {
@@ -820,8 +736,7 @@ function setupRangeSwitch() {
   mark();
 }
 
-// Odhad dopadu: preferuj strukturované pole od Claude (až bude backend
-// generovat), jinak odvoď z denní změny ceny.
+// Expected impact: prefer the field from Claude, else derive it from the daily change.
 function outlookOf(stock) {
   const known = { gain: "Růst", loss: "Pokles", neutral: "Neutrální" };
   if (stock.outlook && known[stock.outlook]) {
@@ -834,15 +749,15 @@ function outlookOf(stock) {
 }
 
 function nextEarningsText(stock) {
-  // Budoucí formát: {date, hour}; současný: earnings_date (string).
+  // Current format: {date, hour}; older runs only have earnings_date (string).
   const next = stock.next_earnings || (stock.earnings_date ? { date: stock.earnings_date } : null);
   if (!next) return null;
   const hour = EARNINGS_HOUR[next.hour];
   return fmtCzDate(next.date) + (hour ? ` (${hour})` : "");
 }
 
-// Finnhub nedává den zveřejnění, jen fiskální čtvrtletí. Starší běhy v archivu
-// ho nemají - tam zůstane popisek bez období.
+// Finnhub gives no release day, only the fiscal quarter. Older runs lack it,
+// so their label stays without a period.
 function lastEarningsLabel(last) {
   return "Poslední výsledky" +
     (last.quarter && last.year ? ` (${last.quarter}. fiskální čtvrtletí ${last.year})` : "");
@@ -853,53 +768,56 @@ function renderCard(stock, idx, runTime) {
   card.className = "card";
   card.id = "card-" + stock.symbol;
   const quote = stock.quote;
-  const color = quote && quote.change_pct < 0 ? "var(--loss)" : "var(--gain)";
+  const direction = quote && quote.change_pct < 0 ? "down-text" : "up-text";
   const outlook = outlookOf(stock);
   const name = stock.name || COMPANY_NAMES[stock.symbol] || "";
 
   const nextEarnings = nextEarningsText(stock);
-  const last = stock.last_earnings; // zatím backend negeneruje, viz návrh
+  const last = stock.last_earnings;
 
   let earningsHtml = "";
   if (nextEarnings || last) {
     earningsHtml = `<div class="earnings">
       ${nextEarnings ? `<div class="col">
         <span class="lbl">Příští výsledky</span>
-        <span class="val">${esc(nextEarnings)}</span>
+        <span>${esc(nextEarnings)}</span>
       </div>` : ""}
       ${last ? `<div class="col">
         <span class="lbl">${esc(lastEarningsLabel(last))}</span>
-        <span class="val ${last.beat ? "beat" : "miss"}">EPS $${esc(last.actual)} vs odhad $${esc(last.estimate)} — ${last.beat ? "nad odhadem" : "pod odhadem"}</span>
+        <span class="${last.beat ? "up-text" : "down-text"}">EPS $${esc(last.actual)} vs odhad $${esc(last.estimate)} — ${last.beat ? "nad odhadem" : "pod odhadem"}</span>
       </div>` : ""}
     </div>`;
   }
 
-  // Zdroje jsou sbalené pod <details>, ať karta nezabírá zbytečně místo.
+  // Sources are collapsed to keep the card short.
   const newsItems = (stock.news || []).slice(0, 3);
   const newsLinks = newsItems.length ? `<details class="sources">
-    <summary>Zdroje (${newsItems.length}) ↓</summary>
+    <summary class="action">Zdroje (${newsItems.length}) ${icon("down")}</summary>
     ${newsItems.map((item) =>
-      `<a class="news" href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.source)} — ${esc(item.headline)} →</a>`
+      `<a class="news" href="${esc(item.url)}" target="_blank" rel="noopener"><span>${esc(item.source)}</span>${esc(item.headline)}</a>`
     ).join("")}
   </details>` : "";
 
   card.innerHTML = `
     <div class="card-top">
-      <div>
-        <span class="sym">${esc(stock.symbol)}</span>
-        <span class="name">${esc(name)}</span>
+      <div class="avatar" aria-hidden="true">${esc(stock.symbol === "VUAA" ? "500" : stock.symbol[0])}</div>
+      <div class="id">
+        <h3>${esc(stock.symbol)}</h3>
+        <div class="name">${esc(name)}</div>
       </div>
       <div class="price">
         <span class="p">${quote ? esc(fmtMoney(quote.price)) : "—"}</span>
-        <span class="chg" style="color:${color}">${quote ? esc(fmtPct(quote.change_pct)) : "cena nedostupná"}</span>
+        <span class="${quote ? direction : ""}">${quote ? esc(fmtPct(quote.change_pct)) : "cena nedostupná"}</span>
       </div>
     </div>
-    <span class="badge ${outlook.cls}">${outlook.label}</span>
-    ${stock.week_change_pct != null ? `<span class="badge week">7 dní: ${esc(fmtPct(stock.week_change_pct))}</span>` : ""}
+    <div class="chips">
+      <span class="chip ${outlook.cls}">${outlook.label}</span>
+      ${stock.week_change_pct != null ? `<span class="chip">7 dní: ${esc(fmtPct(stock.week_change_pct))}</span>` : ""}
+    </div>
     ${earningsHtml}
-    <p class="note-label">Co se děje</p>
+    <h4>Co se děje</h4>
     <p class="note collapsed" id="note-${idx}">${esc(stock.analysis || "Analýza není k dispozici.")}</p>
-    <button class="note-toggle" id="toggle-${idx}">Zobrazit více ↓</button>
+    <button type="button" class="action" id="toggle-${idx}" aria-expanded="false" aria-controls="note-${idx}"><span>Zobrazit více</span>${icon("down")}</button>
     ${newsLinks}
   `;
 
@@ -909,20 +827,21 @@ function renderCard(stock, idx, runTime) {
   const note = card.querySelector(`#note-${idx}`);
   const toggle = card.querySelector(`#toggle-${idx}`);
   toggle.addEventListener("click", () => {
-    note.classList.toggle("collapsed");
-    toggle.textContent = note.classList.contains("collapsed") ? "Zobrazit více ↓" : "Skrýt ↑";
+    const collapsed = note.classList.toggle("collapsed");
+    toggle.setAttribute("aria-expanded", !collapsed);
+    toggle.firstElementChild.textContent = collapsed ? "Zobrazit více" : "Skrýt";
   });
-  // Krátký text se do 3 řádků vejde celý - tlačítko by nemělo co dělat.
+  // A short text fits into 3 lines, the button would have nothing to do.
   requestAnimationFrame(() => {
     if (note.scrollHeight <= note.clientHeight + 2) toggle.style.display = "none";
   });
   return card;
 }
 
-// ---------- Souhrn dne ----------
+// ---------- Day summary ----------
 const SUMMARY_ROWS = 3;
 
-// Kolik kalendářních dní zbývá od dne běhu (v Praze) do data "YYYY-MM-DD".
+// Calendar days from the day of the run (in Prague) to a "YYYY-MM-DD" date.
 function daysUntil(dateString, runTime) {
   const runDay = new Date(runTime).toLocaleDateString("sv-SE", { timeZone: "Europe/Prague" });
   return Math.round((Date.parse(dateString) - Date.parse(runDay)) / DAY_MS);
@@ -956,13 +875,13 @@ function renderSummary(run, runTime) {
   const row = (symbol, rest) =>
     `<a class="summary-row" href="#card-${esc(symbol)}"><b>${esc(symbol)}</b>${rest}</a>`;
   const column = (title, rows, empty, cls = "") => `<div class="summary-col ${cls}">
-    <h2>${title}</h2>
+    <h3>${title}</h3>
     ${rows.length ? rows.join("") : `<div class="summary-row">${empty}</div>`}
   </div>`;
 
   document.getElementById("summaryGrid").innerHTML =
-    column("Nejvíc rostlo", up.map((m) => row(m.symbol, `<span class="up">${esc(fmtPct(m.pct))}</span>`)), "nic") +
-    column("Nejvíc klesalo", down.map((m) => row(m.symbol, `<span class="down">${esc(fmtPct(m.pct))}</span>`)), "nic") +
+    column("Nejvíc rostlo", up.map((m) => row(m.symbol, `<span class="pct up">${esc(fmtPct(m.pct))}</span>`)), "nic") +
+    column("Nejvíc klesalo", down.map((m) => row(m.symbol, `<span class="pct down">${esc(fmtPct(m.pct))}</span>`)), "nic") +
     column("Nejbližší výsledky", earnings.map((e) =>
       row(e.symbol, `<span>${esc(fmtCzDate(e.date))} · ${esc(daysText(e.days))}</span>`)), "žádné známé datum", "wide");
 }
@@ -971,8 +890,8 @@ function renderMacro(run) {
   const list = document.getElementById("macroList");
   list.replaceChildren();
 
-  // Budoucí formát: run.macro = [{time, title, body, url, source}].
-  // Současný: run.macro_analysis (jeden text) + run.macro_news (zdroje).
+  // Current format: run.macro = [{time, title, body, url, source}].
+  // Older runs: run.macro_analysis (one text) + run.macro_news (sources).
   let items;
   if (Array.isArray(run.macro) && run.macro.length) {
     items = run.macro;
@@ -988,20 +907,20 @@ function renderMacro(run) {
     const div = document.createElement("div");
     div.className = "macro-item";
     div.innerHTML = `
-      <div class="time mono">${esc(macroItem.time || "")}</div>
+      <div class="time">${esc(macroItem.time || "")}</div>
       <div class="body">
         <h3>${esc(macroItem.title)}</h3>
         <p>${esc(macroItem.body)}</p>
-        ${macroItem.url ? `<a href="${esc(macroItem.url)}" target="_blank" rel="noopener">${esc(macroItem.source || "zdroj")} ↗</a>` : ""}
+        ${macroItem.url ? `<a class="action" href="${esc(macroItem.url)}" target="_blank" rel="noopener">${esc(macroItem.source || "zdroj")} ${icon("external")}</a>` : ""}
       </div>`;
     list.appendChild(div);
   }
 
-  // Odkazy na zdrojové novinky pod souhrnem (jen ve fallback režimu).
+  // Links to source news below the text (older runs only).
   if (!Array.isArray(run.macro) && (run.macro_news || []).length) {
     const div = document.createElement("div");
     div.className = "macro-item";
-    div.innerHTML = `<div class="time mono"></div><div class="body" id="macroSources"><h3>Zdroje</h3></div>`;
+    div.innerHTML = `<div class="time"></div><div class="body" id="macroSources"><h3>Zdroje</h3></div>`;
     const body = div.querySelector("#macroSources");
     for (const item of run.macro_news.slice(0, 6)) {
       const p = document.createElement("p");
@@ -1010,7 +929,8 @@ function renderMacro(run) {
         a.href = item.url;
         a.target = "_blank";
         a.rel = "noopener";
-        a.textContent = (item.source ? item.source + " — " : "") + item.headline + " ↗";
+        a.className = "action";
+        a.textContent = (item.source ? item.source + " — " : "") + item.headline;
         p.appendChild(a);
       } else {
         p.textContent = item.headline;
@@ -1028,9 +948,9 @@ function renderTips(run) {
     const div = document.createElement("div");
     div.className = "tip-card";
     div.innerHTML = `
-      <span class="tip-sym mono">${esc(tip.ticker)}</span>
+      <span class="chip">${esc(tip.ticker)}</span>
       <div class="tip-body">
-        ${tip.name ? `<h4>${esc(tip.name)}</h4>` : ""}
+        ${tip.name ? `<h3>${esc(tip.name)}</h3>` : ""}
         <p>${esc(tip.reason)}</p>
         ${tip.tag ? `<span class="tip-tag">${esc(tip.tag)}</span>` : ""}
       </div>`;
@@ -1079,7 +999,7 @@ function renderRun(run) {
 }
 
 function archiveLabel(fileName) {
-  // "2026-07-13-1717.json" -> čas v Praze + část dne
+  // "2026-07-13-1717.json" -> Prague time + part of the day
   const match = fileName.match(/^(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})/);
   if (!match) return fileName;
   const utc = new Date(Date.UTC(+match[1], +match[2] - 1, +match[3], +match[4], +match[5]));
@@ -1102,12 +1022,14 @@ function buildArchive(archiveIndex) {
   let expanded = false;
 
   function selectChip(chip) {
-    for (const link of list.querySelectorAll("a")) link.classList.remove("active");
-    chip.classList.add("active");
+    for (const button of list.querySelectorAll("[aria-pressed]")) button.setAttribute("aria-pressed", "false");
+    chip.setAttribute("aria-pressed", "true");
   }
 
   function addChip(label, title, loader) {
-    const chip = document.createElement("a");
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.setAttribute("aria-pressed", "false");
     chip.textContent = label;
     if (title) chip.title = title;
     chip.addEventListener("click", async () => {
@@ -1125,14 +1047,17 @@ function buildArchive(archiveIndex) {
   function rebuild() {
     list.replaceChildren();
     const latestChip = addChip("Nejnovější", null, () => loadJson("data/latest.json"));
-    latestChip.classList.add("active");
+    latestChip.setAttribute("aria-pressed", "true");
     const shown = expanded ? archiveIndex : archiveIndex.slice(0, VISIBLE);
     for (const name of shown) {
       addChip(archiveLabel(name), name, () => loadJson("data/archive/" + name));
     }
     if (archiveIndex.length > VISIBLE) {
-      const more = document.createElement("a");
-      more.textContent = expanded ? "Skrýt starší ←" : "Zobrazit vše →";
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "action";
+      more.setAttribute("aria-expanded", expanded);
+      more.textContent = expanded ? "Skrýt starší" : "Zobrazit vše";
       more.addEventListener("click", () => { expanded = !expanded; rebuild(); });
       list.appendChild(more);
     }
