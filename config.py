@@ -40,6 +40,14 @@ TICKERS = [
     },
 ]
 
+# Trh jako celek pro srovnání, přes americké fondy (samotné indexy Finnhub zdarma
+# nedává). Ukazuje se jen změna v %, cena fondu se od hodnoty indexu liší.
+MARKET = [
+    {"name": "S&P 500", "symbol": "SPY"},
+    {"name": "Nasdaq 100", "symbol": "QQQ"},
+    {"name": "Zlato", "symbol": "GLD"},
+]
+
 # Kolik hodin zpátky brát novinky: od posledního přehledu, ale vždy aspoň za
 # celý den a nejvýš za tolik, aby pondělní přehled pokryl i víkend.
 NEWS_MIN_HOURS = 24

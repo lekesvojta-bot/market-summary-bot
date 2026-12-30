@@ -15,6 +15,7 @@ PRAGUE = ZoneInfo("Europe/Prague")
 MAX_ATTEMPTS = 3
 # Kratší text je jen výplň typu "placeholder" nebo "x".
 MIN_TEXT_LENGTH = 40
+MIN_POINT_LENGTH = 15  # body pro a proti jsou krátké věty
 
 
 def _fmt_news_time(unix_timestamp, time_format="%H:%M"):
@@ -82,11 +83,14 @@ def _build_stock_section(stock):
     return f"### {stock['symbol']}\n{price_line}\n{extra_block}Novinky:\n{_format_news(stock['news'])}"
 
 
-def build_prompt(stocks, macro_news, weekly_recap, prices_note=""):
+def build_prompt(stocks, macro_news, weekly_recap, prices_note="", market=()):
     """`stocks` je seznam slovníků - viz main.py. `weekly_recap`: True na konci obchodního týdne."""
     stocks_block = "\n\n".join(_build_stock_section(stock) for stock in stocks)
     macro_block = _format_news(macro_news, with_meta=True)
     tickers = ", ".join(stock["symbol"] for stock in stocks)
+    market_line = ", ".join(
+        f"{item['name']} {item['change_pct']:+.2f} %" for item in market
+    )
     current_time = datetime.now(PRAGUE).strftime("%d.%m.%Y %H:%M")
 
     if weekly_recap:
@@ -102,6 +106,7 @@ def build_prompt(stocks, macro_news, weekly_recap, prices_note=""):
 
 AKTUÁLNÍ ČAS: {current_time} (všechny časy jsou pražské)
 CENY: {prices_note or "aktuální"} (pokud nejsou z dnešního dne, nepiš o nich jako o dnešním vývoji a uveď, ze kterého dne jsou)
+TRH JAKO CELEK, denní změna: {market_line or "není k dispozici"}. Rozlišuj, jestli se akcie hýbe s celým trhem, nebo sama.
 U novinek k akciím je v hranaté závorce číslo novinky a v kulaté datum a čas vydání. Čísla novinek piš jen do "sources", nikdy do textů. Starší zprávy nepodávej jako čerstvé, a pokud si zprávy odporují, dej přednost novější.
 
 DATA PRO JEDNOTLIVÉ AKCIE:
@@ -122,10 +127,11 @@ POŽADOVANÝ VÝSTUP - vrať POUZE validní JSON objekt (žádný text před ní
    - Celkově 400-600 slov. Telegram HTML parse mode: pouze tagy <b></b> a <i></i>, žádný Markdown, žádné #.
 
 2. "stocks" (objekt): pro každý ze symbolů {tickers} klíč s objektem:
-   {{"analysis": "...", "outlook": "gain|loss|neutral", "sources": [čísla novinek]}}
+   {{"analysis": "...", "outlook": "gain|loss|neutral", "sources": [čísla novinek], "pros": ["..."], "cons": ["..."]}}
    - "analysis": podrobná analýza pro web, 8-12 vět prostého textu bez HTML. Piš ve stylu: co konkrétně se stalo, proč na tom trhu záleží, jak to zapadá do širšího příběhu firmy, jaká jsou rizika a na co si dát pozor v příštích dnech/týdnech. Zohledni i poslední výsledky (beat/miss) a blížící se earnings, pokud jsou v datech.
    - "outlook": jak pro firmu vyznívají aktuální zprávy - "gain" (pozitivně), "loss" (negativně), nebo "neutral" (nepřevažuje nic nebo si odporují). Hodnoť obsah zpráv, ne dnešní pohyb ceny. Není to předpověď ceny a ani v textech ji tak nepodávej.
    - "sources": čísla 2-5 novinek u této akcie, ze kterých analýza nejvíc vychází, od nejdůležitější. Vynech novinky, které se firmy netýkají. Když žádná nesedí, dej prázdné pole.
+   - "pros" a "cons": 2-3 nejdůležitější věci, které akcii teď pomáhají ("pros"), a 2-3, které jí škodí nebo jsou riziko ("cons"). Každá je jedna celá věta do 15 slov s konkrétním faktem z dat výše, ne obecná fráze. Když nic takového není, dej méně bodů.
 
 3. "macro" (pole 2-4 objektů): nejdůležitější makro témata dne jako zpravodajský feed, každé:
    {{"time": "HH:MM", "title": "novinový titulek česky", "body": "3-5 vět česky", "url": "...", "source": "..."}}
@@ -158,8 +164,10 @@ def _output_schema(symbols):
             "analysis": {"type": "string"},
             "outlook": {"type": "string", "enum": ["gain", "loss", "neutral"]},
             "sources": {"type": "array", "items": {"type": "integer"}},
+            "pros": {"type": "array", "items": {"type": "string"}},
+            "cons": {"type": "array", "items": {"type": "string"}},
         },
-        "required": ["analysis", "outlook", "sources"],
+        "required": ["analysis", "outlook", "sources", "pros", "cons"],
         "additionalProperties": False,
     }
     return {
@@ -219,13 +227,13 @@ def _output_schema(symbols):
     }
 
 
-def _is_damaged(text):
+def _is_damaged(text, min_length=MIN_TEXT_LENGTH):
     """Pozná výplň, prázdný text a text useknutý uprostřed věty.
 
     Když Claude uvnitř textu napíše obyčejnou uvozovku, JSON tím text ukončí.
     Odpověď je pak formálně v pořádku a API žádnou chybu nehlásí.
     """
-    if not text or len(text.strip()) < MIN_TEXT_LENGTH:
+    if not text or len(text.strip()) < min_length:
         return True
     plain = re.sub(r"<[^>]+>", "", text)
     # Mezera na konci = text skončil těsně před slovem v uvozovkách.
@@ -246,12 +254,20 @@ def _is_telegram_damaged(text, symbols):
     )
 
 
+def _good_points(points):
+    return [point for point in points or [] if not _is_damaged(point, MIN_POINT_LENGTH)]
+
+
 def _find_problems(output, symbols, weekly_recap):
     """Vrátí seznam poškozených částí odpovědi (prázdný = vše v pořádku)."""
     problems = []
     if _is_telegram_damaged(output["telegram_message"], symbols):
         problems.append("telegram_message")
     problems += [s for s in symbols if _is_damaged(output["stocks"][s]["analysis"])]
+    for symbol in symbols:
+        points = output["stocks"][symbol].get("pros", []) + output["stocks"][symbol].get("cons", [])
+        if len(_good_points(points)) < len(points):
+            problems.append(f"{symbol} pro a proti")
     if not output["macro"] or any(_is_damaged(item["body"]) for item in output["macro"]):
         problems.append("macro")
     if not output["tips"] or any(_is_damaged(tip["reason"]) for tip in output["tips"]):
@@ -283,6 +299,8 @@ def _drop_damaged(output, problems, stocks):
             stock["analysis"] = ""
             stock["outlook"] = None
             stock["sources"] = None
+        stock["pros"] = _good_points(stock.get("pros"))
+        stock["cons"] = _good_points(stock.get("cons"))
     output["macro"] = [item for item in output["macro"] if not _is_damaged(item["body"])]
     output["tips"] = [tip for tip in output["tips"] if not _is_damaged(tip["reason"])]
     if "glossary" in problems:
@@ -319,13 +337,13 @@ def _ask_claude(prompt, symbols):
     return None
 
 
-def generate_summary(stocks, macro_news, weekly_recap=False, prices_note=""):
+def generate_summary(stocks, macro_news, weekly_recap=False, prices_note="", market=()):
     """Vrátí slovník s klíči telegram_message, stocks, macro, tips, glossary, weekly_recap.
 
     Poškozenou odpověď zkusí vygenerovat znovu. Když se to nepovede ani na
     MAX_ATTEMPTS pokusů, vezme nejlepší z nich a poškozené texty vynechá.
     """
-    prompt = build_prompt(stocks, macro_news, weekly_recap, prices_note)
+    prompt = build_prompt(stocks, macro_news, weekly_recap, prices_note, market)
     symbols = [stock["symbol"] for stock in stocks]
     best = None  # (poškozené části, odpověď)
     for attempt in range(1, MAX_ATTEMPTS + 1):

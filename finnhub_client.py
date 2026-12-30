@@ -165,12 +165,12 @@ def get_last_earnings(symbol):
 
 
 def get_price_metrics(symbol):
-    """Vrátí {"period_returns", "year_high"}, při chybě obojí None.
+    """Vrátí {"period_returns", "year_high", "year_low"}, při chybě všechno None.
 
     period_returns: % změna ceny za {"week", "3m", "6m", "1y", "ytd"}. Web ji
     použije, když bot nemá vlastní cenu ze začátku období (kratší historie nebo
     výpadek). Finnhub ji počítá ze závěrečných cen a může být o den či dva pozadu.
-    year_high: nejvyšší cena za 52 týdnů jako {"price", "date"}.
+    year_high: nejvyšší cena za 52 týdnů jako {"price", "date"}, year_low: nejnižší.
     """
     try:
         metric = _get("/stock/metric", {"symbol": symbol, "metric": "all"})["metric"]
@@ -189,10 +189,28 @@ def get_price_metrics(symbol):
         year_high = None
         if metric.get("52WeekHigh") and metric.get("52WeekHighDate"):
             year_high = {"price": metric["52WeekHigh"], "date": metric["52WeekHighDate"]}
-        return {"period_returns": returns, "year_high": year_high}
+        return {
+            "period_returns": returns,
+            "year_high": year_high,
+            "year_low": metric.get("52WeekLow"),
+        }
     except Exception as error:
         print(f"[finnhub] Nepodařilo se stáhnout dlouhodobé údaje pro {symbol}: {error}")
-        return {"period_returns": None, "year_high": None}
+        return {"period_returns": None, "year_high": None, "year_low": None}
+
+
+def get_closed_days():
+    """Dny, kdy má americká burza celý den zavřeno, jako množina "YYYY-MM-DD".
+
+    Při chybě vrátí prázdnou množinu: radši přehled navíc než žádný.
+    """
+    try:
+        holidays = _get("/stock/market-holiday", {"exchange": "US"})["data"]
+        # Zkrácené dny mají vyplněné "tradingHour".
+        return {day["atDate"] for day in holidays if not day.get("tradingHour")}
+    except Exception as error:
+        print(f"[finnhub] Nepodařilo se stáhnout svátky: {error}")
+        return set()
 
 
 def get_general_market_news(hours):

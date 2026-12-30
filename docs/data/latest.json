@@ -172,11 +172,11 @@
    },
    "week_change_pct": null,
    "period_returns": {
-    "week": 0.43,
-    "3m": -36.85,
-    "6m": -29.1,
-    "1y": -24.8,
-    "ytd": -23.95
+    "week": 0.29,
+    "3m": -36.98,
+    "6m": -28.72,
+    "1y": -25.55,
+    "ytd": -23.94
    },
    "ath": {
     "price": 243.37,
@@ -190,7 +190,11 @@
     2,
     10,
     12
-   ]
+   ],
+   "year_range": {
+    "low": 118.25,
+    "high": 243.37
+   }
   },
   {
    "symbol": "AMD",
@@ -362,11 +366,11 @@
    },
    "week_change_pct": null,
    "period_returns": {
-    "week": -6.19,
-    "3m": -23.55,
-    "6m": -7.45,
-    "1y": 123.73,
-    "ytd": 124.65
+    "week": -4.12,
+    "3m": -23.23,
+    "6m": -6.85,
+    "1y": 125.19,
+    "ytd": 126.06
    },
    "ath": {
     "price": 658.52,
@@ -380,7 +384,11 @@
     6,
     10,
     7
-   ]
+   ],
+   "year_range": {
+    "low": 188.22,
+    "high": 658.52
+   }
   },
   {
    "symbol": "GOOGL",
@@ -552,11 +560,11 @@
    },
    "week_change_pct": null,
    "period_returns": {
-    "week": 3.69,
-    "3m": -14.44,
-    "6m": -15.38,
-    "1y": -6.74,
-    "ytd": -6.42
+    "week": 0,
+    "3m": -15.63,
+    "6m": -15.97,
+    "1y": -7.45,
+    "ytd": -7.3
    },
    "ath": {
     "price": 408.61,
@@ -570,7 +578,11 @@
     16,
     1,
     12
-   ]
+   ],
+   "year_range": {
+    "low": 259,
+    "high": 408.61
+   }
   },
   {
    "symbol": "META",
@@ -742,11 +754,11 @@
    },
    "week_change_pct": null,
    "period_returns": {
-    "week": 3.43,
-    "3m": -5.23,
-    "6m": 31.07,
-    "1y": 10.39,
-    "ytd": 11.63
+    "week": 0.92,
+    "3m": -3,
+    "6m": 30.74,
+    "1y": 9.92,
+    "ytd": 10.46
    },
    "ath": {
     "price": 796.25,
@@ -760,7 +772,11 @@
     2,
     17,
     7
-   ]
+   ],
+   "year_range": {
+    "low": 520.26,
+    "high": 779.8192
+   }
   },
   {
    "symbol": "AAPL",
@@ -932,11 +948,11 @@
    },
    "week_change_pct": null,
    "period_returns": {
-    "week": 2.34,
-    "3m": 2.9,
-    "6m": 17.45,
-    "1y": 26.24,
-    "ytd": 27.15
+    "week": 0.51,
+    "3m": 0.79,
+    "6m": 17.29,
+    "1y": 25.74,
+    "ytd": 26.45
    },
    "ath": {
     "price": 360.83,
@@ -950,7 +966,11 @@
     17,
     3,
     16
-   ]
+   ],
+   "year_range": {
+    "low": 243.42,
+    "high": 360.83
+   }
   },
   {
    "symbol": "MSFT",
@@ -1122,11 +1142,11 @@
    },
    "week_change_pct": null,
    "period_returns": {
-    "week": 3.2,
-    "3m": -6.29,
-    "6m": 24.79,
-    "1y": -4.38,
-    "ytd": -3.51
+    "week": 1.08,
+    "3m": -10.16,
+    "6m": 26.89,
+    "1y": -4.92,
+    "ytd": -4.11
    },
    "ath": {
     "price": 559.15,
@@ -1140,7 +1160,11 @@
     9,
     15,
     8
-   ]
+   ],
+   "year_range": {
+    "low": 349.2,
+    "high": 559.15
+   }
   },
   {
    "symbol": "VUAA",
@@ -1302,11 +1326,11 @@
    "last_earnings": null,
    "week_change_pct": null,
    "period_returns": {
-    "week": 1.77,
-    "3m": -3.51,
-    "6m": 0.91,
-    "1y": 7.22,
-    "ytd": 8.55
+    "week": 0.97,
+    "3m": -4.25,
+    "6m": 0.73,
+    "1y": 6.99,
+    "ytd": 8.31
    },
    "ath": {
     "price": 781.62,
@@ -1319,7 +1343,11 @@
     12,
     10,
     18
-   ]
+   ],
+   "year_range": {
+    "low": 629.28,
+    "high": 781.62
+   }
   }
  ],
  "macro_news": [
@@ -1441,5 +1469,19 @@
   "term": "Capex",
   "explanation": "Capex (z anglického „capital expenditures“, tedy kapitálové výdaje) jsou peníze, které firma investuje do dlouhodobého majetku, jako jsou továrny, stroje nebo datacentra. Čím víc firma do capexu investuje, tím větší růst zpravidla očekává, ale zároveň to na nějakou dobu snižuje její volnou hotovost."
  },
- "weekly_recap": null
+ "weekly_recap": null,
+ "market": [
+  {
+   "name": "S&P 500",
+   "change_pct": -0.31276232770993784
+  },
+  {
+   "name": "Nasdaq 100",
+   "change_pct": -0.5820207169905744
+  },
+  {
+   "name": "Zlato",
+   "change_pct": -1.4527992219317891
+  }
+ ]
 }

@@ -138,8 +138,7 @@
     gap:var(--space-4);
     padding:var(--space-6) 0 var(--space-4);
   }
-  .masthead h1{ font-size:var(--text-h1); line-height:1.1; letter-spacing:-0.02em; margin-bottom:var(--space-2); }
-  .masthead .sub{ color:var(--color-text-muted); }
+  .masthead h1{ font-size:var(--text-h1); line-height:1.1; letter-spacing:-0.02em; }
   .masthead .meta{ font-size:var(--text-sm); color:var(--color-text-muted); }
   .masthead .updated{ color:var(--color-text); }
   .masthead .dot{
@@ -156,6 +155,10 @@
   }
 
   /* ---------- Day summary ---------- */
+  /* The market as a whole */
+  .market:not([hidden]){ display:flex; flex-wrap:wrap; gap:var(--space-1) var(--space-5); margin-bottom:var(--space-3); font-size:var(--text-sm); color:var(--color-text-muted); }
+  .market b{ margin-left:var(--space-1); }
+
   /* One line per stock: price, change on the day and the next earnings */
   .summary-grid{
     padding:var(--space-2) var(--space-3);
@@ -310,6 +313,20 @@
   .readout b{ color:var(--color-text-strong); }
   .readout[hidden]{ display:none; }
   .readout{ min-height:1.5em; }
+
+  .versus{ min-height:1.5em; font-size:var(--text-sm); color:var(--color-text-muted); text-align:right; }
+
+  /* Where the price is between the lowest and the highest of the last year */
+  .year-range{ margin-bottom:var(--space-4); font-size:var(--text-sm); }
+  .year-range .lbl{ color:var(--color-text-muted); }
+  .year-range .line{ display:flex; align-items:center; gap:var(--space-3); }
+  .year-range .track{ position:relative; flex:1; height:4px; background:var(--color-surface-hover); border-radius:2px; }
+  .year-range .dot{ position:absolute; top:-4px; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:var(--color-text-strong); box-shadow:0 0 0 2px var(--color-card); }
+
+  /* What helps the stock and what hurts it */
+  .points{ margin:0; padding:0; list-style:none; }
+  .points li{ display:grid; grid-template-columns:20px 1fr; gap:var(--space-1); padding:var(--space-1) 0; }
+  .points .icon{ margin-top:4px; }
 
   /* All-time high and the distance from it */
   .ath{ display:grid; grid-template-columns:1fr auto; gap:0 var(--space-4); margin-bottom:var(--space-4); font-size:var(--text-sm); }
@@ -488,14 +505,10 @@
   <div class="wrap">
 
     <header class="masthead">
-      <div>
-        <h1>Přehled trhu</h1>
-        <p class="sub" id="subline">Denní čtení pro watchlist</p>
-      </div>
+      <h1>Přehled trhu</h1>
       <div class="meta">
         <div class="updated"><span class="dot" id="statusDot"></span><span id="updatedAt">načítám data…</span></div>
         <div id="pricesNote" hidden></div>
-        <div>data: Finnhub · grafy: TradingView · analýza: Claude</div>
       </div>
     </header>
 
@@ -511,6 +524,7 @@
       <!-- Day summary -->
       <section class="summary">
         <h2>Souhrn dne</h2>
+        <div class="market" id="market" hidden></div>
         <div class="summary-grid" id="summaryGrid"></div>
       </section>
 
@@ -611,6 +625,8 @@ const EARNINGS_HOUR = {
 // Lucide icons
 const ICONS = {
   down: "m6 9 6 6 6-6",
+  plus: "M5 12h14M12 5v14",
+  minus: "M5 12h14",
   left: "m15 18-6-6 6-6",
   right: "m9 18 6-6-6-6",
   external: "M7 17 17 7M8 7h9v9",
@@ -687,6 +703,9 @@ const TV_FRAMES = {
 // The embed only accepts periods listed here, each with the size of one point.
 const TV_RANGES = ["1d|1", "5d|15", "1m|60", "3m|1D", "6m|1D", "12m|1D", "ytd|1D", "all|1M"];
 
+// VUAA has the price of SPY, a fund that follows the S&P 500.
+const BENCHMARK = "VUAA";
+
 let chartRange = "day"; // period of all cards, each can be switched on its own
 let charts = []; // {getRange, setRange} of every card
 
@@ -754,6 +773,21 @@ function dayWindow(quote) {
   }
   points.forEach((point, i) => { point.t = i; });
   return { start: 0, end: points.length - 1, points, gaps: [] };
+}
+
+// % change over a period. The bot's own prices are used only when one is close
+// enough to the start; after an outage a "week" could be three days.
+function changeOver(all, quote, periodReturns, range, endMs) {
+  if (!quote) return null;
+  if (range === "day") return quote.change_pct;
+  if (!all.length) return null;
+  const start = rangeStart(all, range, endMs);
+  const distance = (point) => Math.abs(point.t - start);
+  const base = all.reduce((best, point) => (distance(point) < distance(best) ? point : best));
+  if (distance(base) <= BASE_TOLERANCE_MS) return (quote.price - base.price) / base.price * 100;
+  // Finnhub's changes can be a day or two behind.
+  const known = periodReturns ? periodReturns[range] : null;
+  return known == null ? null : known;
 }
 
 // `onChange` gets the % change (null when unknown) and the period it covers.
@@ -856,20 +890,6 @@ function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
     marker.style.top = y(point.price) + "px";
   }
 
-  // % change over the chosen period. The bot's own prices are used only when one
-  // is close enough to the start; after an outage a "week" could be three days.
-  function periodChange() {
-    if (!quote) return null;
-    if (range === "day") return quote.change_pct;
-    if (range === "all" && tvChart) return null; // decades, not known here
-    const start = rangeStart(all, range, endMs);
-    const distance = (point) => Math.abs(point.t - start);
-    const base = all.reduce((best, point) => (distance(point) < distance(best) ? point : best));
-    if (distance(base) <= BASE_TOLERANCE_MS) return (quote.price - base.price) / base.price * 100;
-    const known = periodReturns && periodReturns[range];
-    return known == null ? null : known;
-  }
-
   // Idle state of the bot's own chart: only the dates it covers.
   function showSummary() {
     clearActive();
@@ -948,7 +968,8 @@ function buildChart(symbol, endMs, quote, periodReturns, isLatest, onChange) {
     line.setAttribute("d", parts.map(outline).join(""));
     area.setAttribute("d", parts.map((part) =>
       `${outline(part)}V${PLOT_H}H${part[0][0]}Z`).join(""));
-    const change = periodChange();
+    // A TradingView chart of everything goes back decades, not known here.
+    const change = range === "all" && tvChart ? null : changeOver(all, quote, periodReturns, range, endMs);
     onChange(change, range);
     readout.hidden = Boolean(tvChart);
     const falling = change != null ? change < 0 : prices[prices.length - 1] < prices[0];
@@ -1051,6 +1072,24 @@ function lastEarningsLabel(last) {
     (last.quarter && last.year ? ` (${last.quarter}. fiskální čtvrtletí ${last.year})` : "");
 }
 
+function yearRangeHtml(stock) {
+  const { year_range: year, quote } = stock;
+  if (!year || !quote || year.high <= year.low) return ""; // older runs
+  const position = Math.max(0, Math.min(100, (quote.price - year.low) / (year.high - year.low) * 100));
+  return `<div class="year-range">
+      <div class="lbl">Rozpětí za poslední rok</div>
+      <div class="line"><span>${esc(fmtMoney(year.low))}</span>
+        <div class="track" role="img" aria-label="Cena je na ${Math.round(position)} % mezi ročním minimem a maximem"><div class="dot" style="left:${position.toFixed(1)}%"></div></div>
+        <span>${esc(fmtMoney(year.high))}</span></div>
+    </div>`;
+}
+
+function pointsHtml(title, points, iconName, cls) {
+  if (!points || !points.length) return "";
+  return `<h4>${title}</h4><ul class="points">${points.map((point) =>
+    `<li><span class="${cls}">${icon(iconName)}</span>${esc(point)}</li>`).join("")}</ul>`;
+}
+
 function athHtml(stock) {
   const { ath, quote } = stock;
   if (!ath || !quote) return ""; // older runs
@@ -1062,7 +1101,7 @@ function athHtml(stock) {
     </div>`;
 }
 
-function renderCard(stock, idx, runTime, isLatest) {
+function renderCard(stock, idx, runTime, isLatest, benchmark) {
   const card = document.createElement("div");
   card.className = "card";
   card.id = "card-" + stock.symbol;
@@ -1099,6 +1138,10 @@ function renderCard(stock, idx, runTime, isLatest) {
     ).join("")}
   </details>` : "";
 
+  // Older runs have only the long analysis.
+  const points = pointsHtml("Co akcii pomáhá", stock.pros, "plus", "up-text") +
+    pointsHtml("Co jí škodí", stock.cons, "minus", "down-text");
+
   card.innerHTML = `
     <div class="card-top">
       <div class="avatar" aria-hidden="true">${esc(stock.symbol === "VUAA" ? "500" : stock.symbol[0])}</div>
@@ -1117,20 +1160,25 @@ function renderCard(stock, idx, runTime, isLatest) {
       </div>
       <span class="change">cena nedostupná</span>
     </div>
+    <div class="versus"></div>
+    ${yearRangeHtml(stock)}
     ${athHtml(stock)}
     <div class="chips">${newsToneChip(stock)}</div>
     <button type="button" class="action details-toggle" aria-expanded="false" aria-controls="details-${idx}"><span>Podrobnosti</span>${icon("down")}</button>
     <div class="details" id="details-${idx}">
     ${earningsHtml}
-    <h4>Co se děje</h4>
-    <p class="note collapsed" id="note-${idx}">${esc(stock.analysis || "Analýza není k dispozici.")}</p>
-    <button type="button" class="action note-toggle" id="toggle-${idx}" aria-expanded="false" aria-controls="note-${idx}"><span>Zobrazit více</span>${icon("down")}</button>
+    ${points}
+    ${points ? "" : "<h4>Co se děje</h4>"}
+    <p class="note ${points ? "" : "collapsed"}" id="note-${idx}" ${points ? "hidden" : ""}>${esc(stock.analysis || "Analýza není k dispozici.")}</p>
+    <button type="button" class="action ${points ? "" : "note-toggle"}" id="toggle-${idx}" aria-expanded="false" aria-controls="note-${idx}"><span>${points ? "Celá analýza" : "Zobrazit více"}</span>${icon("down")}</button>
     ${newsLinks}
     <button type="button" class="action details-close"><span>Skrýt podrobnosti</span></button>
     </div>
   `;
 
   const changeEl = card.querySelector(".change");
+  const versusEl = card.querySelector(".versus");
+  versusEl.hidden = !benchmark || benchmark.symbol === stock.symbol;
   const menu = card.querySelector(".card-range select");
   menu.replaceChildren(...rangeOptions());
   const showChange = (pct, range) => {
@@ -1138,13 +1186,17 @@ function renderCard(stock, idx, runTime, isLatest) {
     if (!quote) return;
     changeEl.className = "change " + (pct == null ? "" : pct < 0 ? "down-text" : "up-text");
     changeEl.textContent = pct == null ? "—" : fmtPct(pct);
+    const market = benchmark && benchmark.symbol !== stock.symbol
+      ? changeOver(pricePoints(benchmark.symbol, runTime), benchmark.quote, benchmark.period_returns, range, runTime) : null;
+    versusEl.textContent = pct == null || market == null ? ""
+      : `S&P 500 ${fmtPct(market)}, akcie o ${Math.abs(pct - market).toFixed(2)} ${pct >= market ? "lepší" : "horší"}`;
   };
   showChange(quote ? quote.change_pct : null, "day");
   const chart = buildChart(stock.symbol, runTime, quote, stock.period_returns, isLatest, showChange);
   if (chart) {
     const control = charts[charts.length - 1];
     menu.addEventListener("change", () => { control.setRange(menu.value); markRange(); });
-    card.querySelector(".card-range").after(chart);
+    versusEl.after(chart);
   } else {
     menu.parentElement.remove(); // too little history for a chart
   }
@@ -1166,9 +1218,9 @@ function renderCard(stock, idx, runTime, isLatest) {
   const note = card.querySelector(`#note-${idx}`);
   const toggle = card.querySelector(`#toggle-${idx}`);
   toggle.addEventListener("click", () => {
-    const collapsed = note.classList.toggle("collapsed");
+    const collapsed = points ? (note.hidden = !note.hidden) : note.classList.toggle("collapsed");
     toggle.setAttribute("aria-expanded", !collapsed);
-    toggle.firstElementChild.textContent = collapsed ? "Zobrazit více" : "Skrýt";
+    toggle.firstElementChild.textContent = !collapsed ? "Skrýt" : points ? "Celá analýza" : "Zobrazit více";
   });
   // A short text fits into 3 lines, the button would have nothing to do.
   requestAnimationFrame(() => {
@@ -1207,6 +1259,11 @@ function earningsCell(stock, runTime) {
 
 // The whole watchlist from the best change to the worst, no price last.
 function renderSummary(run, runTime) {
+  const market = document.getElementById("market");
+  market.hidden = !(run.market && run.market.length); // older runs
+  market.innerHTML = (run.market || []).map((item) =>
+    `<span>${esc(item.name)}<b class="${item.change_pct < 0 ? "down-text" : "up-text"}">${esc(fmtPct(item.change_pct))}</b></span>`).join("");
+
   const rows = run.stocks
     .map((stock) => ({ stock, pct: stock.quote ? Number(stock.quote.change_pct.toFixed(2)) : null }))
     .sort((a, b) => (b.pct ?? -Infinity) - (a.pct ?? -Infinity))
@@ -1309,8 +1366,6 @@ function renderRun(run) {
   const pricesNote = document.getElementById("pricesNote");
   pricesNote.hidden = !run.prices_note; // older runs
   pricesNote.textContent = "ceny: " + run.prices_note;
-  document.getElementById("subline").textContent =
-    "Denní čtení pro watchlist " + run.stocks.map((s) => s.symbol).join(" · ");
 
   const recapSection = document.getElementById("recapSection");
   if (run.weekly_recap) {
@@ -1335,7 +1390,8 @@ function renderRun(run) {
   document.getElementById("archiveNote").hidden = isLatest;
   document.getElementById("archiveNoteText").textContent =
     "Prohlížíš starší přehled z " + fmtPragueDateTime(run.timestamp) + ".";
-  run.stocks.forEach((stock, idx) => grid.appendChild(renderCard(stock, idx, runTime, isLatest)));
+  const benchmark = run.stocks.find((stock) => stock.symbol === BENCHMARK);
+  run.stocks.forEach((stock, idx) => grid.appendChild(renderCard(stock, idx, runTime, isLatest, benchmark)));
   markRange();
 
   renderMacro(run);

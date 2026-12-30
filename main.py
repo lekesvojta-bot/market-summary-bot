@@ -1,4 +1,5 @@
-from datetime import datetime, timezone
+import sys
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import claude_summary
@@ -60,25 +61,47 @@ def collect_stock_data(history, news_hours):
                 "week_change_pct": week_change,
                 "period_returns": metrics["period_returns"],
                 "ath": ath,
+                "year_range": storage.get_year_range(metrics, quote),
             }
         )
     return stocks
 
 
-def is_weekly_recap_time(now):
-    """Přehled po pátečním zavření burzy (od 20:00 UTC) přidává týdenní rekapitulaci.
+def collect_market():
+    """Denní změna celého trhu: [{"name", "change_pct"}]."""
+    market = []
+    for item in config.MARKET:
+        quote = finnhub_client.get_quote(item["symbol"])
+        if quote:
+            market.append({"name": item["name"], "change_pct": quote["change_pct"]})
+    return market
 
-    Záložní běh z GitHubu může přijít až po půlnoci, proto platí i sobota do 12:00 UTC.
-    """
-    friday_evening = now.weekday() == 4 and now.hour >= 20
-    delayed_to_saturday = now.weekday() == 5 and now.hour < 12
-    return friday_evening or delayed_to_saturday
+
+def is_weekly_recap_time(now, closed_days):
+    """Týdenní rekapitulaci má první přehled po zavření burzy v posledním
+    obchodním dni týdne (obvykle v pátek, před svátkem dřív)."""
+    new_york = now.astimezone(NEW_YORK)
+    # Den, jehož obchodování už skončilo. Ranní přehled patří k předchozímu dni.
+    session = new_york.date()
+    if new_york.hour < 16:
+        session -= timedelta(days=1)
+
+    def is_trading(day):
+        return day.weekday() < 5 and day.isoformat() not in closed_days
+
+    rest_of_week = [session + timedelta(days=n) for n in range(1, 5 - session.weekday())]
+    return is_trading(session) and not any(is_trading(day) for day in rest_of_week)
 
 
 def main():
     now = datetime.now(timezone.utc)
     timestamp = now.isoformat()
     print(f"=== Spouštím tržní shrnutí: {timestamp} ===")
+
+    closed_days = finnhub_client.get_closed_days()
+    if now.astimezone(NEW_YORK).date().isoformat() in closed_days and "--force" not in sys.argv:
+        print("Americká burza má dnes svátek, přehled se nedělá.")
+        return
 
     history = storage.load_history()
     since_last = storage.hours_since_last_run(history, now) or config.NEWS_MAX_HOURS
@@ -89,10 +112,13 @@ def main():
 
     print("Stahuji makro novinky...")
     macro_news = finnhub_client.get_general_market_news(news_hours)
+    market = collect_market()
 
-    weekly_recap = is_weekly_recap_time(now)
+    weekly_recap = is_weekly_recap_time(now, closed_days)
     print(f"Generuji shrnutí přes Claude API... (týdenní recap: {weekly_recap})")
-    ai_output = claude_summary.generate_summary(stocks, macro_news, weekly_recap, prices_note)
+    ai_output = claude_summary.generate_summary(
+        stocks, macro_news, weekly_recap, prices_note, market
+    )
 
     # Servery GitHubu běží v UTC, zpráva má ukazovat český čas.
     local_time = now.astimezone(claude_summary.PRAGUE).strftime("%d.%m.%Y %H:%M")
@@ -110,7 +136,7 @@ def main():
     telegram_sender.send_message(message)
 
     print("Ukládám data pro web...")
-    storage.save_run(stocks, macro_news, ai_output, timestamp, prices_note)
+    storage.save_run(stocks, macro_news, ai_output, timestamp, prices_note, market)
     storage.append_history(stocks, timestamp)
 
     print("Hotovo.")

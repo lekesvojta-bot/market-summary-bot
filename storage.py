@@ -108,6 +108,17 @@ def get_all_time_high(symbol, year_high, quote, baseline=None):
     return max(candidates, key=lambda record: record["price"], default=None)
 
 
+def get_year_range(metrics, quote):
+    """Nejnižší a nejvyšší cena za 52 týdnů včetně dneška, nebo None."""
+    if not metrics["year_low"] or not metrics["year_high"] or not quote:
+        return None
+    today = [quote[key] for key in ("price", "day_low", "day_high") if quote.get(key)]
+    return {
+        "low": min(metrics["year_low"], *today),
+        "high": max(metrics["year_high"]["price"], *today),
+    }
+
+
 MAX_SOURCES = 5
 
 
@@ -131,10 +142,11 @@ def _stock_entry(stock, ai_output):
         analysis = ai_stock.get("analysis", "")
         outlook = ai_stock.get("outlook")
         sources = _source_positions(ai_stock.get("sources"), stock["news"])
+        pros, cons = ai_stock.get("pros"), ai_stock.get("cons")
     else:
         analysis = ai_stock
         outlook = None
-        sources = None
+        sources = pros = cons = None
     return {
         "symbol": stock["symbol"],
         "name": stock.get("name"),
@@ -147,13 +159,16 @@ def _stock_entry(stock, ai_output):
         "week_change_pct": stock.get("week_change_pct"),
         "period_returns": stock.get("period_returns"),
         "ath": stock.get("ath"),
+        "year_range": stock.get("year_range"),
+        "pros": pros,
+        "cons": cons,
         "analysis": analysis,
         "outlook": outlook,
         "sources": sources,
     }
 
 
-def save_run(stocks, macro_news, ai_output, timestamp, prices_note=None):
+def save_run(stocks, macro_news, ai_output, timestamp, prices_note=None, market=None):
     """Uloží kompletní data běhu pro web: latest.json + kopii do archivu."""
     # "macro" je nově pole položek pro feed; kdyby přišel string (stará
     # verze), uloží se do macro_analysis, se kterým web také umí pracovat.
@@ -161,6 +176,7 @@ def save_run(stocks, macro_news, ai_output, timestamp, prices_note=None):
     run_data = {
         "timestamp": timestamp,
         "prices_note": prices_note,
+        "market": market,
         "stocks": [_stock_entry(stock, ai_output) for stock in stocks],
         "macro_news": macro_news,
         "macro": macro_value if isinstance(macro_value, list) else None,
