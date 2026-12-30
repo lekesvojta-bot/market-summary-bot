@@ -126,8 +126,8 @@ POŽADOVANÝ VÝSTUP - vrať POUZE validní JSON objekt (žádný text před ní
    - Odstavec "📖 <b>Pojem dne</b>": vyber JEDEN odborný pojem, který jsi v této zprávě skutečně použil, a vysvětli ho jednou-dvěma větami pro úplného laika.
    - Celkově 400-600 slov. Telegram HTML parse mode: pouze tagy <b></b> a <i></i>, žádný Markdown, žádné #.
 
-2. "stocks" (objekt): pro každý ze symbolů {tickers} klíč s objektem:
-   {{"analysis": "...", "outlook": "gain|loss|neutral", "sources": [čísla novinek], "pros": ["..."], "cons": ["..."]}}
+2. "stocks" (pole objektů): pro každý ze symbolů {tickers} právě jeden objekt:
+   {{"symbol": "...", "analysis": "...", "outlook": "gain|loss|neutral", "sources": [čísla novinek], "pros": ["..."], "cons": ["..."]}}
    - "analysis": podrobná analýza pro web, 8-12 vět prostého textu bez HTML. Piš ve stylu: co konkrétně se stalo, proč na tom trhu záleží, jak to zapadá do širšího příběhu firmy, jaká jsou rizika a na co si dát pozor v příštích dnech/týdnech. Zohledni i poslední výsledky (beat/miss) a blížící se earnings, pokud jsou v datech.
    - "outlook": jak pro firmu vyznívají aktuální zprávy - "gain" (pozitivně), "loss" (negativně), nebo "neutral" (nepřevažuje nic nebo si odporují). Hodnoť obsah zpráv, ne dnešní pohyb ceny. Není to předpověď ceny a ani v textech ji tak nepodávej.
    - "sources": čísla 2-5 novinek u této akcie, ze kterých analýza nejvíc vychází, od nejdůležitější. Vynech novinky, které se firmy netýkají. Když žádná nesedí, dej prázdné pole.
@@ -157,29 +157,30 @@ Každý text dokonči celou větou. Neopakuj tyto pokyny ve výstupu.
 
 def _output_schema(symbols):
     """JSON schéma pro structured outputs - API pak garantuje validní JSON
-    přesně v této struktuře, takže parsování nemůže selhat na rozbitém výstupu."""
+    přesně v této struktuře, takže parsování nemůže selhat na rozbitém výstupu.
+
+    Akcie jsou pole se společným popisem položky. Klíč pro každou akcii zvlášť by
+    popis zopakoval sedmkrát a API tak velké schéma odmítne ("compiled grammar
+    is too large"). Na slovník je převede _stocks_by_symbol.
+    """
     stock_schema = {
         "type": "object",
         "properties": {
+            "symbol": {"type": "string", "enum": list(symbols)},
             "analysis": {"type": "string"},
             "outlook": {"type": "string", "enum": ["gain", "loss", "neutral"]},
             "sources": {"type": "array", "items": {"type": "integer"}},
             "pros": {"type": "array", "items": {"type": "string"}},
             "cons": {"type": "array", "items": {"type": "string"}},
         },
-        "required": ["analysis", "outlook", "sources", "pros", "cons"],
+        "required": ["symbol", "analysis", "outlook", "sources", "pros", "cons"],
         "additionalProperties": False,
     }
     return {
         "type": "object",
         "properties": {
             "telegram_message": {"type": "string"},
-            "stocks": {
-                "type": "object",
-                "properties": {symbol: stock_schema for symbol in symbols},
-                "required": list(symbols),
-                "additionalProperties": False,
-            },
+            "stocks": {"type": "array", "items": stock_schema},
             "macro": {
                 "type": "array",
                 "items": {
@@ -310,6 +311,21 @@ def _drop_damaged(output, problems, stocks):
     return output
 
 
+def _stocks_by_symbol(items, symbols):
+    """Převede pole akcií z odpovědi na slovník podle symbolu.
+
+    Vynechaná akcie dostane prázdnou analýzu, takže ji _find_problems označí za
+    poškozenou a Claude se zeptá znovu.
+    """
+    stocks = {
+        symbol: {"analysis": "", "outlook": None, "sources": None, "pros": [], "cons": []}
+        for symbol in symbols
+    }
+    for item in items:
+        stocks[item["symbol"]] = {key: value for key, value in item.items() if key != "symbol"}
+    return stocks
+
+
 def _ask_claude(prompt, symbols):
     """Jeden dotaz na Claude. Vrátí slovník, nebo None, když odpověď není celá."""
     message = client.messages.create(
@@ -330,6 +346,7 @@ def _ask_claude(prompt, symbols):
         if block.type == "text":
             try:
                 output = json.loads(block.text)
+                output["stocks"] = _stocks_by_symbol(output["stocks"], symbols)
                 output["telegram_message"] = _strip_heading(output["telegram_message"])
                 return output
             except json.JSONDecodeError as error:
